@@ -1,29 +1,60 @@
-# Máquina de Estudio
+<div align="center">
 
-Generador open source para **Claude Code** que convierte tus apuntes y presentaciones (`PDF`, `PPTX`, `DOCX`, `MD`, `TXT`) en plataformas de estudio interactivas en **HTML autocontenido** (100% offline), optimizado para **mínimo consumo de tokens** y **aceleración GPU NVIDIA (CUDA)**.
+# 🧠 Máquina de Estudio
 
-Repositorio oficial: **[github.com/Alekztr/maquina-de-estudio](https://github.com/Alekztr/maquina-de-estudio)**
+**Transforma tus apuntes, PDFs y diapositivas en simuladores interactivos de alto rendimiento con Claude Code.**
+
+[![Claude Code](https://img.shields.io/badge/Claude_Code-Skill_&_Workflow-D97757?style=for-the-badge&logo=anthropic&logoColor=white)](https://github.com/Alekztr/maquina-de-estudio)
+[![Offline HTML](https://img.shields.io/badge/Output-HTML_100%25_Offline-10B981?style=for-the-badge&logo=html5&logoColor=white)](#)
+[![CUDA Ready](https://img.shields.io/badge/NVIDIA_CUDA-Acelerado-76B900?style=for-the-badge&logo=nvidia&logoColor=white)](#)
+[![License: MIT](https://img.shields.io/badge/Licencia-MIT-blue?style=for-the-badge)](LICENSE)
+
+*Optimizado para mínimo consumo de tokens, extracción inteligente de documentos y estudio sin distracciones.*
+
+</div>
 
 ---
 
-## Comandos Incluidos en Claude Code
+<!-- 💡 TIP PRO: Sube una captura de tu simulador en una carpeta `assets/` de tu repo y descomenta la línea de abajo para que se vea apenas entren al perfil: -->
+<!-- <p align="center"><img src="assets/preview.png" alt="Vista previa de Máquina de Estudio" width="850"></p> -->
 
-| Comando | Qué hace |
-| :--- | :--- |
-| **`/estudio`** | Lanza el asistente interactivo: te pregunta cantidad de preguntas (`50`, `250`, `500` u `Other` explicando el consumo de tokens), modalidades (`Selección múltiple`, `Términos pareados`, `Desarrollo guiado`, `Ejercicios nuevos`), colores e imagen de portada. |
-| **`/ampliar`** | Suma lotes extra de preguntas (`+50`, `+100`, `+200`) sin volver a extraer los PDFs ni regenerar el HTML desde cero. |
-| **`/gpu-check`** | Diagnostica tu GPU NVIDIA (`CUDA`), OCR acelerado (`RapidOCR`), `Docling` y deduplicación semántica (`SentenceTransformers`). |
+## ✨ ¿Por qué Máquina de Estudio?
+
+Estudiar leyendo diapositivas pasivamente no funciona. **Máquina de Estudio** convierte cualquier material académico (`PDF`, `PPTX`, `DOCX`, `MD`, `TXT`) en una plataforma web autocontenida en un solo archivo `.html` lista para usar en PC o celular, sin servidores ni internet.
+
+* ⚡ **Mínimo consumo de tokens:** Procesa documentos pesados localmente antes de generar preguntas, evitando gastar cuota innecesaria en contexto repetitivo.
+* 🎯 **Modalidades tipo examen real:** Combina selección múltiple, verdadero/falso con justificación, términos pareados, ejercicios nuevos y preguntas de desarrollo con pauta y rúbrica.
+* 🖥️ **Aceleración por GPU (NVIDIA CUDA):** Integración opcional con `RapidOCR`, `Docling` y `SentenceTransformers` para extraer texto escaneado y eliminar preguntas duplicadas semánticamente.
+* 💾 **100% Portable y Offline:** Todo el diseño, lógica, atajos de teclado y guardado de progreso (`localStorage`) viven dentro de un único archivo `.html`.
 
 ---
 
-## Instalación
+## 🛠️ Comandos en Claude Code
+
+Una vez instalado, puedes invocar los comandos directamente dentro de tu sesión de **Claude Code**:
+
+### `/estudio` — Asistente de generación interactivo
+Lanza el flujo guiado paso a paso para construir tu simulador desde cero:
+* **Cantidad de preguntas:** Elige entre lotes rápidos (`50`), completos (`250`, `500`) o personalizados (`Other`) con estimación transparente de consumo de tokens.
+* **Modalidades:** Selección múltiple, Términos pareados, Desarrollo guiado y Ejercicios nuevos.
+* **Personalización:** Define paleta de colores, estilo visual e imagen de portada.
+
+### `/ampliar` — Expansión incremental sin reprocesar
+Suma lotes adicionales de preguntas (`+50`, `+100`, `+200`) a un simulador ya creado **sin volver a leer los PDFs ni regenerar el HTML desde cero**, manteniendo el progreso previo intacto.
+
+### `/gpu-check` — Diagnóstico de aceleración por hardware
+Verifica el estado de tu entorno local para procesamiento acelerado:
+* Disponibilidad de **CUDA** en GPU NVIDIA.
+* Motores de extracción y OCR (**RapidOCR** y **Docling**).
+* Deduplicación semántica mediante **SentenceTransformers**.
+
+---
+
+## 🚀 Instalación Rápida
+
+Clona el repositorio e instala las dependencias base:
 
 ```bash
-git clone https://github.com/Alekztr/maquina-de-estudio.git
+git clone [https://github.com/Alekztr/maquina-de-estudio.git](https://github.com/Alekztr/maquina-de-estudio.git)
 cd maquina-de-estudio
 pip install -r requirements.txt
-# Opcional para aceleración NVIDIA CUDA:
-# pip install -r requirements-gpu.txt
-```
-
-Coloca tus archivos de clase en `input/` (opcionalmente una imagen `input/portada.png`), abre Claude Code dentro de la carpeta y escribe `/estudio`.
