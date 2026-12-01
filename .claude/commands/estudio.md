@@ -43,7 +43,8 @@ Ejecuta el pipeline completo de **Máquina de Estudio** siguiendo estas fases en
 - **Prohibido** leer los PDFs/PPTX originales directamente; lee únicamente `build/corpus.md` y `build/manifest.json`.
 
 ## Fase 3: Generación por Lotes en `build/quiz_data.json`
-- Carga y aplica `.claude/skills/pedagogia-y-reactivos/SKILL.md`.
+- Delega la redacción al subagente `@extractor-preguntas` (Opus): pásale la cantidad, los formatos elegidos en la Fase 1 y si debe agregar a un banco existente. Él lee `build/corpus.md`, escribe `build/quiz_data.json` en lotes de 50 y deja el linter en `OK`.
+- Si el subagente no está disponible, redacta tú aplicando `.claude/skills/pedagogia-y-reactivos/SKILL.md` y las reglas de `.claude/agents/extractor-preguntas.md`.
 - Genera `build/quiz_data.json` en **lotes de máximo 50 ítems por escritura** (si el usuario pidió 250 o 500, escribe los primeros 50 y luego ve anexando bloques de 50 para no truncar la salida).
 - Si se pidieron **250 o 500 preguntas**, ejecuta después de cada lote:
   ```bash
@@ -57,6 +58,7 @@ Ejecuta el pipeline completo de **Máquina de Estudio** siguiendo estas fases en
   python scripts/lint_psychometrics.py build/quiz_data.json
   ```
 - Si falla (`exit 1`), corrige `build/quiz_data.json` hasta que imprima `OK`.
+- Con el linter en `OK`, lanza `@auditor-psicometrico` sobre `build/quiz_data.json` y `build/corpus.md`. Aplica por `id` las correcciones que devuelva (reemplaza o descarta ítems), vuelve a correr el linter y repite hasta que responda `APROBADO`.
 
 ## Fase 5: Compilación Instantánea del HTML (`0 tokens`)
 - **Simulador (default):** compila con la plantilla pro y un nombre de archivo representativo del ramo y la evaluación (nunca solo `estudio.html`):
