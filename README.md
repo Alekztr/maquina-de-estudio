@@ -55,6 +55,6 @@ Verifica el estado de tu entorno local para procesamiento acelerado:
 Clona el repositorio e instala las dependencias base:
 
 ```bash
-git clone [https://github.com/Alekztr/maquina-de-estudio.git](https://github.com/Alekztr/maquina-de-estudio.git)
+git clone https://github.com/Alekztr/maquina-de-estudio.git
 cd maquina-de-estudio
 pip install -r requirements.txt
