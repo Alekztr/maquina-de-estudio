@@ -105,6 +105,23 @@ def main():
             model_ans = q.get("model_answer", "").strip()
             if len(rubric) < 2 or not model_ans:
                 errors.append(f"P{idx} (development): Requiere al menos 2 'rubric_points' y 'model_answer'.")
+
+        elif q_type == "truefalse":
+            if not isinstance(q.get("answer"), bool):
+                errors.append(f"P{idx} (truefalse): 'answer' debe ser true o false.")
+            if not str(q.get("justification", "")).strip():
+                errors.append(f"P{idx} (truefalse): Falta 'justification' que explique por qué es verdadero o falso.")
+
+        elif q_type == "ordering":
+            items = q.get("items", [])
+            if len(items) < 3 or any(not str(t).strip() for t in items):
+                errors.append(f"P{idx} (ordering): Debe tener al menos 3 'items' en el orden correcto.")
+
+        elif q_type == "numeric":
+            if not isinstance(q.get("answer"), (int, float)) or isinstance(q.get("answer"), bool):
+                errors.append(f"P{idx} (numeric): 'answer' debe ser un número.")
+            if not q.get("steps"):
+                errors.append(f"P{idx} (numeric): Debe incluir 'steps' paso a paso.")
         else:
             errors.append(f"P{idx}: Tipo de pregunta desconocido '{q_type}'.")
 
