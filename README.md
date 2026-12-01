@@ -84,6 +84,6 @@ Verifica el estado de tu GPU NVIDIA (**CUDA**), OCR acelerado (**RapidOCR**), pr
 Clona el repositorio e instala las dependencias base:
 
 ```bash
-git clone [https://github.com/Alekztr/maquina-de-estudio.git](https://github.com/Alekztr/maquina-de-estudio.git)
+git clone https://github.com/Alekztr/maquina-de-estudio.git
 cd maquina-de-estudio
 pip install -r requirements.txt
