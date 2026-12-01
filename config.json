@@ -1,0 +1,16 @@
+{
+  "project_name": "Máquina de Estudio",
+  "github_repo_url": "https://github.com/Alekztr/maquina-de-estudio",
+  "auto_detect_git_remote": true,
+  "show_repo_star_banner": true,
+  "default_question_count": 50,
+  "batch_size": 50,
+  "max_longest_correct_ratio": 0.35,
+  "gpu": {
+    "prefer_cuda": true,
+    "use_docling_cuda": true,
+    "use_rapidocr_cuda": true,
+    "use_sentence_transformers_dedup": true,
+    "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+  }
+}

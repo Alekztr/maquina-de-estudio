@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>__PAGE_TITLE__ — Máquina de Estudio</title>
+  <style>
+    :root {
+      --bg: __VAR_BG__;
+      --surface: __VAR_SURFACE__;
+      --surface-alt: __VAR_SURFACE_ALT__;
+      --text: __VAR_TEXT__;
+      --muted: __VAR_MUTED__;
+      --border: __VAR_BORDER__;
+      --accent: __VAR_ACCENT__;
+      --accent-contrast: #ffffff;
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-border: #10b981;
+      --err-bg: rgba(239, 68, 68, 0.14);
+      --err-border: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    .star-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-size: 13px;
+      border-bottom: 1px solid #1e293b;
+    }
+    .star-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #facc15;
+      color: #0f172a;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 12px;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      backdrop-filter: blur(8px);
+    }
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .stats-pill {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .progress-track {
+      width: 100%;
+      max-width: 960px;
+      height: 6px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      margin: 10px auto 0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+    .container {
+      max-width: 960px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .hero-cover {
+      width: 100%;
+      max-height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-body { padding: 22px; }
+    .hero h1 { margin: 0 0 8px; font-size: 24px; }
+    .controls {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+    button.ctrl-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    button.ctrl-btn.active, button.ctrl-btn.primary {
+      background: var(--accent);
+      color: var(--accent-contrast);
+      border-color: var(--accent);
+    }
+    button.ctrl-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .q-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .type-tag {
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+    .q-title { font-size: 17px; font-weight: 650; margin: 0 0 14px; }
+    .diagram-box {
+      margin: 0 0 16px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      text-align: center;
+    }
+    .diagram-box img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      cursor: zoom-in;
+    }
+    .diagram-box figcaption {
+      font-size: 12px;
+      color: #475569;
+      margin-top: 6px;
+    }
+    .options-grid { display: grid; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 15px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok-border); font-weight: 600; }
+    .opt-btn.wrong { background: var(--err-bg); border-color: var(--err-border); }
+    .tutor-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface-alt);
+      font-size: 14px;
+    }
+    .tutor-box.show { display: block; }
+    .tutor-box.is-wrong { border-left-color: var(--err-border); }
+    .tutor-box.is-ok { border-left-color: var(--ok-border); }
+    .steps-list { margin: 8px 0 0; padding-left: 20px; }
+    .matching-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .matching-row select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 14px;
+    }
+    textarea.dev-input {
+      width: 100%;
+      min-height: 110px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .rubric-item {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      margin: 6px 0;
+    }
+    .modal-zoom {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 99;
+      background: rgba(15, 23, 42, 0.88);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-zoom.open { display: flex; }
+    .modal-zoom img { max-width: 95vw; max-height: 92vh; background: #fff; border-radius: 12px; padding: 8px; }
+    @media (max-width: 640px) {
+      .matching-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="star-bar">
+    <div><strong>📚 __PROJECT_NAME__</strong> · Código abierto educativo</div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="__SHIELD_URL__" alt="GitHub Stars" data-optional-badge="true" onerror="this.style.display='none'" style="height:20px;">
+      <a href="__REPO_URL__" data-repo-star="true" target="_blank" rel="noopener noreferrer" class="star-btn"
+         onclick="localStorage.setItem('maquina_estudio_starred','1');this.textContent='⭐ ¡Gracias por tu Star!';">
+        ⭐ Dale Star al repo en GitHub
+      </a>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div style="font-weight:700;font-size:15px;" id="nav-title">Cargando...</div>
+      <div class="stats-pill">
+        <span class="badge" id="stat-progress">0 / 0</span>
+        <span class="badge" id="stat-score">Aciertos: 0</span>
+        <span class="badge" id="stat-errors">Errores: 0</span>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      __COVER_IMG_TAG__
+      <div class="hero-body">
+        <h1 id="main-title">Unidad de Estudio</h1>
+        <p style="margin:0;color:var(--muted);font-size:14px;" id="subtitle"></p>
+        <div class="controls" id="filter-bar"></div>
+        <div class="controls">
+          <button class="ctrl-btn" id="btn-review-errors" disabled onclick="toggleErrorMode()">🎯 Repasar solo mis errores (0)</button>
+          <button class="ctrl-btn" onclick="resetSession(true)">🔀 Reiniciar y mezclar</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary-container"></section>
+    <section id="quiz-container"></section>
+  </main>
+
+  <div class="modal-zoom" id="zoom-modal" onclick="this.classList.remove('open')">
+    <img id="zoom-img" src="" alt="Diagrama ampliado" />
+  </div>
+
+  <script id="quiz-payload" type="application/json">__QUIZ_JSON__</script>
+  <script>
+    if (localStorage.getItem('maquina_estudio_starred') === '1') {
+      document.querySelectorAll('[data-repo-star]').forEach(el => el.textContent = '⭐ ¡Gracias por tu Star!');
+    }
+
+    const RAW_DATA = JSON.parse(document.getElementById('quiz-payload').textContent);
+    const TYPE_LABELS = {
+      mcq: 'Selección Múltiple',
+      matching: 'Términos Pareados',
+      development: 'Desarrollo Guiado',
+      applied_exercise: 'Ejercicio de Aplicación'
+    };
+
+    let state = {
+      questions: [],
+      answers: {},       // id -> { correct: bool }
+      activeFilter: 'all',
+      onlyErrors: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function openZoom(src) {
+      document.getElementById('zoom-img').src = src;
+      document.getElementById('zoom-modal').classList.add('open');
+    }
+
+    function resetSession(doShuffle) {
+      state.answers = {};
+      state.onlyErrors = false;
+      state.questions = RAW_DATA.questions.map(q => {
+        const copy = JSON.parse(JSON.stringify(q));
+        if (doShuffle && (copy.type === 'mcq' || copy.type === 'applied_exercise') && Array.isArray(copy.options)) {
+          const correctText = copy.options[copy.correct_index];
+          copy.options = shuffle(copy.options);
+          copy.correct_index = copy.options.indexOf(correctText);
+        }
+        return copy;
+      });
+      renderAll();
+    }
+
+    function toggleErrorMode() {
+      state.onlyErrors = !state.onlyErrors;
+      renderQuestions();
+    }
+
+    function updateStats() {
+      const total = state.questions.length;
+      const entries = Object.values(state.answers);
+      const answered = entries.length;
+      const correct = entries.filter(x => x.correct).length;
+      const wrong = answered - correct;
+
+      document.getElementById('stat-progress').textContent = `${answered} / ${total}`;
+      document.getElementById('stat-score').textContent = `Aciertos: ${correct}`;
+      document.getElementById('stat-errors').textContent = `Errores: ${wrong}`;
+      document.getElementById('progress-fill').style.width = `${total ? (answered / total) * 100 : 0}%`;
+
+      const btnErr = document.getElementById('btn-review-errors');
+      btnErr.textContent = state.onlyErrors
+        ? '📋 Ver todas las preguntas'
+        : `🎯 Repasar solo mis errores (${wrong})`;
+      btnErr.disabled = wrong === 0 && !state.onlyErrors;
+      btnErr.classList.toggle('primary', state.onlyErrors);
+    }
+
+    function renderFilters() {
+      const types = Array.from(new Set(RAW_DATA.questions.map(q => q.type || 'mcq')));
+      const bar = document.getElementById('filter-bar');
+      bar.innerHTML = '';
+      if (types.length <= 1) return;
+
+      const allBtn = document.createElement('button');
+      allBtn.className = 'ctrl-btn' + (state.activeFilter === 'all' ? ' active' : '');
+      allBtn.textContent = `Todas (${RAW_DATA.questions.length})`;
+      allBtn.onclick = () => { state.activeFilter = 'all'; renderFilters(); renderQuestions(); };
+      bar.appendChild(allBtn);
+
+      types.forEach(t => {
+        const count = RAW_DATA.questions.filter(q => (q.type || 'mcq') === t).length;
+        const b = document.createElement('button');
+        b.className = 'ctrl-btn' + (state.activeFilter === t ? ' active' : '');
+        b.textContent = `${TYPE_LABELS[t] || t} (${count})`;
+        b.onclick = () => { state.activeFilter = t; renderFilters(); renderQuestions(); };
+        bar.appendChild(b);
+      });
+    }
+
+    function renderSummary() {
+      const container = document.getElementById('summary-container');
+      const blocks = RAW_DATA.summary_blocks || [];
+      if (!blocks.length) { container.innerHTML = ''; return; }
+      container.innerHTML = blocks.map(b => `
+        <article class="card">
+          <div class="q-meta"><span class="type-tag">Síntesis de Clase</span><span>Fuente: ${b.source}</span></div>
+          <h3 style="margin:0 0 8px;">${b.heading}</h3>
+          <p style="margin:0;">${b.content}</p>
+        </article>
+      `).join('');
+    }
+
+    function buildDiagramHtml(q) {
+      if (!q.asset) return '';
+      return `
+        <figure class="diagram-box">
+          <img src="${q.asset}" alt="Diagrama fuente ${q.source}" onclick="openZoom(this.src)" />
+          <figcaption>Clic en la imagen para ampliar · Fuente: ${q.source}</figcaption>
+        </figure>
+      `;
+    }
+
+    function buildTutorHtml(q, isCorrect) {
+      const stepsHtml = Array.isArray(q.steps) && q.steps.length
+        ? `<ol class="steps-list">${q.steps.map(s => `<li>${s}</li>`).join('')}</ol>`
+        : '';
+      const modelHtml = q.model_answer
+        ? `<p style="margin:8px 0 0;"><strong>Respuesta modelo:</strong> ${q.model_answer}</p>`
+        : '';
+      return `
+        <div class="tutor-box show ${isCorrect ? 'is-ok' : 'is-wrong'}">
+          <strong>${isCorrect ? '✅ ¡Correcto!' : '❌ Revisemos por qué fallaste:'}</strong>
+          <p style="margin:6px 0 0;">${q.explanation}</p>
+          ${stepsHtml}${modelHtml}
+          <div style="margin-top:8px;font-size:12px;color:var(--muted);">📌 Respaldo documental: <strong>${q.source}</strong></div>
+        </div>
+      `;
+    }
+
+    function answerMcq(qId, chosenIdx) {
+      if (state.answers[qId]) return;
+      const q = state.questions.find(x => x.id === qId);
+      const isCorrect = chosenIdx === q.correct_index;
+      state.answers[qId] = { correct: isCorrect, chosenIdx };
+      updateStats();
+      renderQuestions();
+    }
+
+    function checkMatching(qId) {
+      const q = state.questions.find(x => x.id === qId);
+      const selects = document.querySelectorAll(`select[data-match-q="${qId}"]`);
+      let allOk = true;
+      selects.forEach((sel, idx) => {
+        if (sel.value !== q.pairs[idx].right) allOk = false;
+      });
+      state.answers[qId] = { correct: allOk };
+      updateStats();
+      renderQuestions();
+    }
+
+    function checkDevelopment(qId, passed) {
+      state.answers[qId] = { correct: passed };
+      updateStats();
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('quiz-container');
+      let list = state.questions;
+      if (state.activeFilter !== 'all') {
+        list = list.filter(q => (q.type || 'mcq') === state.activeFilter);
+      }
+      if (state.onlyErrors) {
+        list = list.filter(q => state.answers[q.id] && !state.answers[q.id].correct);
+      }
+
+      container.innerHTML = list.map((q, idx) => {
+        const qType = q.type || 'mcq';
+        const ans = state.answers[q.id];
+        let bodyHtml = '';
+
+        if (qType === 'mcq' || qType === 'applied_exercise') {
+          const letters = ['A', 'B', 'C', 'D'];
+          bodyHtml = `<div class="options-grid">` + q.options.map((opt, i) => {
+            let cls = 'opt-btn';
+            if (ans) {
+              if (i === q.correct_index) cls += ' correct';
+              else if (i === ans.chosenIdx) cls += ' wrong';
+            }
+            return `<button class="${cls}" ${ans ? 'disabled' : ''} onclick="answerMcq(${q.id},${i})">
+              <strong>${letters[i]}.</strong> <span>${opt}</span>
+            </button>`;
+          }).join('') + `</div>`;
+        } else if (qType === 'matching') {
+          const rightOptions = shuffle(q.pairs.map(p => p.right));
+          bodyHtml = q.pairs.map((p, i) => `
+            <div class="matching-row">
+              <div><strong>${p.left}</strong></div>
+              <select data-match-q="${q.id}" ${ans ? 'disabled' : ''}>
+                <option value="">-- Selecciona correspondencia --</option>
+                ${rightOptions.map(r => `<option value="${r.replace(/"/g, '&quot;')}">${r}</option>`).join('')}
+              </select>
+            </div>
+          `).join('') + (ans ? '' : `<button class="ctrl-btn primary" onclick="checkMatching(${q.id})">Comprobar parejas</button>`);
+        } else if (qType === 'development') {
+          const rubricHtml = (q.rubric_points || []).map(pt => `
+            <label class="rubric-item"><input type="checkbox" class="rubric-chk-${q.id}" /> <span>${pt}</span></label>
+          `).join('');
+          bodyHtml = `
+            <textarea class="dev-input" placeholder="Redacta tu desarrollo aquí antes de revisar la rúbrica..."></textarea>
+            <div style="margin-bottom:10px;font-size:13px;">
+              <strong>Criterios clave de evaluación (marca los que incluiste):</strong>
+              ${rubricHtml}
+            </div>
+            ${ans ? '' : `<div class="controls">
+              <button class="ctrl-btn primary" onclick="checkDevelopment(${q.id}, true)">✅ Cumplí los criterios</button>
+              <button class="ctrl-btn" onclick="checkDevelopment(${q.id}, false)">❌ Me faltaron puntos (agregar a errores)</button>
+            </div>`}
+          `;
+        }
+
+        return `
+          <article class="card" id="q-card-${q.id}">
+            <div class="q-meta">
+              <span class="type-tag">#${idx + 1} ·${TYPE_LABELS[qType] || qType}</span>
+              <span>Fuente: ${q.source}</span>
+            </div>
+            <p class="q-title">${q.question}</p>${buildDiagramHtml(q)}
+            ${bodyHtml}${ans ? buildTutorHtml(q, ans.correct) : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      document.getElementById('nav-title').textContent = RAW_DATA.title || 'Máquina de Estudio';
+      document.getElementById('main-title').textContent = RAW_DATA.title || 'Máquina de Estudio';
+      document.getElementById('subtitle').textContent = `${RAW_DATA.questions.length} reactivos auditados · Retroalimentación paso a paso`;
+      renderFilters();
+      renderSummary();
+      updateStats();
+      renderQuestions();
+    }
+
+    resetSession(false);
+  </script>
+</body>
+</html>
