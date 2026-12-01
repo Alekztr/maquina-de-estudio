@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script data-alekz-calm>try{var h=document.documentElement,f=localStorage.getItem('studyhub:prefs:font');if(localStorage.getItem('alekz-calm')==='1')h.classList.add('calm','still');if(f&&f!=='original')h.dataset.type=f}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catálogo de Plantillas · Máquina de Estudio — BY Alekz</title>
+<meta name="theme-color" content="#e8e5da">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem('alekz-theme'),s=localStorage.getItem('alekz-skin');if(t)d.dataset.theme=t;if(s&&s!=='base')d.dataset.skin=s;if(localStorage.getItem('alekz-still')==='1')d.classList.add('still')}catch(e){}</script>
+<style>
+/* =====================================================================
+   VOICE       Archivo de un observatorio: sobrio, numerado, exacto.
+   IDEA        Catálogo editorial (arquetipo Three Body de sitereel.ai):
+               marco de papel, lomo vertical numerado, cada plantilla como
+               una lámina con ficha técnica y vista previa en vivo.
+   PALETTE     Papel #E8E5DA, tinta #162022, blanco hueso #F1EEE4 y rojo de
+               observación #E26848 como único acento. Oscuro: tinta sobre
+               pizarra #101617.
+   TYPOGRAPHY  Barlow Condensed (display), Manrope (lectura), DM Mono en
+               mayúsculas con tracking (metadatos, contadores, atajos).
+   LAYOUT      Lomo vertical fijo de 76px + contenido: hero, filtros, grilla
+               de láminas y visor modal con iframe y ficha.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#E8E5DA,#101617);
+  --surface-1:light-dark(#F1EEE4,#162022);
+  --surface-2:light-dark(#DEDACD,#1D292B);
+  --ink:light-dark(#162022,#F1EEE4);
+  --muted:light-dark(#545C58,#9AA6A3);
+  --line:light-dark(rgba(22,32,34,.16),rgba(241,238,228,.13));
+  --line-2:light-dark(rgba(22,32,34,.3),rgba(241,238,228,.26));
+  --accent:light-dark(#C2492C,#E26848);
+  --accent-ink:light-dark(#F1EEE4,#101617);
+  --grid:light-dark(rgba(22,32,34,.06),rgba(241,238,228,.05));
+  --pattern:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  --pattern-size:44px 44px;
+  --r:4px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Barlow Condensed","Arial Narrow",sans-serif;
+  --sans:"Manrope",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root[data-skin=neon]{color-scheme:dark;--bg:#0D0221;--surface-1:#150834;--surface-2:#1E0D45;--ink:#F6F2FF;--muted:#BBA9E8;--line:rgba(255,47,176,.22);--line-2:rgba(34,228,255,.38);--accent:#FF2FB0;--accent-ink:#0D0221;--grid:rgba(34,228,255,.06)}
+:root[data-skin=disco]{color-scheme:dark;--bg:#120D05;--surface-1:#1B140A;--surface-2:#271C0D;--ink:#FFF8E6;--muted:#D6C196;--line:rgba(245,179,1,.2);--line-2:rgba(245,179,1,.4);--accent:#F5B301;--accent-ink:#120D05;--grid:rgba(245,179,1,.12);--pattern:radial-gradient(var(--grid) 1px,transparent 1.6px);--pattern-size:22px 22px}
+:root[data-skin=arcade]{color-scheme:dark;--bg:#040A07;--surface-1:#08130D;--surface-2:#0D1C14;--ink:#D8FFE8;--muted:#86C4A2;--line:rgba(57,255,136,.18);--line-2:rgba(57,255,136,.42);--accent:#39FF88;--accent-ink:#04110A;--grid:rgba(57,255,136,.06);--pattern:repeating-linear-gradient(0deg,rgba(57,255,136,.05) 0 1px,transparent 1px 4px);--pattern-size:auto}
+:root[data-skin=glass]{color-scheme:dark;--bg:#0A0F1E;--surface-1:rgba(255,255,255,.06);--surface-2:rgba(255,255,255,.1);--ink:#EEF2FF;--muted:#A9B3D3;--line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.3);--accent:#8AB4FF;--accent-ink:#0A0F1E;--grid:rgba(255,255,255,.035);--r:16px}
+:root[data-skin=glass] body{background:radial-gradient(60vw 50vh at 12% 8%,rgba(99,102,241,.3),transparent 70%),radial-gradient(50vw 45vh at 92% 20%,rgba(14,165,233,.24),transparent 70%),radial-gradient(60vw 50vh at 70% 100%,rgba(219,39,119,.2),transparent 70%),#0A0F1E}
+:root[data-skin=glass] .sf{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+:root[data-skin=neon] h1{text-shadow:0 0 24px rgba(255,47,176,.45)}
+:root[data-skin=arcade] h1,:root[data-skin=arcade] h2{font-family:var(--mono);letter-spacing:.01em}
+.fx{position:fixed;inset:auto 0 0 0;height:40vh;pointer-events:none;z-index:0;display:none}
+:root[data-skin=neon] .fx{display:block;background-image:linear-gradient(rgba(255,47,176,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(34,228,255,.4) 1px,transparent 1px);background-size:56px 56px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);opacity:.25}
+:root[data-skin=disco] .fx{display:block;inset:0;height:auto;background:conic-gradient(from 200deg at 50% -10%,transparent 0 8%,rgba(245,179,1,.09) 10%,transparent 13% 22%,rgba(34,201,142,.08) 24%,transparent 27% 36%,rgba(255,116,104,.07) 38%,transparent 41%)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15.5px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;background-image:var(--pattern);background-size:var(--pattern-size);pointer-events:none;z-index:0}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:500;letter-spacing:-.01em;line-height:.92;text-transform:uppercase;text-wrap:balance}
+h1{font-size:clamp(64px,10.5vw,168px)}
+h2{font-size:clamp(28px,2.6vw,38px)}
+p{margin:0;text-wrap:pretty}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font:400 11px/1.5 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.sf{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r)}
+.frame{position:relative;z-index:1;display:grid;grid-template-columns:76px minmax(0,1fr);min-height:100vh}
+.spine{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:18px 0}
+.spine .v{writing-mode:vertical-rl;transform:rotate(180deg);font:400 10px var(--mono);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);align-self:center}
+.spine .no{font:500 28px var(--display);writing-mode:vertical-rl}
+.page{padding:0 clamp(18px,3.6vw,56px) 80px}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;height:62px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);margin:0 calc(-1 * clamp(18px,3.6vw,56px));padding:0 clamp(18px,3.6vw,56px)}
+.mk{display:flex;align-items:center;gap:10px;margin-right:auto;font:500 20px var(--display);letter-spacing:.04em;text-transform:uppercase}
+.mk svg{color:var(--accent)}
+.ib{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 11px;border:1px solid var(--line-2);border-radius:var(--r);background:transparent;font:400 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ib:hover{border-color:var(--ink)}
+.ib.sq{width:34px;padding:0;justify-content:center}
+.ib.party{color:var(--accent);text-transform:none;letter-spacing:.02em}
+kbd{font:400 10px var(--mono);padding:1px 5px;border:1px solid var(--line-2);border-radius:3px;color:var(--muted)}
+.alekz{position:relative;display:inline-flex;align-items:baseline;gap:6px;height:34px;align-items:center;padding:0 12px;border:1px solid var(--line-2);border-radius:var(--r);background:transparent;overflow:hidden}
+.alekz b{font:400 9.5px var(--mono);letter-spacing:.24em;color:var(--muted)}
+.alekz i{position:relative;font:500 19px var(--display);font-style:normal;letter-spacing:.04em;text-transform:uppercase}
+.alekz i::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:2px;background:var(--accent);transform:scaleX(.2);transform-origin:left;animation:bar 3.6s var(--ease) infinite alternate}
+@keyframes bar{to{transform:scaleX(1)}}
+html.still .alekz i::after{animation:none;transform:scaleX(1)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px 48px;align-items:end;padding:clamp(40px,7vw,96px) 0 36px;border-bottom:1px solid var(--line)}
+.hero h1 span{color:var(--accent)}
+.hero aside{display:grid;gap:14px}
+.hero aside p{color:var(--muted)}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding-top:12px;gap:8px}
+.meta b{display:block;font:500 38px/1 var(--display)}
+.bar2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:20px 0}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button{height:32px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:transparent;font:400 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.search{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid var(--line-2);border-radius:var(--r);min-width:260px;background:var(--surface-1)}
+.search input{border:0;background:none;outline:none;width:100%;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.plate{display:grid;grid-template-rows:auto auto 1fr auto;text-align:left;padding:0;overflow:hidden;transition:transform .5s var(--ease),border-color .3s}
+.plate:hover{transform:translateY(-4px);border-color:var(--ink)}
+.plate .head{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.plate .pv{aspect-ratio:16/10;border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+.plate .pv svg{width:100%;height:100%;display:block;transition:transform 1s var(--ease)}
+.plate:hover .pv svg{transform:scale(1.04)}
+.plate .body{padding:14px;display:grid;gap:8px;align-content:start}
+.plate .body p{color:var(--muted);font-size:14px}
+.plate .foot{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.sw{display:flex}
+.sw i{width:14px;height:14px;border-radius:50%;border:1px solid var(--line-2);margin-left:-4px}
+.sw i:first-child{margin-left:0}
+.feat{display:flex;gap:6px;flex-wrap:wrap}
+.feat span{font:400 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border:1px solid var(--line);border-radius:3px;color:var(--muted)}
+.plate.out{display:none}
+.empty{grid-column:1/-1;display:grid;justify-items:center;gap:10px;padding:56px 16px;text-align:center;color:var(--muted)}
+.empty svg{color:var(--accent)}
+.ov{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:14px;background:color-mix(in srgb,#070a0b 60%,transparent);backdrop-filter:blur(4px);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.viewer{width:min(1280px,100%);height:min(860px,94vh);display:grid;grid-template-columns:minmax(0,1fr) 300px;background:var(--surface-1);border:1px solid var(--line-2);border-radius:calc(var(--r) + 4px);overflow:hidden;animation:pop .4s var(--ease)}
+:root[data-skin=glass] .viewer,:root[data-skin=glass] .dlg{background:rgba(20,26,48,.9)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.viewer iframe{width:100%;height:100%;border:0;background:#fff}
+.viewer aside{border-left:1px solid var(--line);padding:18px;display:grid;gap:14px;align-content:start;overflow:auto}
+.viewer dl{margin:0;display:grid;gap:8px}
+.viewer dt{font:400 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.viewer dd{margin:0 0 6px;font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 14px;border-radius:var(--r);border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.dlg{width:min(640px,100%);background:var(--surface-1);border:1px solid var(--line-2);border-radius:calc(var(--r) + 6px);padding:24px;display:grid;gap:14px;animation:pop .3s var(--ease)}
+.skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.skin{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-2);text-align:left;font-size:13px;font-weight:600}
+.skin[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.skin svg{width:100%;height:auto;display:block;border-radius:3px}
+.toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:70;display:grid;gap:8px;width:min(460px,calc(100% - 28px))}
+.toast{padding:12px 16px;border-radius:var(--r);background:var(--ink);color:var(--bg);font-size:14px;animation:pop .3s var(--ease)}
+.foot-note{padding:36px 0 0;border-top:1px solid var(--line);margin-top:40px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:1100px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.viewer{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.viewer aside{border-left:0;border-top:1px solid var(--line);max-height:38vh}}
+@media (max-width:720px){.frame{grid-template-columns:minmax(0,1fr)}.spine{display:none}.grid{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.hide-s{display:none}.search{min-width:0;flex:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="fx" aria-hidden="true"></div>
+<div class="frame">
+  <aside class="spine" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" stroke="var(--accent)" stroke-width="1.75"><circle cx="9" cy="10" r="5"/><circle cx="21" cy="10" r="5"/><circle cx="15" cy="21" r="5"/></svg><span class="v">Máquina de Estudio · Catálogo de interfaces · Estándar 2026</span><span class="no">03</span></aside>
+  <div class="page">
+    <header class="top">
+      <div class="mk"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Catálogo</div>
+      <button class="alekz" type="button" data-alekz title="Pausar o animar la firma"><b>BY</b><i>Alekz</i></button>
+      <button class="ib party" id="open-party" type="button">/husshuss</button>
+      <button class="ib sq" id="theme" type="button" aria-label="Cambiar tema"></button>
+    </header>
+    <section class="hero">
+      <div><span class="mono">Máquina de Estudio · Sistema de diseño BY Alekz</span><h1 style="margin-top:14px">Tres interfaces, <span>cero</span> plantillas de 2012.</h1></div>
+      <aside><p>Cada lámina es un archivo HTML autocontenido con su propia identidad visual, tema claro y oscuro, atajos de teclado y gráficos en SVG puro. Ábrela, cámbiale los datos y úsala.</p>
+        <div class="meta"><div><b class="num">3</b><span class="mono">Plantillas</span></div><div><b class="num">4</b><span class="mono">Temas fiesta</span></div><div><b class="num">0</b><span class="mono">Emojis</span></div></div></aside>
+    </section>
+    <div class="bar2">
+      <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
+      <label class="search sf"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Buscar plantilla o función" aria-label="Buscar plantilla"><kbd>/</kbd></label>
+    </div>
+    <section class="grid" id="grid" aria-label="Plantillas"></section>
+    <footer class="foot-note"><span class="mono">Abre cualquier lámina con Enter · Esc cierra el visor · Escribe /husshuss para el Modo Fiesta Productiva</span><span class="mono">github.com/Alekztr/maquina-de-estudio</span></footer>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root = document.documentElement;
+const P = { sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>' };
+const ic = (n, s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.setAttribute('role', 'status'); t.textContent = m; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 3600); }
+function overlay(html, cls, label) { const ov = document.createElement('div'); ov.className = 'ov'; ov.innerHTML = `<div class="${cls}" role="dialog" aria-modal="true" aria-label="${esc(label)}">${html}</div>`; const prev = document.activeElement; const close = () => { ov.remove(); document.removeEventListener('keydown', kd, true); prev && prev.focus && prev.focus(); }; const kd = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } }; document.addEventListener('keydown', kd, true); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); }); document.body.appendChild(ov); return { el: ov.firstElementChild, close }; }
+
+/* catálogo */
+/* arch: true = plantilla archivada (no se muestra en el catálogo; ver CLAUDE.md) */
+const T_ALL = [
+  { f: '01-simulador-evaluacion-pro.html', n: 'Simulador de Evaluación', c: 'Estudio', a: 'Tessel', p: ['#F3EFE6', '#3A4BFF', '#1B1D22'], d: 'Hoja de respuestas técnica con 7 formatos de pregunta, nota chilena al 60 %, diagnóstico de temas débiles y práctica de errores.', ft: ['7 formatos', 'Nota 1,0–7,0', 'Ctrl K', '/husshuss'], ty: 'sim' },
+  { f: '02-dashboard-control-gestion.html', n: 'Command Center de Gestión', c: 'Datos', a: 'Signalhouse · Fathom', p: ['#0B1A1F', '#FF7A5C', '#5CD3E0'], d: 'KPIs con sparklines, tabla financiera filtrable y ordenable y simulador What-If con cascada de EBITDA.', ft: ['Sparklines', 'What-If', 'CSV'], ty: 'dash', arch: true },
+  { f: '03-atlas-estudio-documentacion.html', n: 'Atlas de Estudio', c: 'Estudio', a: 'Fieldwork Collective', p: ['#FAFAF8', '#D9480F', '#111111'], d: 'Guía con índice colapsable y progreso de lectura, comparativas lado a lado, mapa conceptual SVG y tarjetas de recuerdo activo.', ft: ['Mapa SVG', 'Active Recall', '/husshuss'], ty: 'docs' },
+  { f: '04-simulador-procesos-fuerzas.html', n: 'Analizador de Fuerzas', c: 'Operación', a: 'TAVO 01', p: ['#030303', '#FFFFFF', '#F5B44A'], d: 'Campo de fuerzas de Lewin con pesos en vivo y alerta de efecto resorte, más análisis de cuellos de botella de procesos.', ft: ['Lewin', 'Cuellos', 'Exportar'], ty: 'force', arch: true },
+  { f: '05-bento-studio-showcase.html', n: 'Bento Showcase', c: 'Portafolio', a: 'Aster Nocturne · Tessel', p: ['#07120E', '#C99A7A', '#EFE6D2'], d: 'Portafolio oscuro en grilla bento asimétrica con filo luminoso, filtros animados, métricas y visor modal.', ft: ['Bento', 'Visor', 'Cifras'], ty: 'bento', arch: true },
+  { f: '06-wizard-diagnostico-scoring.html', n: 'Wizard de Diagnóstico', c: 'Datos', a: 'Halcyon', p: ['#FAF7F2', '#2A1F33', '#8F7BB8'], d: 'Diagnóstico paso a paso con escala Likert por teclado, radar SVG por dimensión y plan de acción priorizado.', ft: ['Likert 1–5', 'Radar', 'Plan'], ty: 'wiz', arch: true },
+  { f: '07-tablero-operaciones-kanban.html', n: 'Tablero Kanban', c: 'Operación', a: 'Forma T1', p: ['#030303', '#FF6B4A', '#F5B44A'], d: 'Columnas con arrastrar y soltar, drawer de edición, filtros, métricas de flujo y exportación o importación JSON.', ft: ['Drag & drop', 'WIP', 'JSON'], ty: 'kan' }
+];
+const PV = {
+  sim: p => `<rect width="320" height="200" fill="${p[0]}"/><path d="M0 40h320M0 80h320M0 120h320M0 160h320M64 0v200M128 0v200M192 0v200M256 0v200" stroke="${p[1]}" stroke-opacity=".08"/><rect x="20" y="24" width="190" height="152" rx="8" fill="#fff" fill-opacity=".85" stroke="${p[2]}" stroke-opacity=".15"/><rect x="34" y="40" width="120" height="8" rx="4" fill="${p[2]}"/>${[0, 1, 2, 3].map(i => `<rect x="34" y="${64 + i * 26}" width="162" height="18" rx="5" fill="${i === 1 ? p[1] : p[0]}" fill-opacity="${i === 1 ? .18 : 1}" stroke="${i === 1 ? p[1] : p[2]}" stroke-opacity="${i === 1 ? 1 : .15}"/><circle cx="44" cy="${73 + i * 26}" r="5" fill="${i === 1 ? p[1] : 'none'}" stroke="${p[2]}" stroke-opacity=".4"/>`).join('')}<rect x="222" y="24" width="78" height="152" rx="8" fill="#fff" fill-opacity=".85"/>${Array.from({ length: 15 }, (_, i) => `<circle cx="${238 + (i % 4) * 16}" cy="${44 + Math.floor(i / 4) * 18}" r="6" fill="${i < 7 ? p[1] : 'none'}" stroke="${p[2]}" stroke-opacity=".3"/>`).join('')}`,
+  dash: p => `<rect width="320" height="200" fill="${p[0]}"/>${[0, 1, 2, 3].map(i => `<rect x="${14 + i * 75}" y="14" width="68" height="44" rx="4" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".12"/><path d="M${20 + i * 75} 48 l10 -6 10 4 10 -10 10 3 10 -8" fill="none" stroke="${p[1]}" stroke-width="1.5"/>`).join('')}<rect x="14" y="68" width="186" height="118" rx="4" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".12"/>${[0, 1, 2, 3, 4, 5].map(i => `<path d="M24 ${86 + i * 16}h168" stroke="#fff" stroke-opacity=".1"/><rect x="140" y="${80 + i * 16}" width="${20 + i * 6}" height="5" rx="2" fill="${p[2]}" fill-opacity=".7"/>`).join('')}<rect x="208" y="68" width="98" height="118" rx="4" fill="#fff" fill-opacity=".04" stroke="#fff" stroke-opacity=".12"/>${[60, 30, 18, -14, 22].map((h, i) => `<rect x="${216 + i * 17}" y="${h > 0 ? 160 - h : 160}" width="11" height="${Math.abs(h)}" fill="${h > 0 ? p[2] : p[1]}"/>`).join('')}`,
+  docs: p => `<rect width="320" height="200" fill="${p[0]}"/><rect x="0" y="0" width="74" height="200" fill="${p[2]}" fill-opacity=".04"/><path d="M74 0v200" stroke="${p[2]}" stroke-opacity=".12"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="12" y="${20 + i * 22}" width="${i === 2 ? 50 : 40}" height="6" rx="3" fill="${i === 2 ? p[1] : p[2]}" fill-opacity="${i === 2 ? 1 : .3}"/>`).join('')}<rect x="92" y="22" width="150" height="14" rx="3" fill="${p[2]}"/><rect x="92" y="44" width="200" height="5" rx="2" fill="${p[2]}" fill-opacity=".3"/><rect x="92" y="54" width="180" height="5" rx="2" fill="${p[2]}" fill-opacity=".3"/><rect x="92" y="74" width="100" height="56" rx="6" fill="#fff" stroke="${p[2]}" stroke-opacity=".12"/><rect x="200" y="74" width="100" height="56" rx="6" fill="#fff" stroke="${p[2]}" stroke-opacity=".12"/><circle cx="196" cy="166" r="12" fill="${p[1]}"/>${[[150, 150], [242, 150], [150, 186], [242, 186]].map(([x, y]) => `<path d="M196 166L${x} ${y}" stroke="${p[2]}" stroke-opacity=".3"/><circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="${p[2]}" stroke-opacity=".4"/>`).join('')}`,
+  force: p => `<rect width="320" height="200" fill="${p[0]}"/>${Array.from({ length: 16 }, (_, i) => Array.from({ length: 10 }, (_, j) => `<circle cx="${10 + i * 20}" cy="${10 + j * 20}" r=".8" fill="#fff" fill-opacity=".25"/>`).join('')).join('')}<path d="M168 20v160" stroke="#fff" stroke-width="1.5"/>${[[40, 5], [70, 3], [100, 4], [130, 2]].map(([y, w]) => `<path d="M${160 - w * 24} ${y}h${w * 24 - 12}" stroke="#fff" stroke-width="${w * 2 + 3}"/><path d="M160 ${y}l-12 -${w + 6}v${w * 2 + 12}z" fill="#fff"/>`).join('')}${[[50, 4], [90, 2], [120, 3]].map(([y, w]) => `<path d="M${176 + w * 24} ${y}h-${w * 24 - 12}" stroke="${y === 50 ? p[2] : '#888'}" stroke-width="${w * 2 + 3}"/><path d="M176 ${y}l12 -${w + 6}v${w * 2 + 12}z" fill="${y === 50 ? p[2] : '#888'}"/>`).join('')}`,
+  bento: p => `<rect width="320" height="200" fill="${p[0]}"/>${[[12, 12, 140, 110], [158, 12, 150, 52], [158, 70, 72, 52], [236, 70, 72, 118], [12, 128, 216, 60]].map(([x, y, w, h], i) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${i % 2 ? '#1E2B22' : '#0C1A14'}" stroke="${i === 0 ? p[1] : p[2]}" stroke-opacity="${i === 0 ? 1 : .14}"/>`).join('')}<circle cx="82" cy="60" r="26" fill="none" stroke="${p[1]}"/><circle cx="82" cy="60" r="12" fill="${p[1]}"/><text x="24" y="168" font-family="Italiana,serif" font-size="22" fill="${p[2]}">Nocturna</text>`,
+  wiz: p => `<rect width="320" height="200" fill="${p[0]}"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${40 + i * 42}" y="20" width="36" height="4" rx="2" fill="${i < 3 ? p[1] : p[1]}" fill-opacity="${i < 3 ? 1 : .15}"/>`).join('')}<rect x="40" y="44" width="200" height="12" rx="3" fill="${p[1]}"/><rect x="40" y="62" width="150" height="12" rx="3" fill="${p[1]}"/>${[0, 1, 2, 3, 4].map(i => `<rect x="${40 + i * 49}" y="92" width="42" height="42" rx="9" fill="${i === 3 ? p[1] : '#fff'}" stroke="${p[1]}" stroke-opacity=".15"/><text x="${61 + i * 49}" y="119" text-anchor="middle" font-family="monospace" font-size="14" fill="${i === 3 ? p[0] : p[1]}">${i + 1}</text>`).join('')}<polygon points="250,150 274,162 270,186 236,190 224,166" fill="${p[2]}" fill-opacity=".3" stroke="${p[2]}"/><rect x="40" y="160" width="90" height="26" rx="13" fill="${p[1]}"/>`,
+  kan: p => `<rect width="320" height="200" fill="${p[0]}"/>${[0, 1, 2, 3].map(i => `<rect x="${10 + i * 76}" y="12" width="70" height="176" rx="6" fill="#0B0B0B" stroke="#fff" stroke-opacity=".1"/><rect x="${18 + i * 76}" y="20" width="30" height="5" rx="2" fill="#fff" fill-opacity=".7"/>${Array.from({ length: [3, 2, 2, 1][i] }, (_, k) => `<rect x="${16 + i * 76}" y="${34 + k * 44}" width="58" height="38" rx="4" fill="${p[0]}" stroke="#fff" stroke-opacity=".14"/><rect x="${66 + i * 76}" y="${40 + k * 44}" width="3" height="10" fill="${k === 0 ? p[1] : p[2]}"/><rect x="${21 + i * 76}" y="${54 + k * 44}" width="40" height="4" rx="2" fill="#fff" fill-opacity=".6"/>`).join('')}`).join('')}`
+};
+const T = T_ALL.filter(t => !t.arch);
+const CATS = ['Todas', ...new Set(T.map(t => t.c))];
+let cat = 'Todas', q = '';
+$('#filters').innerHTML = CATS.map(c => `<button type="button" data-c="${c}" aria-pressed="${c === cat}">${c} <span class="num">${c === 'Todas' ? T.length : T.filter(t => t.c === c).length}</span></button>`).join('');
+function draw() {
+  const list = T.map((t, i) => ({ t, i })).filter(({ t }) => (cat === 'Todas' || t.c === cat) && (!q || (t.n + ' ' + t.d + ' ' + t.ft.join(' ') + ' ' + t.a).toLowerCase().includes(q)));
+  $('#grid').innerHTML = list.length ? list.map(({ t, i }) => `<button type="button" class="plate sf" data-i="${i}" aria-label="Previsualizar ${esc(t.n)}"><div class="head"><span class="mono num">Lámina ${String(i + 1).padStart(2, '0')}</span><span class="mono">${esc(t.c)}</span></div><div class="pv"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${PV[t.ty](t.p)}</svg></div><div class="body"><h2>${esc(t.n)}</h2><p>${esc(t.d)}</p><div class="feat">${t.ft.map(f => `<span>${esc(f)}</span>`).join('')}</div></div><div class="foot"><span class="sw">${t.p.map(c => `<i style="background:${c}"></i>`).join('')}</span><span class="mono">Arquetipo ${esc(t.a)}</span></div></button>`).join('')
+    : `<div class="empty"><svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="8" y="8" width="18" height="22" rx="2"/><rect x="30" y="8" width="18" height="12" rx="2"/><rect x="30" y="24" width="18" height="24" rx="2" stroke-dasharray="3 3"/><rect x="8" y="34" width="18" height="14" rx="2" stroke-dasharray="3 3"/></svg><b style="color:var(--ink)">Ninguna lámina coincide</b><span>Prueba con "radar", "kanban" o "nota".</span></div>`;
+  $$('#grid [data-i]').forEach(b => b.onclick = () => openViewer(+b.dataset.i));
+}
+$$('#filters [data-c]').forEach(b => b.onclick = () => { cat = b.dataset.c; $$('#filters [data-c]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); draw(); });
+$('#q').oninput = e => { q = e.target.value.trim().toLowerCase(); draw(); };
+function openViewer(i) {
+  const t = T[i], url = 'templates/' + t.f;
+  const d = overlay(`<iframe src="${url}" title="Vista previa de ${esc(t.n)}" loading="lazy"></iframe><aside><div style="display:flex;justify-content:space-between;align-items:center"><span class="mono num">Lámina ${String(i + 1).padStart(2, '0')} / ${String(T.length).padStart(2, '0')}</span><button class="ib sq" type="button" data-close aria-label="Cerrar">${ic('x')}</button></div><h2>${esc(t.n)}</h2><p style="color:var(--muted);font-size:14px">${esc(t.d)}</p><dl><dt>Archivo</dt><dd class="num" style="font-size:12.5px;word-break:break-all">templates/${esc(t.f)}</dd><dt>Arquetipo sitereel.ai</dt><dd>${esc(t.a)}</dd><dt>Paleta</dt><dd><span class="sw">${t.p.map(c => `<i style="background:${c};width:20px;height:20px"></i>`).join('')}</span> <span class="num" style="font-size:12px;color:var(--muted)">${t.p.join(' · ')}</span></dd><dt>Funciones</dt><dd><span class="feat">${t.ft.map(f => `<span>${esc(f)}</span>`).join('')}</span></dd></dl><a class="btn" href="${url}" target="_blank" rel="noopener">${ic('ext')} Abrir en pestaña</a><button class="btn ghost" type="button" data-prev>Lámina anterior</button><button class="btn ghost" type="button" data-next>Lámina siguiente</button></aside>`, 'viewer', 'Vista previa ' + t.n);
+  d.el.querySelector('[data-close]').onclick = d.close;
+  d.el.querySelector('[data-prev]').onclick = () => { d.close(); openViewer((i - 1 + T.length) % T.length); };
+  d.el.querySelector('[data-next]').onclick = () => { d.close(); openViewer((i + 1) % T.length); };
+  d.el.querySelector('[data-close]').focus();
+}
+draw();
+
+/* tema, firma, /husshuss */
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paint = () => { $('#theme').innerHTML = ic(isDark() ? 'sun' : 'moon', 16); $('#theme').setAttribute('aria-label', isDark() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+$('#theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('alekz-theme', root.dataset.theme); } catch (e) {} paint(); if (root.dataset.skin) toast('El modo claro u oscuro aplica con el tema Base.'); };
+paint();
+$$('[data-alekz]').forEach(b => b.onclick = () => { const st = root.classList.toggle('still'); try { localStorage.setItem('alekz-still', st ? '1' : '0'); } catch (e) {} toast(st ? 'Firma en pausa.' : 'Firma animada.'); });
+const SKINS = [{ id: 'base', name: 'Base', c: ['#E8E5DA', '#C2492C', '#162022'] }, { id: 'neon', name: "Neon 80's", c: ['#0D0221', '#FF2FB0', '#22E4FF'] }, { id: 'disco', name: 'Disco Fever', c: ['#120D05', '#F5B301', '#22C98E'] }, { id: 'arcade', name: 'Cyber Arcade', c: ['#040A07', '#39FF88', '#4D8DFF'] }, { id: 'glass', name: 'Modern Glass', c: ['#0A0F1E', '#8AB4FF', '#DB2777'] }];
+const sw = c => `<svg viewBox="0 0 120 56" aria-hidden="true"><rect width="120" height="56" fill="${c[0]}"/><path d="M0 44h120M0 50h120M20 56V38M60 56V38M100 56V38" stroke="${c[2]}" stroke-opacity=".35"/><rect x="10" y="10" width="46" height="6" rx="3" fill="${c[1]}"/><rect x="10" y="22" width="70" height="4" rx="2" fill="${c[2]}" fill-opacity=".7"/><circle cx="98" cy="18" r="8" fill="none" stroke="${c[1]}" stroke-width="2"/></svg>`;
+function openParty() {
+  const cur = root.dataset.skin || 'base';
+  const d = overlay(`<span class="mono">/husshuss · Modo Fiesta Productiva</span><h2>La fiesta de hoy es el foco.</h2><p style="color:var(--muted)">Elegiste estudiar en vez de salir. Esa decisión suma. El tema elegido se aplica al catálogo, al simulador y al atlas.</p><div class="skins">${SKINS.map(s => `<button class="skin" type="button" data-skin="${s.id}" aria-pressed="${s.id === cur}">${sw(s.c)}<span>${esc(s.name)}</span></button>`).join('')}</div><div><button class="btn ghost" type="button" data-no>Cerrar</button></div>`, 'dlg sf', 'Modo Fiesta Productiva');
+  d.el.querySelectorAll('[data-skin]').forEach(b => b.onclick = () => { const id = b.dataset.skin; if (id === 'base') delete root.dataset.skin; else root.dataset.skin = id; try { localStorage.setItem('alekz-skin', id); } catch (e) {} d.el.querySelectorAll('[data-skin]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); toast(id === 'base' ? 'Tema Base restaurado. El foco sigue intacto.' : 'Modo Fiesta Productiva: ' + SKINS.find(s => s.id === id).name + '. Priorizar el estudio también es celebrar.'); });
+  d.el.querySelector('[data-no]').onclick = d.close; d.el.querySelector('[aria-pressed=true]').focus();
+}
+$('#open-party').onclick = openParty;
+let typed = '';
+document.addEventListener('keydown', e => {
+  const tg = e.target.tagName;
+  if ((e.key === '/' && tg !== 'INPUT') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { if (!$('.ov')) { e.preventDefault(); $('#q').focus(); } }
+  if (tg === 'INPUT') { if (e.key === 'Escape') { e.target.value = ''; q = ''; draw(); e.target.blur(); } return; }
+  if (e.key.length === 1) { typed = (typed + e.key.toLowerCase()).slice(-9); if (typed === '/husshuss') { typed = ''; if ($('.ov')) return; openParty(); } }
+});
+})();
+</script>
+<!-- alekz-mascot:start -->
+<style id="alekz-mascot-css">
+/* Mascota BY Alekz: personaje original (cara sonriente con lentes y pelo en punta) en SVG puro.
+   Cada 5 a 7 minutos hace UNO de 7 gestos discretos, en orden impredecible
+   (bolsa barajada, sin repetir el último): lentes de sol 8 s, siesta, brillo de
+   diente, guiño, mirada de reojo, sonrojo y bostezo. Pensados para sacar una
+   sonrisa sin interrumpir el estudio. El botón "Animaciones" de la barra las enciende o apaga TODAS. */
+.alekz-face{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink,currentColor);position:relative;flex:none}
+.alekz-face svg{width:34px;height:34px;overflow:visible;transform-origin:50% 90%}
+.alekz-face .closed,.alekz-face .spark,.alekz-face .zz,.alekz-face .shades,.alekz-face .blush,.alekz-face .yawn{opacity:0;transition:opacity .45s ease}
+.alekz-face .eye,.alekz-face .smile{transition:opacity .3s ease}
+/* 1 · lentes de sol (8 s) */
+.alekz-face.m-shades .shades{opacity:1;animation:am-shades .6s cubic-bezier(.22,1,.36,1)}
+@keyframes am-shades{from{transform:translateY(-4px)}}
+/* 2 · siesta */
+.alekz-face.m-sleep svg{animation:am-nod 6s ease-in-out}
+.alekz-face.m-sleep .eye{opacity:0}
+.alekz-face.m-sleep .closed{opacity:1}
+.alekz-face.m-sleep .zz{animation:am-zz 3s ease-out 2 .4s}
+@keyframes am-nod{0%,100%{transform:none}15%,85%{transform:rotate(-6deg)}}
+@keyframes am-zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(4px,-7px)}}
+/* 3 · brillo de diente */
+.alekz-face .spark{transform-origin:24px 30px;transform-box:view-box}
+.alekz-face.m-sparkle .spark{animation:am-spark 1.6s ease-out}
+@keyframes am-spark{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.5) rotate(90deg)}}
+/* 4 · guiño */
+.alekz-face.m-wink .eye.r{opacity:0}
+.alekz-face.m-wink .closed.r{opacity:1}
+/* 5 · mirada de reojo */
+.alekz-face.m-look .eye{animation:am-look 2.8s ease-in-out}
+@keyframes am-look{0%,100%{transform:none}20%,45%{transform:translateX(-1.5px)}60%,85%{transform:translateX(1.5px)}}
+/* 6 · sonrojo */
+.alekz-face.m-blush .blush{opacity:.55}
+.alekz-face.m-blush .eye{opacity:0}
+.alekz-face.m-blush .closed{opacity:1}
+/* 7 · bostezo */
+.alekz-face.m-yawn .smile{opacity:0}
+.alekz-face.m-yawn .yawn{opacity:1;animation:am-yawn 2.6s ease-in-out}
+.alekz-face.m-yawn .eye{opacity:0}
+.alekz-face.m-yawn .closed{opacity:1}
+.alekz-face .yawn{transform-origin:20px 30px;transform-box:view-box}
+@keyframes am-yawn{0%,100%{transform:scaleY(.4)}40%,70%{transform:scaleY(1)}}
+.alekz-calm{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:500 12.5px/1 system-ui,sans-serif;cursor:pointer}
+.alekz-calm .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.alekz-calm[aria-pressed=true] .dot{background:var(--ok,#2BB673);border-color:var(--ok,#2BB673)}
+.alekz-calm[aria-pressed=false]{color:var(--muted,currentColor)}
+@media (max-width:640px){.alekz-calm span{display:none}.alekz-calm{width:34px;padding:0;justify-content:center}}
+.alekz-tool{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:600 12.5px/1 var(--font-body,system-ui),system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.alekz-tool:hover{border-color:var(--ink,currentColor)}
+.alekz-type b{font:600 15px/1 var(--font-display,Georgia),Georgia,serif;letter-spacing:-.02em}
+@media (max-width:760px){.alekz-tool span{display:none}.alekz-tool{padding:0 9px}}
+/* Perfiles tipográficos sin dependencias externas (Aa). Píxel usa la fuente de Minecraft
+   (Minecraft/Minecraftia/Monocraft) solo si está instalada en el equipo. */
+html[data-type=editorial]{--font-display:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--font-body:'Seravek','Segoe UI',Optima,'Gill Sans',sans-serif;--font-mono:'SF Mono','Cascadia Code',Consolas,monospace;--font-accent:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif}
+html[data-type=swiss]{--font-display:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-body:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-mono:'SF Mono',Consolas,'Cascadia Code',monospace;--font-accent:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif}
+html[data-type=pixel]{--font-display:'Minecraft','Minecraftia','Monocraft','Press Start 2P','VT323','Lucida Console','Courier New',monospace;--font-body:'Minecraft','Minecraftia','Monocraft','VT323','Lucida Console','Courier New',monospace;--font-mono:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace;--font-accent:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace}
+html[data-type=pixel] body{-webkit-font-smoothing:none;font-smooth:never;letter-spacing:.01em}
+html[data-type=pixel] em{font-style:normal}
+html[data-type=pixel] h1,html[data-type=pixel] h2,html[data-type=pixel] h3{letter-spacing:0;font-weight:400}
+html[data-type=editorial],html[data-type=swiss],html[data-type=pixel]{--sans:var(--font-body);--display:var(--font-display);--serif:var(--font-accent);--mono:var(--font-mono)}
+html[data-type=swiss] .num,html[data-type=swiss] .mono,html[data-type=swiss] [class*=timer],html[data-type=swiss] b{font-variant-numeric:tabular-nums}
+html[data-type=swiss] em{font-style:normal;font-weight:600}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.calm .fx{display:none!important}
+</style>
+<script id="alekz-mascot-js">
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const FACE = `<svg viewBox="0 0 40 40" fill="none" stroke="#1B1D22" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="20" cy="22" r="14" fill="#F3D2B4"/>
+    <path d="M6.5 19C6 10.5 12.5 5 20 5s14 5.5 13.5 14l-3-3.6-2.6 3-2.4-4.4-2.8 3.6-2.7-4.6-2.7 4.6-2.8-3.6-2.4 4.4-2.6-3z" fill="#2B2118"/>
+    <ellipse class="blush" cx="10.6" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <ellipse class="blush" cx="29.4" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <rect x="9" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <rect x="21.5" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <path d="M18.5 21h3"/>
+    <circle class="eye l" cx="13.8" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <circle class="eye r" cx="26.2" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <path class="closed l" d="M12 22q1.8 1.4 3.6 0"/>
+    <path class="closed r" d="M24.4 22q1.8 1.4 3.6 0"/>
+    <g class="shades"><rect x="8.4" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><rect x="21" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><path d="M18.6 20.6h2.8" stroke="#121212" stroke-width="2"/><path d="M10.8 19.6l2 2.6M23.4 19.6l2 2.6" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.1"/></g>
+    <path class="smile" d="M13.5 28.5q6.5 6 13 0z" fill="#FFFFFF"/>
+    <ellipse class="yawn" cx="20" cy="30.4" rx="2.6" ry="3" fill="#5A2E2A"/>
+    <path class="spark" d="M24 26.4v7.2M20.4 30h7.2M21.6 27.6l4.8 4.8M26.4 27.6l-4.8 4.8" stroke="#F5B301" stroke-width="1.4"/>
+    <g class="zz" stroke="none" fill="currentColor" font-family="system-ui,sans-serif" font-weight="700"><text x="32" y="10" font-size="6">z</text><text x="35.5" y="5.5" font-size="4.5">z</text></g>
+  </svg>`;
+  const PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
+  const PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>';
+  const header = document.querySelector('header.top');
+  const brand = header && header.querySelector('.brand, .mark, .mk');
+  if (!brand) return;
+  const old = brand.querySelector('svg');
+  const face = document.createElement('span');
+  face.className = 'alekz-face'; face.setAttribute('role', 'img'); face.setAttribute('aria-label', 'Mascota BY Alekz'); face.innerHTML = FACE;
+  if (old) old.replaceWith(face); else brand.prepend(face);
+  const calmBtn = document.createElement('button');
+  calmBtn.type = 'button'; calmBtn.className = 'alekz-calm'; calmBtn.id = 'alekz-calm';
+  const themeBtn = header.querySelector('#theme');
+  if (themeBtn) themeBtn.before(calmBtn); else header.querySelector('.wrap, .top')?.append(calmBtn) || header.append(calmBtn);
+  /* Star del repositorio */
+  const REPO = 'https://github.com/Alekztr/maquina-de-estudio';
+  const star = document.createElement('a');
+  star.className = 'alekz-tool alekz-star'; star.href = REPO; star.target = '_blank'; star.rel = 'noopener noreferrer';
+  star.setAttribute('data-repo-star', ''); star.setAttribute('aria-label', 'Dale una estrella al repositorio en GitHub'); star.title = 'Dale una estrella al repositorio en GitHub';
+  star.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Star</span>';
+  calmBtn.before(star);
+  /* Selector tipográfico Aa: Original / Editorial / Suiza */
+  const TYPES = [['original', 'Original'], ['editorial', 'Editorial'], ['swiss', 'Suiza'], ['pixel', 'Píxel']];
+  const typeBtn = document.createElement('button');
+  typeBtn.type = 'button'; typeBtn.className = 'alekz-tool alekz-type';
+  const paintType = () => { const cur = root.dataset.type || 'original', t = TYPES.find(x => x[0] === cur) || TYPES[0]; typeBtn.innerHTML = '<b>Aa</b><span>' + t[1] + '</span>'; typeBtn.setAttribute('aria-label', 'Tipografía: ' + t[1] + '. Cambiar estilo tipográfico'); typeBtn.title = 'Tipografía: ' + t[1] + ' (clic para cambiar)'; };
+  typeBtn.addEventListener('click', () => { const i = TYPES.findIndex(x => x[0] === (root.dataset.type || 'original')); const nx = TYPES[(i + 1) % TYPES.length][0]; if (nx === 'original') delete root.dataset.type; else root.dataset.type = nx; store.set('studyhub:prefs:font', nx); paintType(); });
+  calmBtn.before(typeBtn); paintType();
+  const isCalm = () => root.classList.contains('calm');
+  const killSmil = () => { if (isCalm()) document.querySelectorAll('animate,animateTransform,animateMotion').forEach(a => a.remove()); };
+  const paint = () => { const c = isCalm(); calmBtn.setAttribute('aria-pressed', String(!c)); calmBtn.innerHTML = '<i class="dot" aria-hidden="true"></i><span>Animaciones</span>'; calmBtn.setAttribute('aria-label', c ? 'Animaciones desactivadas. Activar' : 'Animaciones activadas. Desactivar'); calmBtn.title = c ? 'Animaciones: desactivadas (clic para activar)' : 'Animaciones: activadas (clic para desactivar)'; };
+  const setCalm = on => { root.classList.toggle('calm', on); window.ALEKZ_CALM = on; store.set('alekz-calm', on ? '1' : '0'); if (on) { root.classList.add('still'); store.set('alekz-still', '1'); killSmil(); stop(); } paint(); schedule(); };
+  calmBtn.addEventListener('click', () => setCalm(!isCalm()));
+  new MutationObserver(killSmil).observe(document.body, { childList: true, subtree: true });
+
+  /* 7 gestos discretos [clase, duración ms] */
+  const EVENTS = [['m-shades', 8000], ['m-sleep', 6000], ['m-sparkle', 1600], ['m-wink', 900], ['m-look', 2800], ['m-blush', 3500], ['m-yawn', 2600]];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = null, endT = null, bag = [], last = '', current = '';
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const nextEvent = () => {
+    if (!bag.length) { bag = shuffle(EVENTS.slice()); if (bag[0][0] === last) bag.push(bag.shift()); }
+    return bag.shift();
+  };
+  function stop() { clearTimeout(endT); if (current) face.classList.remove(current); current = ''; }
+  const play = () => {
+    if (isCalm() || reduce.matches || document.hidden || current) return;
+    const [cls, ms] = nextEvent();
+    last = current = cls; face.classList.add(cls);
+    endT = setTimeout(stop, ms);
+  };
+  /* cada 5 a 7 minutos, con instante aleatorio dentro de esa ventana */
+  function schedule() { clearTimeout(timer); if (isCalm()) return; timer = setTimeout(() => { play(); schedule(); }, 300000 + Math.random() * 120000); }
+  face.style.cursor = 'pointer'; face.title = 'Haz clic y mira qué hace';
+  face.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); stop(); play(); });
+  window.ALEKZ_CALM = store.get('alekz-calm') === '1';
+  root.classList.toggle('calm', window.ALEKZ_CALM);
+  window.ALEKZ_MASCOT = { play, events: EVENTS.map(e => e[0]) };
+  killSmil(); paint(); schedule();
+})();
+</script>
+<!-- alekz-mascot:end -->
+</body>
+</html>

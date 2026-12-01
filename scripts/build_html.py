@@ -12,6 +12,7 @@ import argparse
 import base64
 import json
 import mimetypes
+import re
 import sys
 from pathlib import Path
 from repo_meta import get_repo_metadata
@@ -75,12 +76,43 @@ def resolve_cover(cover_arg: str) -> str:
     return ""
 
 
+PRO_TEMPLATE_PATH = ROOT / "templates" / "01-simulador-evaluacion-pro.html"
+PAYLOAD_RE = re.compile(r'(<script id="quiz-payload" type="application/json">)(.*?)(</script>)', re.DOTALL)
+
+
+def build_pro(data: dict, out_path: Path, theme_arg: str, embedded_count: int) -> None:
+    """Inyecta quiz_data.json en la plantilla pro (01) reemplazando su payload de muestra."""
+    html = PRO_TEMPLATE_PATH.read_text(encoding="utf-8")
+    safe_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    html, n = PAYLOAD_RE.subn(lambda m: m.group(1) + safe_json + m.group(3), html, count=1)
+    if n != 1:
+        print("ERROR: la plantilla pro no contiene <script id=\"quiz-payload\">.")
+        sys.exit(1)
+    key = (theme_arg or "auto").strip().lower()
+    if key in {"oscuro", "dark"}:
+        html = html.replace('<html lang="es">', '<html lang="es" data-theme="dark">', 1)
+    elif key in {"tecnico", "editorial", "esmeralda", "light", "claro"}:
+        html = html.replace('<html lang="es">', '<html lang="es" data-theme="light">', 1)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(html, encoding="utf-8")
+    print(
+        f"OK: {out_path} generado (plantilla pro) | {len(data.get('questions', []))} preguntas | "
+        f"{embedded_count} diagramas Base64"
+    )
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--quiz", default=str(BUILD_DIR / "quiz_data.json"))
     parser.add_argument("--out", default=str(OUTPUT_DIR / "estudio.html"))
     parser.add_argument("--theme", default="auto")
     parser.add_argument("--cover", default="none")
+    parser.add_argument(
+        "--template",
+        default="pro",
+        choices=["pro", "clasico"],
+        help="pro = templates/01-simulador-evaluacion-pro.html (estándar 2026); clasico = templates/estudio_base.html",
+    )
     args = parser.parse_args()
 
     quiz_path = Path(args.quiz)
@@ -99,6 +131,10 @@ def main():
             if asset_file.exists():
                 item["asset"] = file_to_data_uri(asset_file)
                 embedded_count += 1
+
+    if args.template == "pro":
+        build_pro(data, Path(args.out), args.theme, embedded_count)
+        return
 
     meta = get_repo_metadata()
     theme = resolve_theme(args.theme)

@@ -7,7 +7,7 @@ Ejecuta el pipeline completo de **Máquina de Estudio** siguiendo estas fases en
 
 ## Fase 1: Verificación de `input/` y Entrevista Interactiva (`AskUserQuestion`)
 1. Revisa qué archivos hay en `input/` (ignorando `.gitkeep` y archivos llamados `portada.*`). Si no hay clases, pide al usuario que coloque sus archivos (`PDF`, `PPTX`, `DOCX`, `MD`, `TXT`) en `input/` y detente.
-2. Usa la herramienta `AskUserQuestion` para hacer **4 preguntas claras** al estudiante antes de gastar tokens generando contenido:
+2. Usa la herramienta `AskUserQuestion` para hacer **5 preguntas claras** al estudiante antes de gastar tokens generando contenido:
    - **Pregunta 1 — Cantidad de preguntas:**
      - `50 preguntas (Recomendado)` — *Ideal para una clase o unidad. Consumo mínimo de tokens.*
      - `250 preguntas` — *Certamen o ramo completo. Consumo medio (se genera en lotes de 50).*
@@ -27,6 +27,12 @@ Ejecuta el pipeline completo de **Máquina de Estudio** siguiendo estas fases en
      - `Sin imagen extra (Solo diagramas de la clase)`
      - `Usar imagen en input/portada.*` — *Incrusta una foto/banner propio en el encabezado.*
      - *(Puede usar **Other** para indicar la ruta de una imagen en su PC).*
+
+   - **Pregunta 5 — Qué generar (multiSelect: true):**
+     - `Simulador de evaluación (Recomendado)` — *Plantilla `templates/01-simulador-evaluacion-pro.html`. Es el default: si el usuario no elige nada más, se genera solo este.*
+     - `Atlas de estudio` — *Guía de lectura con mapa conceptual y tarjetas de recuerdo activo (`templates/03-atlas-estudio-documentacion.html`).*
+     - `Tablero Kanban de estudio` — *Planificador de tareas de estudio por ramo (`templates/07-tablero-operaciones-kanban.html`).*
+     - *(Puede elegir uno solo o varios. Genera únicamente lo que pida; por defecto, solo el simulador).*
 
 ## Fase 2: Extracción Acelerada por GPU/CPU (`0 tokens`)
 - Ejecuta:
@@ -53,6 +59,12 @@ Ejecuta el pipeline completo de **Máquina de Estudio** siguiendo estas fases en
 - Si falla (`exit 1`), corrige `build/quiz_data.json` hasta que imprima `OK`.
 
 ## Fase 5: Compilación Instantánea del HTML (`0 tokens`)
+- **Simulador (default):** compila con la plantilla pro y un nombre de archivo representativo del ramo y la evaluación (nunca solo `estudio.html`):
+  ```bash
+  python scripts/build_html.py --theme "<tema_o_hex>" --out "output/<ramo>-<evaluacion>-simulador.html"
+  ```
+- **Atlas o Kanban (solo si el usuario los pidió):** copia la plantilla correspondiente a `output/<ramo>-atlas.html` o `output/<ramo>-kanban.html` y reemplaza únicamente sus datos de ejemplo por contenido de `build/corpus.md` (capítulos, nodos y tarjetas en el Atlas; tareas por unidad en el Kanban). No reescribas HTML, CSS ni JS.
+
 - Ejecuta `scripts/build_html.py` pasando las preferencias elegidas en la Fase 1 (tema/color hex y ruta de portada si aplica):
   ```bash
   python scripts/build_html.py --theme "<tema_o_hex>" --cover "<ruta_o_none>"

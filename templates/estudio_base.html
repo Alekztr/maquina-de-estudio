@@ -274,7 +274,7 @@
     <div style="display:flex;align-items:center;gap:10px;">
       <img src="__SHIELD_URL__" alt="GitHub Stars" data-optional-badge="true" onerror="this.style.display='none'" style="height:20px;">
       <a href="__REPO_URL__" data-repo-star="true" target="_blank" rel="noopener noreferrer" class="star-btn"
-         onclick="localStorage.setItem('maquina_estudio_starred','1');this.textContent='⭐ ¡Gracias por tu Star!';">
+         onclick="try{localStorage.setItem('maquina_estudio_starred','1')}catch(e){};this.textContent='⭐ ¡Gracias por tu Star!';">
         ⭐ Dale Star al repo en GitHub
       </a>
     </div>
@@ -311,14 +311,16 @@
   </main>
 
   <div class="modal-zoom" id="zoom-modal" onclick="this.classList.remove('open')">
-    <img id="zoom-img" src="" alt="Diagrama ampliado" />
+    <img id="zoom-img" src="" alt="Diagrama ampliado" data-optional-badge="true" />
   </div>
 
   <script id="quiz-payload" type="application/json">__QUIZ_JSON__</script>
   <script>
-    if (localStorage.getItem('maquina_estudio_starred') === '1') {
-      document.querySelectorAll('[data-repo-star]').forEach(el => el.textContent = '⭐ ¡Gracias por tu Star!');
-    }
+    try {
+      if (localStorage.getItem('maquina_estudio_starred') === '1') {
+        document.querySelectorAll('[data-repo-star]').forEach(el => el.textContent = '⭐ ¡Gracias por tu Star!');
+      }
+    } catch (e) { /* localStorage no disponible (p. ej. vista previa data:) */ }
 
     const RAW_DATA = JSON.parse(document.getElementById('quiz-payload').textContent);
     const TYPE_LABELS = {

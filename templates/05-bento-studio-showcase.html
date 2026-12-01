@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script data-alekz-calm>try{var h=document.documentElement,f=localStorage.getItem('studyhub:prefs:font');if(localStorage.getItem('alekz-calm')==='1')h.classList.add('calm','still');if(f&&f!=='original')h.dataset.type=f}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nocturna Lab · Portafolio — BY Alekz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem('alekz-theme');if(t)d.dataset.theme=t;if(localStorage.getItem('alekz-still')==='1')d.classList.add('still')}catch(e){}</script>
+<style>
+/* =====================================================================
+   VOICE       Estudio de producto nocturno: lujo silencioso, oficio visible.
+   IDEA        Vitrina de noche (arquetipos Aster Nocturne y Tessel de
+               sitereel.ai): piezas en una grilla bento asimétrica que se
+               iluminan con un filo de 1px al pasar el cursor, como vidrio
+               al recibir luz.
+   PALETTE     Bosque nocturno #07120E, musgo #1E2B22, champagne #EFE6D2 y
+               oro rosa #C99A7A como único acento. Variante clara sobre
+               papel champagne.
+   TYPOGRAPHY  Italiana (display de lujo), Manrope 300–600 (lectura),
+               DM Mono en mayúsculas con tracking 0.2em (etiquetas, cifras).
+   LAYOUT      Encabezado editorial + métricas animadas + filtros + bento
+               de 12 columnas con piezas 2x2, 1x2 y 2x1; visor modal.
+   ===================================================================== */
+:root{
+  color-scheme:dark light;
+  --bg:light-dark(#F3ECDD,#07120E);
+  --surface-1:light-dark(#FBF7EE,#0C1A14);
+  --surface-2:light-dark(#E8DEC9,#1E2B22);
+  --ink:light-dark(#14201A,#EFE6D2);
+  --muted:light-dark(#5D5A4E,#A9A493);
+  --line:light-dark(rgba(20,32,26,.14),rgba(239,230,210,.12));
+  --line-2:light-dark(rgba(20,32,26,.28),rgba(239,230,210,.26));
+  --accent:light-dark(#9A6544,#C99A7A);
+  --accent-ink:light-dark(#FBF7EE,#07120E);
+  --r:18px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Italiana",Georgia,serif;
+  --sans:"Manrope",system-ui,sans-serif;
+  --mono:"DM Mono",ui-monospace,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:300 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:-20%;pointer-events:none;background:radial-gradient(40vw 30vw at 80% 0%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 70%),radial-gradient(30vw 30vw at 0% 70%,color-mix(in srgb,var(--surface-2) 70%,transparent),transparent 70%);z-index:0}
+h1,h2,h3{margin:0;font-family:var(--display);font-weight:400;letter-spacing:.01em;line-height:.98;text-wrap:balance}
+h1{font-size:clamp(52px,8.4vw,128px)}
+h2{font-size:clamp(28px,3vw,40px)}
+p{margin:0;text-wrap:pretty}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:1.5px solid var(--accent);outline-offset:3px}
+.label{font:400 11.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:0 max(3.4vw,18px)}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.mark{display:flex;align-items:center;gap:12px;margin-right:auto;font:400 22px var(--display);letter-spacing:.06em}
+.mark svg{color:var(--accent)}
+.nav{display:flex;gap:22px}
+.nav a{color:var(--muted);text-decoration:none;font:400 12px var(--mono);letter-spacing:.18em;text-transform:uppercase}
+.nav a:hover{color:var(--ink)}
+.ib{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:transparent}
+.ib:hover{border-color:var(--accent)}
+.alekz{position:relative;display:inline-flex;align-items:baseline;gap:6px;padding:5px 12px;border:1px solid var(--line-2);border-radius:999px;background:transparent;line-height:1;overflow:hidden}
+.alekz b{font:400 9.5px var(--mono);letter-spacing:.24em;color:var(--muted)}
+.alekz i{font:400 17px var(--display);font-style:normal;letter-spacing:.04em;background:linear-gradient(100deg,var(--ink) 30%,var(--accent) 50%,var(--ink) 70%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{from{background-position:120% 0}to{background-position:-120% 0}}
+html.still .alekz i{animation:none;background-position:0 0}
+.hero{padding:clamp(56px,9vw,128px) 0 40px;display:grid;gap:30px}
+.hero .ln{display:block;overflow:hidden}
+.hero .ln span{display:inline-block;animation:rise 1.2s var(--ease) both}
+.hero .ln:nth-child(2) span{animation-delay:.12s}
+@keyframes rise{from{transform:translateY(105%)}}
+.hero .acc{color:var(--accent)}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero-foot p{max-width:46ch;color:var(--muted);font-size:17px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:28px 0 36px}
+.metrics div{padding:22px 0;display:grid;gap:8px}
+.metrics div + div{border-left:1px solid var(--line);padding-left:22px}
+.metrics b{font:400 clamp(34px,4vw,56px)/1 var(--display);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.filters button{height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;font:400 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--muted);transition:all .35s var(--ease)}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button span{opacity:.6;margin-left:6px}
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:240px;grid-auto-flow:dense;gap:12px;padding-bottom:80px}
+.tile{position:relative;border-radius:var(--r);background:var(--surface-1);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-rows:minmax(0,1fr) auto;text-align:left;padding:0;transition:transform .6s var(--ease),opacity .45s var(--ease),border-color .3s}
+.tile::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),var(--accent),transparent 55%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .35s;pointer-events:none}
+.tile:hover::after,.tile:focus-visible::after{opacity:1}
+.tile:hover{transform:translateY(-3px)}
+.tile.w2{grid-column:span 2}.tile.h2{grid-row:span 2}
+.tile.out{opacity:0;transform:scale(.96);pointer-events:none;position:absolute;visibility:hidden}
+.tile .art{position:relative;overflow:hidden}
+.tile .art svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s var(--ease)}
+.tile:hover .art svg{transform:scale(1.05)}
+.tile .cap{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:16px 18px;border-top:1px solid var(--line);background:var(--surface-1)}
+.tile .cap h3{font-size:24px}
+.tile .cap .arrow{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;transition:all .35s var(--ease)}
+.tile:hover .arrow{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:rotate(-45deg)}
+.quote{grid-column:span 2;padding:28px;display:grid;align-content:space-between;background:var(--surface-2)}
+.quote p{font:400 clamp(24px,2.4vw,34px)/1.15 var(--display)}
+.empty{grid-column:1/-1;display:grid;justify-items:center;gap:10px;padding:60px 16px;color:var(--muted);text-align:center}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#020504 70%,transparent);backdrop-filter:blur(6px);animation:fade .3s var(--ease)}
+@keyframes fade{from{opacity:0}}
+.viewer{width:min(1100px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);background:var(--surface-1);border:1px solid var(--line-2);border-radius:22px;animation:pop .5s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.viewer .art{position:relative;min-height:420px}
+.viewer .art svg{position:absolute;inset:0;width:100%;height:100%}
+.viewer .info{padding:28px;display:grid;gap:18px;align-content:start}
+.viewer dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;border-top:1px solid var(--line);padding-top:16px}
+.viewer dt{font:400 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.viewer dd{margin:0;font-size:14.5px;text-align:right}
+.vnav{display:flex;gap:8px;align-items:center}
+.pill{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line-2);background:transparent;display:inline-flex;align-items:center;gap:8px;font:400 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.pill.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:grid;gap:8px}
+.toast{padding:12px 18px;border-radius:999px;background:var(--ink);color:var(--bg);font:400 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;animation:fade .3s}
+@media (max-width:1000px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.viewer{grid-template-columns:minmax(0,1fr)}.viewer .art{min-height:260px}.nav{display:none}}
+@media (max-width:620px){.bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:260px}.tile.w2,.quote{grid-column:span 1}.tile.h2{grid-row:span 1}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics div:nth-child(3){border-left:0;padding-left:0}.hero-foot{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="mark"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="13" cy="13" r="11"/><path d="M13 2a11 11 0 0 1 0 22" fill="currentColor" fill-opacity=".2"/><path d="M13 7v12M7 13h12"/></svg>Nocturna Lab</div>
+  <nav class="nav" aria-label="Secciones"><a href="#obra">Obra</a><a href="#cifras">Cifras</a><a href="#contacto">Contacto</a></nav>
+  <button class="alekz" type="button" data-alekz title="Pausar o animar la firma"><b>BY</b><i>Alekz</i></button>
+  <button class="ib" id="theme" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <span class="label">Estudio de producto digital · Santiago · Est. 2019</span>
+    <h1><span class="ln"><span>Interfaces que</span></span><span class="ln"><span>se sienten <span class="acc">a mano</span>.</span></span></h1>
+    <div class="hero-foot"><p>Diseñamos y construimos productos digitales para minería, salud, vino y finanzas. Cada pieza se prueba con usuarios reales antes de salir a la luz.</p><button class="pill pri" type="button" id="cta">Agendar conversación</button></div>
+  </section>
+  <section class="metrics" id="cifras" aria-label="Cifras del estudio">
+    <div><span class="label">Proyectos</span><b data-count="48">0</b></div>
+    <div><span class="label">Clientes activos</span><b data-count="17">0</b></div>
+    <div><span class="label">NPS promedio</span><b data-count="72">0</b></div>
+    <div><span class="label">Años de oficio</span><b data-count="7">0</b></div>
+  </section>
+  <section id="obra">
+    <div class="filters" id="filters" role="group" aria-label="Filtrar por categoría"></div>
+    <div class="bento" id="bento"></div>
+  </section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root = document.documentElement;
+const P = { sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', left: '<path d="M15 18l-6-6 6-6"/>', right: '<path d="M9 18l6-6-6-6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>' };
+const ic = (n, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.textContent = m; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 2800); }
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : !matchMedia('(prefers-color-scheme: light)').matches;
+const paint = () => { $('#theme').innerHTML = ic(isDark() ? 'sun' : 'moon', 16); $('#theme').setAttribute('aria-label', isDark() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+$('#theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('alekz-theme', root.dataset.theme); } catch (e) {} paint(); };
+paint();
+$$('[data-alekz]').forEach(b => b.onclick = () => { const st = root.classList.toggle('still'); try { localStorage.setItem('alekz-still', st ? '1' : '0'); } catch (e) {} toast(st ? 'Firma en pausa' : 'Firma animada'); });
+
+/* arte generativo geométrico por proyecto */
+const ART = {
+  rings: c => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c[0]}"/>${[140, 110, 80, 50, 20].map((r, i) => `<circle cx="280" cy="170" r="${r}" fill="none" stroke="${c[1]}" stroke-opacity="${.25 + i * .15}"/>`).join('')}<circle cx="280" cy="170" r="6" fill="${c[1]}"/><path d="M0 240 Q120 200 200 230 T400 210" stroke="${c[2]}" fill="none" stroke-width="1.5"/></svg>`,
+  grid: c => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c[0]}"/>${Array.from({ length: 8 }, (_, i) => Array.from({ length: 6 }, (_, j) => `<rect x="${24 + i * 46}" y="${20 + j * 46}" width="${(i + j) % 5 === 0 ? 34 : 8}" height="${(i * j) % 7 === 0 ? 34 : 8}" rx="2" fill="${(i + j) % 4 === 0 ? c[1] : c[2]}" fill-opacity="${(i + j) % 4 === 0 ? 1 : .35}"/>`).join('')).join('')}</svg>`,
+  hills: c => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c[0]}"/><circle cx="300" cy="90" r="38" fill="${c[1]}"/>${[0, 1, 2, 3].map(i => `<path d="M0 ${170 + i * 32} C 100 ${130 + i * 30}, 220 ${210 + i * 26}, 400 ${150 + i * 34} V300 H0Z" fill="${c[2]}" fill-opacity="${.25 + i * .2}"/>`).join('')}</svg>`,
+  pulse: c => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c[0]}"/><path d="M0 160 H110 L130 120 L150 210 L175 70 L200 190 L220 150 H400" fill="none" stroke="${c[1]}" stroke-width="3" stroke-linejoin="round"/>${Array.from({ length: 12 }, (_, i) => `<line x1="${i * 34}" y1="0" x2="${i * 34}" y2="300" stroke="${c[2]}" stroke-opacity=".12"/>`).join('')}</svg>`,
+  orbit: c => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c[0]}"/><ellipse cx="200" cy="150" rx="160" ry="56" fill="none" stroke="${c[2]}" stroke-opacity=".5" transform="rotate(-18 200 150)"/><ellipse cx="200" cy="150" rx="120" ry="90" fill="none" stroke="${c[2]}" stroke-opacity=".3" transform="rotate(24 200 150)"/><circle cx="200" cy="150" r="34" fill="${c[1]}"/><circle cx="330" cy="104" r="9" fill="${c[2]}"/><circle cx="96" cy="210" r="6" fill="${c[1]}"/></svg>`,
+  bars: c => `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${c[0]}"/>${[60, 110, 90, 150, 130, 190, 170, 230].map((h, i) => `<rect x="${36 + i * 42}" y="${260 - h}" width="24" height="${h}" rx="3" fill="${i === 7 ? c[1] : c[2]}" fill-opacity="${i === 7 ? 1 : .45}"/>`).join('')}<path d="M48 220 L90 170 L132 186 L174 130 L216 146 L258 92 L300 108 L342 50" stroke="${c[1]}" fill="none" stroke-width="2"/></svg>`
+};
+const PAL = [['#0F241B', '#C99A7A', '#EFE6D2'], ['#1E2B22', '#EFE6D2', '#C99A7A'], ['#2A1D17', '#E7B48F', '#EFE6D2'], ['#12201F', '#9FD3C7', '#EFE6D2'], ['#1B1E2B', '#C9B6FF', '#EFE6D2'], ['#241C10', '#F0C36D', '#EFE6D2']];
+const PROJ = [
+  { t: 'Atlas Minero', c: 'Datos', y: 2026, a: 'grid', s: 'w2 h2', k: 0, d: 'Plataforma de telemetría para 3 faenas del norte: 1.200 sensores, alertas por turno y reportes regulatorios automáticos.', r: 'Minera Altiplano (piloto ficticio)', m: '−31 % tiempo de reporte' },
+  { t: 'Viña Alto Maipo', c: 'Marca', y: 2025, a: 'hills', s: 'w2', k: 2, d: 'Identidad y tienda en línea para una viña boutique; catas reservables y club de membresía.', r: 'Viña Alto Maipo', m: '+58 % ventas directas' },
+  { t: 'Pulso', c: 'Producto', y: 2026, a: 'pulse', s: 'h2', k: 3, d: 'App de seguimiento de pacientes crónicos con recordatorios y teleconsulta para centros de atención primaria.', r: 'Red de salud regional', m: '89 % adherencia' },
+  { t: 'Órbita Pagos', c: 'Producto', y: 2024, a: 'orbit', s: '', k: 4, d: 'Billetera para pymes con conciliación automática y cobros por enlace.', r: 'Fintech local', m: '24 mil comercios' },
+  { t: 'Faro Educa', c: 'Datos', y: 2025, a: 'bars', s: '', k: 5, d: 'Tablero de logro de aprendizajes por curso para equipos directivos de liceos técnicos.', r: 'Fundación educativa', m: '62 liceos' },
+  { t: 'Marea', c: 'Marca', y: 2024, a: 'rings', s: 'w2', k: 1, d: 'Sistema de marca y señalética digital para un centro cultural costero.', r: 'Centro cultural Marea', m: '4 sedes' },
+  { t: 'Cordillera Labs', c: 'Investigación', y: 2026, a: 'orbit', s: '', k: 0, d: 'Estudio etnográfico sobre hábitos de compra digital en regiones extremas.', r: 'Retail nacional', m: '140 entrevistas' },
+  { t: 'Sendero', c: 'Investigación', y: 2025, a: 'hills', s: '', k: 3, d: 'Prototipos de navegación para turismo de montaña sin conexión.', r: 'Servicio de parques', m: '3 rutas piloto' }
+];
+const CATS = ['Todas', ...new Set(PROJ.map(p => p.c))];
+let cat = 'Todas';
+$('#filters').innerHTML = CATS.map(c => `<button type="button" data-c="${esc(c)}" aria-pressed="${c === cat}">${esc(c)}<span class="num">${c === 'Todas' ? PROJ.length : PROJ.filter(p => p.c === c).length}</span></button>`).join('');
+$('#bento').innerHTML = PROJ.map((p, i) => `<button type="button" class="tile ${p.s}" data-i="${i}" data-c="${esc(p.c)}" aria-label="Ver proyecto ${esc(p.t)}"><div class="art">${ART[p.a](PAL[p.k])}</div><div class="cap"><div><span class="label">${esc(p.c)} · <span class="num">${p.y}</span></span><h3>${esc(p.t)}</h3></div><span class="arrow">${ic('arrow', 15)}</span></div></button>`).join('') +
+  `<article class="tile quote" data-c="Todas"><p>«Lo que más valoramos fue que nos mostraran el producto funcionando desde la segunda semana.»</p><span class="label">Gerencia de operaciones · Atlas Minero</span></article>`;
+$$('#filters [data-c]').forEach(b => b.onclick = () => {
+  cat = b.dataset.c; $$('#filters [data-c]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  $$('#bento .tile').forEach(t => t.classList.toggle('out', !(cat === 'Todas' || t.dataset.c === cat || (t.classList.contains('quote') && cat === 'Todas'))));
+});
+$$('#bento .tile').forEach(t => t.addEventListener('pointermove', e => { const r = t.getBoundingClientRect(); t.style.setProperty('--mx', (e.clientX - r.left) + 'px'); t.style.setProperty('--my', (e.clientY - r.top) + 'px'); }));
+$$('#bento [data-i]').forEach(t => t.onclick = () => openViewer(+t.dataset.i));
+
+/* visor */
+function openViewer(i) {
+  const list = PROJ.map((p, k) => k).filter(k => cat === 'Todas' || PROJ[k].c === cat);
+  let pos = list.indexOf(i); if (pos < 0) pos = 0;
+  const ov = document.createElement('div'); ov.className = 'ov';
+  const prev = document.activeElement;
+  const draw = () => {
+    const p = PROJ[list[pos]];
+    ov.innerHTML = `<div class="viewer" role="dialog" aria-modal="true" aria-label="Proyecto ${esc(p.t)}"><div class="art">${ART[p.a](PAL[p.k])}</div><div class="info"><div class="vnav" style="justify-content:space-between"><span class="label num">${String(pos + 1).padStart(2, '0')} / ${String(list.length).padStart(2, '0')}</span><span class="vnav"><button class="ib" type="button" data-prev aria-label="Proyecto anterior">${ic('left')}</button><button class="ib" type="button" data-next aria-label="Proyecto siguiente">${ic('right')}</button><button class="ib" type="button" data-close aria-label="Cerrar">${ic('x')}</button></span></div><span class="label">${esc(p.c)}</span><h2>${esc(p.t)}</h2><p style="color:var(--muted)">${esc(p.d)}</p><dl><dt>Cliente</dt><dd>${esc(p.r)}</dd><dt>Año</dt><dd class="num">${p.y}</dd><dt>Resultado</dt><dd class="num">${esc(p.m)}</dd></dl><button class="pill pri" type="button" data-case>Solicitar caso completo</button></div></div>`;
+    ov.querySelector('[data-prev]').onclick = () => { pos = (pos - 1 + list.length) % list.length; draw(); ov.querySelector('[data-prev]').focus(); };
+    ov.querySelector('[data-next]').onclick = () => { pos = (pos + 1) % list.length; draw(); ov.querySelector('[data-next]').focus(); };
+    ov.querySelector('[data-close]').onclick = close;
+    ov.querySelector('[data-case]').onclick = () => { toast('Solicitud registrada para ' + p.t); };
+  };
+  const close = () => { ov.remove(); document.removeEventListener('keydown', kd, true); prev && prev.focus(); };
+  const kd = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.key === 'ArrowRight') { pos = (pos + 1) % list.length; draw(); } else if (e.key === 'ArrowLeft') { pos = (pos - 1 + list.length) % list.length; draw(); } };
+  document.addEventListener('keydown', kd, true); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
+  document.body.appendChild(ov); draw(); ov.querySelector('[data-close]').focus();
+}
+$('#cta').onclick = () => toast('Te escribiremos dentro de 24 horas hábiles');
+
+/* métricas animadas */
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); const el = e.target, to = +el.dataset.count; if (reduce || window.ALEKZ_CALM) { el.textContent = to; return; } const t0 = performance.now(), dur = 1400; const step = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - k, 4))); el.textContent = v; if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); }), { threshold: .4 });
+$$('[data-count]').forEach(el => io.observe(el));
+document.addEventListener('keydown', e => { if ($('.ov') || e.target.tagName === 'INPUT') return; const n = parseInt(e.key, 10); if (n >= 1 && n <= CATS.length) $$('#filters [data-c]')[n - 1].click(); });
+})();
+</script>
+<!-- alekz-mascot:start -->
+<style id="alekz-mascot-css">
+/* Mascota BY Alekz: personaje original (cara sonriente con lentes y pelo en punta) en SVG puro.
+   Cada 5 a 7 minutos hace UNO de 7 gestos discretos, en orden impredecible
+   (bolsa barajada, sin repetir el último): lentes de sol 8 s, siesta, brillo de
+   diente, guiño, mirada de reojo, sonrojo y bostezo. Pensados para sacar una
+   sonrisa sin interrumpir el estudio. El botón "Animaciones" de la barra las enciende o apaga TODAS. */
+.alekz-face{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink,currentColor);position:relative;flex:none}
+.alekz-face svg{width:34px;height:34px;overflow:visible;transform-origin:50% 90%}
+.alekz-face .closed,.alekz-face .spark,.alekz-face .zz,.alekz-face .shades,.alekz-face .blush,.alekz-face .yawn{opacity:0;transition:opacity .45s ease}
+.alekz-face .eye,.alekz-face .smile{transition:opacity .3s ease}
+/* 1 · lentes de sol (8 s) */
+.alekz-face.m-shades .shades{opacity:1;animation:am-shades .6s cubic-bezier(.22,1,.36,1)}
+@keyframes am-shades{from{transform:translateY(-4px)}}
+/* 2 · siesta */
+.alekz-face.m-sleep svg{animation:am-nod 6s ease-in-out}
+.alekz-face.m-sleep .eye{opacity:0}
+.alekz-face.m-sleep .closed{opacity:1}
+.alekz-face.m-sleep .zz{animation:am-zz 3s ease-out 2 .4s}
+@keyframes am-nod{0%,100%{transform:none}15%,85%{transform:rotate(-6deg)}}
+@keyframes am-zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(4px,-7px)}}
+/* 3 · brillo de diente */
+.alekz-face .spark{transform-origin:24px 30px;transform-box:view-box}
+.alekz-face.m-sparkle .spark{animation:am-spark 1.6s ease-out}
+@keyframes am-spark{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.5) rotate(90deg)}}
+/* 4 · guiño */
+.alekz-face.m-wink .eye.r{opacity:0}
+.alekz-face.m-wink .closed.r{opacity:1}
+/* 5 · mirada de reojo */
+.alekz-face.m-look .eye{animation:am-look 2.8s ease-in-out}
+@keyframes am-look{0%,100%{transform:none}20%,45%{transform:translateX(-1.5px)}60%,85%{transform:translateX(1.5px)}}
+/* 6 · sonrojo */
+.alekz-face.m-blush .blush{opacity:.55}
+.alekz-face.m-blush .eye{opacity:0}
+.alekz-face.m-blush .closed{opacity:1}
+/* 7 · bostezo */
+.alekz-face.m-yawn .smile{opacity:0}
+.alekz-face.m-yawn .yawn{opacity:1;animation:am-yawn 2.6s ease-in-out}
+.alekz-face.m-yawn .eye{opacity:0}
+.alekz-face.m-yawn .closed{opacity:1}
+.alekz-face .yawn{transform-origin:20px 30px;transform-box:view-box}
+@keyframes am-yawn{0%,100%{transform:scaleY(.4)}40%,70%{transform:scaleY(1)}}
+.alekz-calm{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:500 12.5px/1 system-ui,sans-serif;cursor:pointer}
+.alekz-calm .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.alekz-calm[aria-pressed=true] .dot{background:var(--ok,#2BB673);border-color:var(--ok,#2BB673)}
+.alekz-calm[aria-pressed=false]{color:var(--muted,currentColor)}
+@media (max-width:640px){.alekz-calm span{display:none}.alekz-calm{width:34px;padding:0;justify-content:center}}
+.alekz-tool{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:600 12.5px/1 var(--font-body,system-ui),system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.alekz-tool:hover{border-color:var(--ink,currentColor)}
+.alekz-type b{font:600 15px/1 var(--font-display,Georgia),Georgia,serif;letter-spacing:-.02em}
+@media (max-width:760px){.alekz-tool span{display:none}.alekz-tool{padding:0 9px}}
+/* Perfiles tipográficos sin dependencias externas (Aa). Píxel usa la fuente de Minecraft
+   (Minecraft/Minecraftia/Monocraft) solo si está instalada en el equipo. */
+html[data-type=editorial]{--font-display:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--font-body:'Seravek','Segoe UI',Optima,'Gill Sans',sans-serif;--font-mono:'SF Mono','Cascadia Code',Consolas,monospace;--font-accent:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif}
+html[data-type=swiss]{--font-display:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-body:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-mono:'SF Mono',Consolas,'Cascadia Code',monospace;--font-accent:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif}
+html[data-type=pixel]{--font-display:'Minecraft','Minecraftia','Monocraft','Press Start 2P','VT323','Lucida Console','Courier New',monospace;--font-body:'Minecraft','Minecraftia','Monocraft','VT323','Lucida Console','Courier New',monospace;--font-mono:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace;--font-accent:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace}
+html[data-type=pixel] body{-webkit-font-smoothing:none;font-smooth:never;letter-spacing:.01em}
+html[data-type=pixel] em{font-style:normal}
+html[data-type=pixel] h1,html[data-type=pixel] h2,html[data-type=pixel] h3{letter-spacing:0;font-weight:400}
+html[data-type=editorial],html[data-type=swiss],html[data-type=pixel]{--sans:var(--font-body);--display:var(--font-display);--serif:var(--font-accent);--mono:var(--font-mono)}
+html[data-type=swiss] .num,html[data-type=swiss] .mono,html[data-type=swiss] [class*=timer],html[data-type=swiss] b{font-variant-numeric:tabular-nums}
+html[data-type=swiss] em{font-style:normal;font-weight:600}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.calm .fx{display:none!important}
+</style>
+<script id="alekz-mascot-js">
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const FACE = `<svg viewBox="0 0 40 40" fill="none" stroke="#1B1D22" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="20" cy="22" r="14" fill="#F3D2B4"/>
+    <path d="M6.5 19C6 10.5 12.5 5 20 5s14 5.5 13.5 14l-3-3.6-2.6 3-2.4-4.4-2.8 3.6-2.7-4.6-2.7 4.6-2.8-3.6-2.4 4.4-2.6-3z" fill="#2B2118"/>
+    <ellipse class="blush" cx="10.6" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <ellipse class="blush" cx="29.4" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <rect x="9" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <rect x="21.5" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <path d="M18.5 21h3"/>
+    <circle class="eye l" cx="13.8" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <circle class="eye r" cx="26.2" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <path class="closed l" d="M12 22q1.8 1.4 3.6 0"/>
+    <path class="closed r" d="M24.4 22q1.8 1.4 3.6 0"/>
+    <g class="shades"><rect x="8.4" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><rect x="21" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><path d="M18.6 20.6h2.8" stroke="#121212" stroke-width="2"/><path d="M10.8 19.6l2 2.6M23.4 19.6l2 2.6" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.1"/></g>
+    <path class="smile" d="M13.5 28.5q6.5 6 13 0z" fill="#FFFFFF"/>
+    <ellipse class="yawn" cx="20" cy="30.4" rx="2.6" ry="3" fill="#5A2E2A"/>
+    <path class="spark" d="M24 26.4v7.2M20.4 30h7.2M21.6 27.6l4.8 4.8M26.4 27.6l-4.8 4.8" stroke="#F5B301" stroke-width="1.4"/>
+    <g class="zz" stroke="none" fill="currentColor" font-family="system-ui,sans-serif" font-weight="700"><text x="32" y="10" font-size="6">z</text><text x="35.5" y="5.5" font-size="4.5">z</text></g>
+  </svg>`;
+  const PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
+  const PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>';
+  const header = document.querySelector('header.top');
+  const brand = header && header.querySelector('.brand, .mark, .mk');
+  if (!brand) return;
+  const old = brand.querySelector('svg');
+  const face = document.createElement('span');
+  face.className = 'alekz-face'; face.setAttribute('role', 'img'); face.setAttribute('aria-label', 'Mascota BY Alekz'); face.innerHTML = FACE;
+  if (old) old.replaceWith(face); else brand.prepend(face);
+  const calmBtn = document.createElement('button');
+  calmBtn.type = 'button'; calmBtn.className = 'alekz-calm'; calmBtn.id = 'alekz-calm';
+  const themeBtn = header.querySelector('#theme');
+  if (themeBtn) themeBtn.before(calmBtn); else header.querySelector('.wrap, .top')?.append(calmBtn) || header.append(calmBtn);
+  /* Star del repositorio */
+  const REPO = 'https://github.com/Alekztr/maquina-de-estudio';
+  const star = document.createElement('a');
+  star.className = 'alekz-tool alekz-star'; star.href = REPO; star.target = '_blank'; star.rel = 'noopener noreferrer';
+  star.setAttribute('data-repo-star', ''); star.setAttribute('aria-label', 'Dale una estrella al repositorio en GitHub'); star.title = 'Dale una estrella al repositorio en GitHub';
+  star.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Star</span>';
+  calmBtn.before(star);
+  /* Selector tipográfico Aa: Original / Editorial / Suiza */
+  const TYPES = [['original', 'Original'], ['editorial', 'Editorial'], ['swiss', 'Suiza'], ['pixel', 'Píxel']];
+  const typeBtn = document.createElement('button');
+  typeBtn.type = 'button'; typeBtn.className = 'alekz-tool alekz-type';
+  const paintType = () => { const cur = root.dataset.type || 'original', t = TYPES.find(x => x[0] === cur) || TYPES[0]; typeBtn.innerHTML = '<b>Aa</b><span>' + t[1] + '</span>'; typeBtn.setAttribute('aria-label', 'Tipografía: ' + t[1] + '. Cambiar estilo tipográfico'); typeBtn.title = 'Tipografía: ' + t[1] + ' (clic para cambiar)'; };
+  typeBtn.addEventListener('click', () => { const i = TYPES.findIndex(x => x[0] === (root.dataset.type || 'original')); const nx = TYPES[(i + 1) % TYPES.length][0]; if (nx === 'original') delete root.dataset.type; else root.dataset.type = nx; store.set('studyhub:prefs:font', nx); paintType(); });
+  calmBtn.before(typeBtn); paintType();
+  const isCalm = () => root.classList.contains('calm');
+  const killSmil = () => { if (isCalm()) document.querySelectorAll('animate,animateTransform,animateMotion').forEach(a => a.remove()); };
+  const paint = () => { const c = isCalm(); calmBtn.setAttribute('aria-pressed', String(!c)); calmBtn.innerHTML = '<i class="dot" aria-hidden="true"></i><span>Animaciones</span>'; calmBtn.setAttribute('aria-label', c ? 'Animaciones desactivadas. Activar' : 'Animaciones activadas. Desactivar'); calmBtn.title = c ? 'Animaciones: desactivadas (clic para activar)' : 'Animaciones: activadas (clic para desactivar)'; };
+  const setCalm = on => { root.classList.toggle('calm', on); window.ALEKZ_CALM = on; store.set('alekz-calm', on ? '1' : '0'); if (on) { root.classList.add('still'); store.set('alekz-still', '1'); killSmil(); stop(); } paint(); schedule(); };
+  calmBtn.addEventListener('click', () => setCalm(!isCalm()));
+  new MutationObserver(killSmil).observe(document.body, { childList: true, subtree: true });
+
+  /* 7 gestos discretos [clase, duración ms] */
+  const EVENTS = [['m-shades', 8000], ['m-sleep', 6000], ['m-sparkle', 1600], ['m-wink', 900], ['m-look', 2800], ['m-blush', 3500], ['m-yawn', 2600]];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = null, endT = null, bag = [], last = '', current = '';
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const nextEvent = () => {
+    if (!bag.length) { bag = shuffle(EVENTS.slice()); if (bag[0][0] === last) bag.push(bag.shift()); }
+    return bag.shift();
+  };
+  function stop() { clearTimeout(endT); if (current) face.classList.remove(current); current = ''; }
+  const play = () => {
+    if (isCalm() || reduce.matches || document.hidden || current) return;
+    const [cls, ms] = nextEvent();
+    last = current = cls; face.classList.add(cls);
+    endT = setTimeout(stop, ms);
+  };
+  /* cada 5 a 7 minutos, con instante aleatorio dentro de esa ventana */
+  function schedule() { clearTimeout(timer); if (isCalm()) return; timer = setTimeout(() => { play(); schedule(); }, 300000 + Math.random() * 120000); }
+  face.style.cursor = 'pointer'; face.title = 'Haz clic y mira qué hace';
+  face.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); stop(); play(); });
+  window.ALEKZ_CALM = store.get('alekz-calm') === '1';
+  root.classList.toggle('calm', window.ALEKZ_CALM);
+  window.ALEKZ_MASCOT = { play, events: EVENTS.map(e => e[0]) };
+  killSmil(); paint(); schedule();
+})();
+</script>
+<!-- alekz-mascot:end -->
+</body>
+</html>

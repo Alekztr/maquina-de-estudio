@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script data-alekz-calm>try{var h=document.documentElement,f=localStorage.getItem('studyhub:prefs:font');if(localStorage.getItem('alekz-calm')==='1')h.classList.add('calm','still');if(f&&f!=='original')h.dataset.type=f}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujo · Tablero de Operaciones — BY Alekz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem('alekz-theme');if(t)d.dataset.theme=t;if(localStorage.getItem('alekz-still')==='1')d.classList.add('still')}catch(e){}</script>
+<style>
+/* =====================================================================
+   VOICE       Herramienta operativa rápida: cero fricción, cero ruido.
+   IDEA        Instrumento de precisión (arquetipo Forma T1 de sitereel.ai):
+               superficies negras casi planas, tipografía apretada y cifras
+               de flujo como un tacómetro en la barra superior.
+   PALETTE     #030303 / #FFFFFF con grises funcionales; prioridad como
+               único color: alta coral, media ámbar, baja gris.
+   TYPOGRAPHY  Inter Tight 400–600 (tracking −0.03em) + JetBrains Mono
+               tabular para métricas, IDs y fechas.
+   LAYOUT      Barra de métricas, filtros, 4 columnas con scroll propio y
+               un drawer lateral para crear y editar.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F5F5F4,#030303);
+  --surface-1:light-dark(#FFFFFF,#0B0B0B);
+  --surface-2:light-dark(#EDEDEB,#141414);
+  --surface-3:light-dark(#E2E2DF,#1C1C1C);
+  --ink:light-dark(#0A0A0A,#FFFFFF);
+  --muted:light-dark(#5C5C58,#8E8E8A);
+  --line:light-dark(rgba(10,10,10,.1),rgba(255,255,255,.09));
+  --line-2:light-dark(rgba(10,10,10,.22),rgba(255,255,255,.2));
+  --hi:light-dark(#D9432B,#FF6B4A);
+  --mid:light-dark(#A66300,#F5B44A);
+  --lo:light-dark(#6B6B67,#8E8E8A);
+  --ok:light-dark(#0B7A4B,#4ADE9B);
+  --r:10px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--sans);letter-spacing:-.012em;-webkit-font-smoothing:antialiased;display:grid;grid-template-rows:auto auto auto minmax(0,1fr)}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.035em;line-height:1.05}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+.lbl{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.top{display:flex;align-items:center;gap:10px;padding:12px 18px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;font-size:15px;letter-spacing:-.03em}
+.ib{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);font-size:13px}
+.ib:hover{border-color:var(--line-2)}
+.ib.sq{width:32px;padding:0;justify-content:center}
+.ib.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+kbd{font:500 10.5px var(--mono);padding:1px 5px;border:1px solid var(--line-2);border-radius:4px;color:var(--muted)}
+.ib.pri kbd{color:inherit;border-color:currentColor;opacity:.7}
+.alekz{position:relative;display:inline-flex;align-items:baseline;gap:5px;padding:4px 10px;border:1px solid var(--line-2);border-radius:999px;background:transparent;line-height:1}
+.alekz b{font:600 9px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.alekz i{font:600 13.5px var(--sans);font-style:normal;letter-spacing:-.04em}
+.alekz::after{content:"";position:absolute;right:6px;top:6px;width:5px;height:5px;border-radius:50%;background:var(--hi);animation:blink 2s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+html.still .alekz::after{animation:none}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.metrics div{padding:12px 18px;display:grid;gap:4px}
+.metrics div + div{border-left:1px solid var(--line)}
+.metrics b{font:500 22px/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.metrics small{color:var(--muted);font-size:12px}
+.wipbar{height:3px;border-radius:2px;background:var(--surface-3);overflow:hidden;margin-top:4px}
+.wipbar b{display:block;height:100%;background:var(--ink);transition:width .5s var(--ease)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 18px;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);min-width:220px}
+.search input{border:0;outline:0;background:none;width:100%}
+.chip{height:28px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:12.5px;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--surface-2)}
+.chip i{width:7px;height:7px;border-radius:50%}
+.sep{width:1px;height:20px;background:var(--line)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(260px,1fr));gap:10px;padding:14px 18px 18px;overflow:auto;min-height:0}
+.col{display:grid;grid-template-rows:auto minmax(0,1fr);background:var(--surface-1);border:1px solid var(--line);border-radius:12px;min-height:0;transition:border-color .2s,background .2s}
+.col.over{border-color:var(--ink);background:var(--surface-2)}
+.col header{display:flex;align-items:center;gap:8px;padding:12px 12px 10px;border-bottom:1px solid var(--line)}
+.col header h2{font-size:14px;font-weight:600;letter-spacing:-.02em}
+.col header .cnt{margin-left:auto}
+.col header .st{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--ink)}
+.col[data-s=doing] .st{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.col[data-s=review] .st{background:conic-gradient(var(--ink) 0 75%,transparent 75%)}
+.col[data-s=done] .st{background:var(--ink)}
+.list{display:grid;align-content:start;gap:8px;padding:10px;overflow:auto}
+.card{display:grid;gap:8px;padding:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);text-align:left;cursor:grab;transition:transform .25s var(--ease),border-color .2s,opacity .2s;animation:in .35s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.card:hover{border-color:var(--line-2)}
+.card.sel{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.card.drag{opacity:.4}
+.card .h{display:flex;align-items:center;gap:8px}
+.card .id{font:500 11px var(--mono);color:var(--muted)}
+.card .pr{margin-left:auto;display:inline-flex;align-items:center;gap:5px;font:500 11px var(--mono)}
+.card .pr i{width:6px;height:16px;border-radius:2px;background:currentColor}
+.card .pr.hi{color:var(--hi)}.card .pr.mid{color:var(--mid)}.card .pr.lo{color:var(--lo)}
+.card .t{font-size:14.5px;font-weight:500;letter-spacing:-.02em;line-height:1.3}
+.card .f{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.tag{font:500 10.5px var(--mono);padding:2px 6px;border-radius:4px;background:var(--surface-2);color:var(--muted)}
+.av{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);font:600 10px var(--mono);margin-left:auto}
+.due.late{color:var(--hi)}
+.empty{display:grid;justify-items:center;gap:6px;padding:26px 10px;color:var(--muted);text-align:center;font-size:12.5px;border:1px dashed var(--line-2);border-radius:10px}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:40;background:var(--surface-1);border-left:1px solid var(--line-2);display:grid;grid-template-rows:auto minmax(0,1fr) auto;transform:translateX(102%);transition:transform .45s var(--ease)}
+.drawer.open{transform:none}
+.scrim{position:fixed;inset:0;z-index:39;background:color-mix(in srgb,#000 40%,transparent);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.drawer header,.drawer footer{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.drawer footer{border-bottom:0;border-top:1px solid var(--line)}
+.drawer form{padding:18px;display:grid;gap:14px;align-content:start;overflow:auto}
+.fld{display:grid;gap:6px}
+.fld input,.fld select,.fld textarea{width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg)}
+.fld textarea{min-height:110px;resize:vertical}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:none;border-color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2)}
+.seg button{border:0;background:none;height:30px;padding:0 12px;border-radius:6px;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+.seg button i{width:6px;height:14px;border-radius:2px}
+.seg button[aria-pressed=true]{background:var(--surface-1);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#000 50%,transparent);backdrop-filter:blur(2px)}
+.dlg{width:min(420px,100%);background:var(--surface-1);border:1px solid var(--line-2);border-radius:14px;padding:22px;display:grid;gap:12px;animation:in .3s var(--ease)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:grid;gap:8px}
+.toast{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;animation:in .3s var(--ease)}
+.toast button{border:0;background:none;color:inherit;text-decoration:underline;font-size:13px;padding:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:900px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics div:nth-child(n+3){border-top:1px solid var(--line)}.metrics div:nth-child(3){border-left:0}.hide-s{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="10" rx="1.5"/><rect x="17" y="4" width="4" height="6" rx="1.5"/></svg>Flujo <span class="lbl hide-s" style="margin-left:6px">Sprint 24 · Operaciones</span></div>
+  <button class="alekz" type="button" data-alekz title="Pausar o animar la firma"><b>BY</b><i>Alekz</i></button>
+  <button class="ib hide-s" id="exp" type="button">Exportar</button>
+  <button class="ib hide-s" id="imp" type="button">Importar</button>
+  <input type="file" id="file" accept="application/json" class="sr" tabindex="-1" aria-hidden="true">
+  <button class="ib sq" id="theme" type="button" aria-label="Cambiar tema"></button>
+  <button class="ib pri" id="new" type="button">Nueva tarea <kbd>N</kbd></button>
+</header>
+<section class="metrics" id="metrics" aria-label="Métricas de flujo"></section>
+<section class="filters">
+  <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Buscar tareas" aria-label="Buscar tareas"><kbd>/</kbd></label>
+  <span class="sep"></span><span id="fprio" class="row"></span><span class="sep"></span><span id="ftag" class="row"></span>
+</section>
+<main class="board" id="board"></main>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dtitle" aria-hidden="true"></aside>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const root = document.documentElement;
+const P = { sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', inbox: '<path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/>' };
+const ic = (n, s = 14) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+function toast(m, undo) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = '<span>' + esc(m) + '</span>' + (undo ? '<button type="button">Deshacer</button>' : ''); if (undo) t.querySelector('button').onclick = () => { undo(); t.remove(); }; $('#toasts').appendChild(t); setTimeout(() => t.remove(), 4200); }
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paint = () => { $('#theme').innerHTML = ic(isDark() ? 'sun' : 'moon', 15); $('#theme').setAttribute('aria-label', isDark() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+$('#theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('alekz-theme', root.dataset.theme); } catch (e) {} paint(); };
+paint();
+$$('[data-alekz]').forEach(b => b.onclick = () => { const st = root.classList.toggle('still'); try { localStorage.setItem('alekz-still', st ? '1' : '0'); } catch (e) {} toast(st ? 'Firma en pausa.' : 'Firma animada.'); });
+
+/* datos */
+const COLS = [['todo', 'Por hacer'], ['doing', 'En curso'], ['review', 'En revisión'], ['done', 'Completado']];
+const PR = { hi: 'Alta', mid: 'Media', lo: 'Baja' };
+const WIP = 4, KEY = 'flujo:v1';
+const day = 864e5, today = new Date(); today.setHours(0, 0, 0, 0);
+const d = n => new Date(today.getTime() + n * day).toISOString().slice(0, 10);
+const SEED = [
+  ['Conciliar inventario bodega Quilicura', 'todo', 'hi', 'Bodega', 'CR', 2], ['Renovar contrato de transporte regional', 'todo', 'mid', 'Compras', 'MF', 6],
+  ['Actualizar procedimiento de devoluciones', 'todo', 'lo', 'Calidad', 'JP', 10], ['Migrar reportes de ventas a tablero mensual', 'doing', 'hi', 'Datos', 'PL', 1],
+  ['Capacitar a cajeros en nuevo POS', 'doing', 'mid', 'Personas', 'AS', 3], ['Auditar mermas de frescos', 'doing', 'hi', 'Calidad', 'DM', -1],
+  ['Revisar KPI de rotación de inventario', 'review', 'mid', 'Datos', 'LV', 2], ['Plan de contingencia por corte eléctrico', 'review', 'hi', 'Riesgo', 'FC', 0],
+  ['Cerrar compra de góndolas refrigeradas', 'done', 'mid', 'Compras', 'VD', -3], ['Onboarding de 6 reponedores', 'done', 'lo', 'Personas', 'SN', -2]
+].map(([t, s, p, g, o, due], i) => ({ id: 'OP-' + (101 + i), t, s, p, g, o, due: d(due), desc: '', created: Date.now() - (8 - i % 5) * day, doneAt: s === 'done' ? Date.now() - (i % 3 + 1) * day : null }));
+let T = (() => { try { const v = JSON.parse(localStorage.getItem(KEY)); return Array.isArray(v) && v.length ? v : SEED; } catch (e) { return SEED; } })();
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(T)); } catch (e) {} };
+let F = { q: '', p: new Set(), g: new Set() }, sel = null;
+const TAGS = () => [...new Set(T.map(x => x.g))].sort();
+
+/* métricas */
+function metrics() {
+  const wip = T.filter(x => x.s === 'doing').length, done7 = T.filter(x => x.doneAt && Date.now() - x.doneAt < 7 * day).length;
+  const lt = T.filter(x => x.doneAt).map(x => (x.doneAt - x.created) / day), avg = lt.length ? lt.reduce((a, b) => a + b, 0) / lt.length : 0;
+  const open = T.filter(x => x.s !== 'done'), late = open.filter(x => x.due && new Date(x.due) < today).length;
+  const pct = T.length ? T.filter(x => x.s === 'done').length / T.length : 0;
+  $('#metrics').innerHTML = `<div><span class="lbl">WIP en curso</span><b style="color:${wip > WIP ? 'var(--hi)' : 'inherit'}">${wip}<small class="num"> / ${WIP}</small></b><div class="wipbar"><b style="width:${Math.min(100, wip / WIP * 100)}%;${wip > WIP ? 'background:var(--hi)' : ''}"></b></div></div>
+    <div><span class="lbl">Throughput 7 días</span><b>${done7}</b><small>tareas cerradas</small></div>
+    <div><span class="lbl">Lead time prom.</span><b>${avg.toFixed(1).replace('.', ',')}<small class="num"> d</small></b><small>de creación a cierre</small></div>
+    <div><span class="lbl">Atrasadas</span><b style="color:${late ? 'var(--hi)' : 'inherit'}">${late}</b><small>de ${open.length} abiertas</small></div>
+    <div><span class="lbl">Avance sprint</span><b>${Math.round(pct * 100)}<small class="num"> %</small></b><div class="wipbar"><b style="width:${pct * 100}%"></b></div></div>`;
+}
+/* filtros */
+function filters() {
+  $('#fprio').innerHTML = Object.entries(PR).map(([k, v]) => `<button type="button" class="chip" data-fp="${k}" aria-pressed="${F.p.has(k)}"><i style="background:var(--${k})"></i>${v}</button>`).join('');
+  $('#ftag').innerHTML = TAGS().map(g => `<button type="button" class="chip" data-fg="${esc(g)}" aria-pressed="${F.g.has(g)}">${esc(g)}</button>`).join('');
+  $$('[data-fp]').forEach(b => b.onclick = () => { const k = b.dataset.fp; F.p.has(k) ? F.p.delete(k) : F.p.add(k); filters(); board(); });
+  $$('[data-fg]').forEach(b => b.onclick = () => { const k = b.dataset.fg; F.g.has(k) ? F.g.delete(k) : F.g.add(k); filters(); board(); });
+}
+$('#q').oninput = e => { F.q = e.target.value.trim().toLowerCase(); board(); };
+const match = x => (!F.q || (x.t + ' ' + x.id + ' ' + x.g + ' ' + x.desc).toLowerCase().includes(F.q)) && (!F.p.size || F.p.has(x.p)) && (!F.g.size || F.g.has(x.g));
+
+/* tablero */
+function cardHtml(x) {
+  const late = x.s !== 'done' && x.due && new Date(x.due) < today;
+  const dd = x.due ? new Date(x.due + 'T00:00').toLocaleDateString('es-CL', { day: '2-digit', month: 'short' }) : '';
+  return `<button type="button" class="card ${sel === x.id ? 'sel' : ''}" draggable="true" data-id="${x.id}" aria-label="${esc(x.t)}, prioridad ${PR[x.p]}"><span class="h"><span class="id">${x.id}</span><span class="pr ${x.p}"><i></i>${PR[x.p]}</span></span><span class="t">${esc(x.t)}</span><span class="f"><span class="tag">${esc(x.g)}</span>${dd ? `<span class="due num ${late ? 'late' : ''}">${ic('cal', 12)} ${dd}</span>` : ''}<span class="av" title="Responsable">${esc(x.o)}</span></span></button>`;
+}
+function board() {
+  $('#board').innerHTML = COLS.map(([s, n]) => { const items = T.filter(x => x.s === s && match(x)); return `<section class="col" data-s="${s}" aria-label="${n}"><header><span class="st" aria-hidden="true"></span><h2>${n}</h2><span class="lbl num cnt">${items.length}${s === 'doing' ? ' / ' + WIP : ''}</span></header><div class="list" data-drop="${s}">${items.length ? items.map(cardHtml).join('') : `<div class="empty">${ic('inbox', 22)}<span>${T.some(x => x.s === s) ? 'Sin coincidencias con los filtros' : 'Arrastra una tarea aquí'}</span></div>`}</div></section>`; }).join('');
+  $$('.card').forEach(c => {
+    c.onclick = () => { sel = c.dataset.id; openDrawer(T.find(x => x.id === c.dataset.id)); };
+    c.onfocus = () => { sel = c.dataset.id; };
+    c.ondragstart = e => { e.dataTransfer.setData('text/plain', c.dataset.id); e.dataTransfer.effectAllowed = 'move'; c.classList.add('drag'); };
+    c.ondragend = () => c.classList.remove('drag');
+  });
+  $$('[data-drop]').forEach(z => {
+    const col = z.closest('.col');
+    z.ondragover = e => { e.preventDefault(); col.classList.add('over'); };
+    z.ondragleave = e => { if (!z.contains(e.relatedTarget)) col.classList.remove('over'); };
+    z.ondrop = e => { e.preventDefault(); col.classList.remove('over'); move(e.dataTransfer.getData('text/plain'), z.dataset.drop); };
+  });
+  metrics();
+}
+function move(id, s) {
+  const x = T.find(y => y.id === id); if (!x || x.s === s) return;
+  const prev = x.s, prevDone = x.doneAt;
+  if (s === 'doing' && T.filter(y => y.s === 'doing').length >= WIP) toast('Superas el límite WIP de ' + WIP + '. Cierra algo antes de empezar más.');
+  x.s = s; x.doneAt = s === 'done' ? Date.now() : null; save(); board();
+  const c = $(`[data-id="${id}"]`); c && c.focus();
+  toast(`${id} → ${COLS.find(c => c[0] === s)[1]}`, () => { x.s = prev; x.doneAt = prevDone; save(); board(); });
+}
+
+/* drawer */
+function openDrawer(x) {
+  const isNew = !x; x = x || { id: 'OP-' + (Math.max(100, ...T.map(y => +y.id.slice(3))) + 1), t: '', s: 'todo', p: 'mid', g: TAGS()[0] || 'General', o: '', due: d(7), desc: '' };
+  const dr = $('#drawer');
+  dr.innerHTML = `<header><span class="lbl">${x.id}</span><h2 id="dtitle" style="font-size:18px;margin-right:auto">${isNew ? 'Nueva tarea' : 'Editar tarea'}</h2><button class="ib sq" type="button" data-close aria-label="Cerrar">${ic('x', 15)}</button></header>
+  <form id="frm" novalidate><div class="fld"><label class="lbl" for="ft">Título</label><input id="ft" required maxlength="120" value="${esc(x.t)}" placeholder="Describe la tarea en una frase"></div>
+  <div class="fld"><span class="lbl">Prioridad</span><div class="seg" id="fp">${Object.entries(PR).map(([k, v]) => `<button type="button" data-p="${k}" aria-pressed="${x.p === k}"><i style="background:var(--${k})"></i>${v}</button>`).join('')}</div></div>
+  <div class="two"><div class="fld"><label class="lbl" for="fs">Estado</label><select id="fs">${COLS.map(([s, n]) => `<option value="${s}" ${x.s === s ? 'selected' : ''}>${n}</option>`).join('')}</select></div><div class="fld"><label class="lbl" for="fd">Vence</label><input id="fd" type="date" value="${esc(x.due)}"></div></div>
+  <div class="two"><div class="fld"><label class="lbl" for="fg">Etiqueta</label><input id="fg" list="tags" value="${esc(x.g)}"><datalist id="tags">${TAGS().map(g => `<option value="${esc(g)}">`).join('')}</datalist></div><div class="fld"><label class="lbl" for="fo">Responsable (iniciales)</label><input id="fo" maxlength="3" value="${esc(x.o)}" style="text-transform:uppercase"></div></div>
+  <div class="fld"><label class="lbl" for="fx">Descripción</label><textarea id="fx" placeholder="Contexto, criterios de aceptación, enlaces internos">${esc(x.desc)}</textarea></div>
+  <p class="lbl" id="ferr" style="color:var(--hi);min-height:1em" role="alert"></p></form>
+  <footer>${isNew ? '' : '<button class="ib" type="button" data-del>Eliminar</button>'}<span style="margin-left:auto" class="lbl">Ctrl Enter guarda</span><button class="ib pri" type="button" data-save>Guardar</button></footer>`;
+  let pr = x.p;
+  $$('#fp [data-p]').forEach(b => b.onclick = () => { pr = b.dataset.p; $$('#fp [data-p]').forEach(y => y.setAttribute('aria-pressed', String(y === b))); });
+  const close = () => { dr.classList.remove('open'); $('#scrim').classList.remove('open'); dr.setAttribute('aria-hidden', 'true'); document.removeEventListener('keydown', kd, true); const c = $(`[data-id="${x.id}"]`); (c || $('#new')).focus(); };
+  const commit = () => {
+    const t = $('#ft').value.trim(); if (t.length < 3) { $('#ferr').textContent = 'El título necesita al menos 3 caracteres.'; $('#ft').focus(); return; }
+    const s = $('#fs').value, wasDone = x.s === 'done';
+    Object.assign(x, { t, p: pr, s, due: $('#fd').value, g: $('#fg').value.trim() || 'General', o: $('#fo').value.trim().toUpperCase().slice(0, 3) || '—', desc: $('#fx').value.trim() });
+    if (s === 'done' && !wasDone) x.doneAt = Date.now(); if (s !== 'done') x.doneAt = null;
+    if (isNew) { x.created = Date.now(); T.push(x); }
+    save(); filters(); board(); close(); toast(isNew ? x.id + ' creada.' : x.id + ' actualizada.');
+  };
+  const kd = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); commit(); } else if (e.key === 'Tab') { const f = $$('#drawer button, #drawer input, #drawer select, #drawer textarea'); if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); } else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); } } };
+  document.addEventListener('keydown', kd, true);
+  dr.querySelector('[data-close]').onclick = close; $('#scrim').onclick = close;
+  dr.querySelector('[data-save]').onclick = commit; $('#frm').onsubmit = e => { e.preventDefault(); commit(); };
+  const del = dr.querySelector('[data-del]'); if (del) del.onclick = () => { const i = T.indexOf(x); T.splice(i, 1); save(); filters(); board(); close(); toast(x.id + ' eliminada.', () => { T.splice(i, 0, x); save(); filters(); board(); }); };
+  dr.classList.add('open'); $('#scrim').classList.add('open'); dr.setAttribute('aria-hidden', 'false');
+  setTimeout(() => $('#ft').focus(), 60);
+}
+$('#new').onclick = () => openDrawer(null);
+
+/* exportar / importar */
+$('#exp').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: 1, exported: new Date().toISOString(), tasks: T }, null, 2)], { type: 'application/json' })); a.download = 'flujo-tareas.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('JSON exportado con ' + T.length + ' tareas.'); };
+$('#imp').onclick = () => $('#file').click();
+$('#file').onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try { const j = JSON.parse(await f.text()); const arr = Array.isArray(j) ? j : j.tasks; if (!Array.isArray(arr) || !arr.every(x => x && x.id && x.t && COLS.some(c => c[0] === x.s))) throw new Error('formato');
+    const prev = T; T = arr.map(x => ({ p: 'mid', g: 'General', o: '—', desc: '', due: '', created: Date.now(), doneAt: null, ...x })); save(); filters(); board(); toast('Importadas ' + T.length + ' tareas.', () => { T = prev; save(); filters(); board(); });
+  } catch (err) { toast('El archivo no tiene el formato de Flujo.'); }
+  e.target.value = '';
+};
+
+/* atajos: N nueva, / buscar, Alt+← → mover tarjeta seleccionada */
+document.addEventListener('keydown', e => {
+  const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || $('#drawer').classList.contains('open')) { if (e.key === 'Escape' && tg === 'INPUT' && e.target.id === 'q') { e.target.value = ''; F.q = ''; board(); e.target.blur(); } return; }
+  if (e.key === 'n' || e.key === 'N') { e.preventDefault(); openDrawer(null); }
+  else if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); $('#q').focus(); }
+  else if (e.altKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft') && sel) { e.preventDefault(); const x = T.find(y => y.id === sel); if (!x) return; const i = COLS.findIndex(c => c[0] === x.s) + (e.key === 'ArrowRight' ? 1 : -1); if (i >= 0 && i < COLS.length) move(x.id, COLS[i][0]); }
+});
+filters(); board();
+})();
+</script>
+<!-- alekz-mascot:start -->
+<style id="alekz-mascot-css">
+/* Mascota BY Alekz: personaje original (cara sonriente con lentes y pelo en punta) en SVG puro.
+   Cada 5 a 7 minutos hace UNO de 7 gestos discretos, en orden impredecible
+   (bolsa barajada, sin repetir el último): lentes de sol 8 s, siesta, brillo de
+   diente, guiño, mirada de reojo, sonrojo y bostezo. Pensados para sacar una
+   sonrisa sin interrumpir el estudio. El botón "Animaciones" de la barra las enciende o apaga TODAS. */
+.alekz-face{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink,currentColor);position:relative;flex:none}
+.alekz-face svg{width:34px;height:34px;overflow:visible;transform-origin:50% 90%}
+.alekz-face .closed,.alekz-face .spark,.alekz-face .zz,.alekz-face .shades,.alekz-face .blush,.alekz-face .yawn{opacity:0;transition:opacity .45s ease}
+.alekz-face .eye,.alekz-face .smile{transition:opacity .3s ease}
+/* 1 · lentes de sol (8 s) */
+.alekz-face.m-shades .shades{opacity:1;animation:am-shades .6s cubic-bezier(.22,1,.36,1)}
+@keyframes am-shades{from{transform:translateY(-4px)}}
+/* 2 · siesta */
+.alekz-face.m-sleep svg{animation:am-nod 6s ease-in-out}
+.alekz-face.m-sleep .eye{opacity:0}
+.alekz-face.m-sleep .closed{opacity:1}
+.alekz-face.m-sleep .zz{animation:am-zz 3s ease-out 2 .4s}
+@keyframes am-nod{0%,100%{transform:none}15%,85%{transform:rotate(-6deg)}}
+@keyframes am-zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(4px,-7px)}}
+/* 3 · brillo de diente */
+.alekz-face .spark{transform-origin:24px 30px;transform-box:view-box}
+.alekz-face.m-sparkle .spark{animation:am-spark 1.6s ease-out}
+@keyframes am-spark{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.5) rotate(90deg)}}
+/* 4 · guiño */
+.alekz-face.m-wink .eye.r{opacity:0}
+.alekz-face.m-wink .closed.r{opacity:1}
+/* 5 · mirada de reojo */
+.alekz-face.m-look .eye{animation:am-look 2.8s ease-in-out}
+@keyframes am-look{0%,100%{transform:none}20%,45%{transform:translateX(-1.5px)}60%,85%{transform:translateX(1.5px)}}
+/* 6 · sonrojo */
+.alekz-face.m-blush .blush{opacity:.55}
+.alekz-face.m-blush .eye{opacity:0}
+.alekz-face.m-blush .closed{opacity:1}
+/* 7 · bostezo */
+.alekz-face.m-yawn .smile{opacity:0}
+.alekz-face.m-yawn .yawn{opacity:1;animation:am-yawn 2.6s ease-in-out}
+.alekz-face.m-yawn .eye{opacity:0}
+.alekz-face.m-yawn .closed{opacity:1}
+.alekz-face .yawn{transform-origin:20px 30px;transform-box:view-box}
+@keyframes am-yawn{0%,100%{transform:scaleY(.4)}40%,70%{transform:scaleY(1)}}
+.alekz-calm{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:500 12.5px/1 system-ui,sans-serif;cursor:pointer}
+.alekz-calm .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.alekz-calm[aria-pressed=true] .dot{background:var(--ok,#2BB673);border-color:var(--ok,#2BB673)}
+.alekz-calm[aria-pressed=false]{color:var(--muted,currentColor)}
+@media (max-width:640px){.alekz-calm span{display:none}.alekz-calm{width:34px;padding:0;justify-content:center}}
+.alekz-tool{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:600 12.5px/1 var(--font-body,system-ui),system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.alekz-tool:hover{border-color:var(--ink,currentColor)}
+.alekz-type b{font:600 15px/1 var(--font-display,Georgia),Georgia,serif;letter-spacing:-.02em}
+@media (max-width:760px){.alekz-tool span{display:none}.alekz-tool{padding:0 9px}}
+/* Perfiles tipográficos sin dependencias externas (Aa). Píxel usa la fuente de Minecraft
+   (Minecraft/Minecraftia/Monocraft) solo si está instalada en el equipo. */
+html[data-type=editorial]{--font-display:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--font-body:'Seravek','Segoe UI',Optima,'Gill Sans',sans-serif;--font-mono:'SF Mono','Cascadia Code',Consolas,monospace;--font-accent:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif}
+html[data-type=swiss]{--font-display:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-body:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-mono:'SF Mono',Consolas,'Cascadia Code',monospace;--font-accent:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif}
+html[data-type=pixel]{--font-display:'Minecraft','Minecraftia','Monocraft','Press Start 2P','VT323','Lucida Console','Courier New',monospace;--font-body:'Minecraft','Minecraftia','Monocraft','VT323','Lucida Console','Courier New',monospace;--font-mono:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace;--font-accent:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace}
+html[data-type=pixel] body{-webkit-font-smoothing:none;font-smooth:never;letter-spacing:.01em}
+html[data-type=pixel] em{font-style:normal}
+html[data-type=pixel] h1,html[data-type=pixel] h2,html[data-type=pixel] h3{letter-spacing:0;font-weight:400}
+html[data-type=editorial],html[data-type=swiss],html[data-type=pixel]{--sans:var(--font-body);--display:var(--font-display);--serif:var(--font-accent);--mono:var(--font-mono)}
+html[data-type=swiss] .num,html[data-type=swiss] .mono,html[data-type=swiss] [class*=timer],html[data-type=swiss] b{font-variant-numeric:tabular-nums}
+html[data-type=swiss] em{font-style:normal;font-weight:600}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.calm .fx{display:none!important}
+</style>
+<script id="alekz-mascot-js">
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const FACE = `<svg viewBox="0 0 40 40" fill="none" stroke="#1B1D22" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="20" cy="22" r="14" fill="#F3D2B4"/>
+    <path d="M6.5 19C6 10.5 12.5 5 20 5s14 5.5 13.5 14l-3-3.6-2.6 3-2.4-4.4-2.8 3.6-2.7-4.6-2.7 4.6-2.8-3.6-2.4 4.4-2.6-3z" fill="#2B2118"/>
+    <ellipse class="blush" cx="10.6" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <ellipse class="blush" cx="29.4" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <rect x="9" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <rect x="21.5" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <path d="M18.5 21h3"/>
+    <circle class="eye l" cx="13.8" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <circle class="eye r" cx="26.2" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <path class="closed l" d="M12 22q1.8 1.4 3.6 0"/>
+    <path class="closed r" d="M24.4 22q1.8 1.4 3.6 0"/>
+    <g class="shades"><rect x="8.4" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><rect x="21" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><path d="M18.6 20.6h2.8" stroke="#121212" stroke-width="2"/><path d="M10.8 19.6l2 2.6M23.4 19.6l2 2.6" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.1"/></g>
+    <path class="smile" d="M13.5 28.5q6.5 6 13 0z" fill="#FFFFFF"/>
+    <ellipse class="yawn" cx="20" cy="30.4" rx="2.6" ry="3" fill="#5A2E2A"/>
+    <path class="spark" d="M24 26.4v7.2M20.4 30h7.2M21.6 27.6l4.8 4.8M26.4 27.6l-4.8 4.8" stroke="#F5B301" stroke-width="1.4"/>
+    <g class="zz" stroke="none" fill="currentColor" font-family="system-ui,sans-serif" font-weight="700"><text x="32" y="10" font-size="6">z</text><text x="35.5" y="5.5" font-size="4.5">z</text></g>
+  </svg>`;
+  const PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
+  const PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>';
+  const header = document.querySelector('header.top');
+  const brand = header && header.querySelector('.brand, .mark, .mk');
+  if (!brand) return;
+  const old = brand.querySelector('svg');
+  const face = document.createElement('span');
+  face.className = 'alekz-face'; face.setAttribute('role', 'img'); face.setAttribute('aria-label', 'Mascota BY Alekz'); face.innerHTML = FACE;
+  if (old) old.replaceWith(face); else brand.prepend(face);
+  const calmBtn = document.createElement('button');
+  calmBtn.type = 'button'; calmBtn.className = 'alekz-calm'; calmBtn.id = 'alekz-calm';
+  const themeBtn = header.querySelector('#theme');
+  if (themeBtn) themeBtn.before(calmBtn); else header.querySelector('.wrap, .top')?.append(calmBtn) || header.append(calmBtn);
+  /* Star del repositorio */
+  const REPO = 'https://github.com/Alekztr/maquina-de-estudio';
+  const star = document.createElement('a');
+  star.className = 'alekz-tool alekz-star'; star.href = REPO; star.target = '_blank'; star.rel = 'noopener noreferrer';
+  star.setAttribute('data-repo-star', ''); star.setAttribute('aria-label', 'Dale una estrella al repositorio en GitHub'); star.title = 'Dale una estrella al repositorio en GitHub';
+  star.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Star</span>';
+  calmBtn.before(star);
+  /* Selector tipográfico Aa: Original / Editorial / Suiza */
+  const TYPES = [['original', 'Original'], ['editorial', 'Editorial'], ['swiss', 'Suiza'], ['pixel', 'Píxel']];
+  const typeBtn = document.createElement('button');
+  typeBtn.type = 'button'; typeBtn.className = 'alekz-tool alekz-type';
+  const paintType = () => { const cur = root.dataset.type || 'original', t = TYPES.find(x => x[0] === cur) || TYPES[0]; typeBtn.innerHTML = '<b>Aa</b><span>' + t[1] + '</span>'; typeBtn.setAttribute('aria-label', 'Tipografía: ' + t[1] + '. Cambiar estilo tipográfico'); typeBtn.title = 'Tipografía: ' + t[1] + ' (clic para cambiar)'; };
+  typeBtn.addEventListener('click', () => { const i = TYPES.findIndex(x => x[0] === (root.dataset.type || 'original')); const nx = TYPES[(i + 1) % TYPES.length][0]; if (nx === 'original') delete root.dataset.type; else root.dataset.type = nx; store.set('studyhub:prefs:font', nx); paintType(); });
+  calmBtn.before(typeBtn); paintType();
+  const isCalm = () => root.classList.contains('calm');
+  const killSmil = () => { if (isCalm()) document.querySelectorAll('animate,animateTransform,animateMotion').forEach(a => a.remove()); };
+  const paint = () => { const c = isCalm(); calmBtn.setAttribute('aria-pressed', String(!c)); calmBtn.innerHTML = '<i class="dot" aria-hidden="true"></i><span>Animaciones</span>'; calmBtn.setAttribute('aria-label', c ? 'Animaciones desactivadas. Activar' : 'Animaciones activadas. Desactivar'); calmBtn.title = c ? 'Animaciones: desactivadas (clic para activar)' : 'Animaciones: activadas (clic para desactivar)'; };
+  const setCalm = on => { root.classList.toggle('calm', on); window.ALEKZ_CALM = on; store.set('alekz-calm', on ? '1' : '0'); if (on) { root.classList.add('still'); store.set('alekz-still', '1'); killSmil(); stop(); } paint(); schedule(); };
+  calmBtn.addEventListener('click', () => setCalm(!isCalm()));
+  new MutationObserver(killSmil).observe(document.body, { childList: true, subtree: true });
+
+  /* 7 gestos discretos [clase, duración ms] */
+  const EVENTS = [['m-shades', 8000], ['m-sleep', 6000], ['m-sparkle', 1600], ['m-wink', 900], ['m-look', 2800], ['m-blush', 3500], ['m-yawn', 2600]];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = null, endT = null, bag = [], last = '', current = '';
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const nextEvent = () => {
+    if (!bag.length) { bag = shuffle(EVENTS.slice()); if (bag[0][0] === last) bag.push(bag.shift()); }
+    return bag.shift();
+  };
+  function stop() { clearTimeout(endT); if (current) face.classList.remove(current); current = ''; }
+  const play = () => {
+    if (isCalm() || reduce.matches || document.hidden || current) return;
+    const [cls, ms] = nextEvent();
+    last = current = cls; face.classList.add(cls);
+    endT = setTimeout(stop, ms);
+  };
+  /* cada 5 a 7 minutos, con instante aleatorio dentro de esa ventana */
+  function schedule() { clearTimeout(timer); if (isCalm()) return; timer = setTimeout(() => { play(); schedule(); }, 300000 + Math.random() * 120000); }
+  face.style.cursor = 'pointer'; face.title = 'Haz clic y mira qué hace';
+  face.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); stop(); play(); });
+  window.ALEKZ_CALM = store.get('alekz-calm') === '1';
+  root.classList.toggle('calm', window.ALEKZ_CALM);
+  window.ALEKZ_MASCOT = { play, events: EVENTS.map(e => e[0]) };
+  killSmil(); paint(); schedule();
+})();
+</script>
+<!-- alekz-mascot:end -->
+</body>
+</html>

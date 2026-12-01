@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script data-alekz-calm>try{var h=document.documentElement,f=localStorage.getItem('studyhub:prefs:font');if(localStorage.getItem('alekz-calm')==='1')h.classList.add('calm','still');if(f&&f!=='original')h.dataset.type=f}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atlas de Estudio · Planificación Estratégica — BY Alekz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem('alekz-theme'),s=localStorage.getItem('alekz-skin');if(t)d.dataset.theme=t;if(s&&s!=='base')d.dataset.skin=s;if(localStorage.getItem('alekz-still')==='1')d.classList.add('still')}catch(e){}</script>
+<style>
+/* =====================================================================
+   VOICE       Cuaderno de campo de un investigador: preciso, cálido,
+               editorial. Explica, no decora.
+   IDEA        Estaciones de estudio (arquetipo Fieldwork Collective de
+               sitereel.ai) cruzadas con documentación técnica tipo Stripe:
+               índice lateral, lectura larga y piezas interactivas.
+   PALETTE     Lienzo #FAFAF8, tinta #111111, gris #666, hairline #E6E6E4 y
+               un único acento naranja direccional #E8590C.
+   TYPOGRAPHY  Inter para lectura, Instrument Serif itálica para énfasis
+               editorial, IBM Plex Mono para metadatos, fuentes y atajos.
+   LAYOUT      Sidebar colapsable con progreso de lectura + columna de
+               lectura de 72ch + inspector del mapa conceptual.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#FAFAF8,#0F0F0E);
+  --surface-1:light-dark(#FFFFFF,#171716);
+  --surface-2:light-dark(#F1F1EE,#1F1F1D);
+  --ink:light-dark(#111111,#EDEDEA);
+  --muted:light-dark(#5F5F5B,#A1A19B);
+  --line:light-dark(#E6E6E4,rgba(237,237,234,.12));
+  --line-2:light-dark(#CFCFCB,rgba(237,237,234,.24));
+  --accent:light-dark(#D9480F,#FF8A4C);
+  --accent-ink:light-dark(#FFFFFF,#0F0F0E);
+  --ok:light-dark(#0B7A4B,#4ADE9B);
+  --bad:light-dark(#C8283C,#FF7A88);
+  --warn:light-dark(#9A5600,#F5B44A);
+  --grid:light-dark(rgba(17,17,17,.05),rgba(255,255,255,.04));
+  --pattern:radial-gradient(var(--grid) 1px,transparent 1.4px);
+  --pattern-size:20px 20px;
+  --r:14px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+/* /husshuss · 4 temas */
+:root[data-skin=neon]{color-scheme:dark;--bg:#0D0221;--surface-1:#150834;--surface-2:#1E0D45;--ink:#F6F2FF;--muted:#BBA9E8;--line:rgba(255,47,176,.22);--line-2:rgba(34,228,255,.38);--accent:#FF2FB0;--accent-ink:#0D0221;--ok:#3CF5C8;--bad:#FF5C7A;--warn:#FFD84A;--grid:rgba(34,228,255,.07)}
+:root[data-skin=disco]{color-scheme:dark;--bg:#120D05;--surface-1:#1B140A;--surface-2:#271C0D;--ink:#FFF8E6;--muted:#D6C196;--line:rgba(245,179,1,.2);--line-2:rgba(245,179,1,.4);--accent:#F5B301;--accent-ink:#120D05;--ok:#22C98E;--bad:#FF7468;--warn:#FFD36B;--grid:rgba(245,179,1,.12)}
+:root[data-skin=arcade]{color-scheme:dark;--bg:#040A07;--surface-1:#08130D;--surface-2:#0D1C14;--ink:#D8FFE8;--muted:#86C4A2;--line:rgba(57,255,136,.18);--line-2:rgba(57,255,136,.42);--accent:#39FF88;--accent-ink:#04110A;--ok:#39FF88;--bad:#FF5470;--warn:#4D8DFF;--r:3px;--pattern:repeating-linear-gradient(0deg,rgba(57,255,136,.05) 0 1px,transparent 1px 4px);--pattern-size:auto}
+:root[data-skin=glass]{color-scheme:dark;--bg:#0A0F1E;--surface-1:rgba(255,255,255,.06);--surface-2:rgba(255,255,255,.1);--ink:#EEF2FF;--muted:#A9B3D3;--line:rgba(255,255,255,.14);--line-2:rgba(255,255,255,.3);--accent:#8AB4FF;--accent-ink:#0A0F1E;--ok:#5EEAD4;--bad:#FDA4AF;--warn:#FCD34D;--grid:rgba(255,255,255,.04);--r:18px}
+:root[data-skin=glass] body{background:radial-gradient(60vw 50vh at 10% 6%,rgba(99,102,241,.3),transparent 70%),radial-gradient(50vw 45vh at 92% 22%,rgba(14,165,233,.24),transparent 70%),radial-gradient(60vw 50vh at 60% 100%,rgba(219,39,119,.2),transparent 70%),#0A0F1E}
+:root[data-skin=glass] .sf{backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+:root[data-skin=neon] h1{text-shadow:0 0 22px rgba(255,47,176,.45)}
+:root[data-skin=arcade] h1,:root[data-skin=arcade] h2{font-family:var(--mono);text-transform:uppercase;letter-spacing:.01em}
+.fx{position:fixed;inset:auto 0 0 0;height:40vh;pointer-events:none;z-index:0;display:none}
+:root[data-skin=neon] .fx{display:block;background-image:linear-gradient(rgba(255,47,176,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(34,228,255,.4) 1px,transparent 1px);background-size:56px 56px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;-webkit-mask-image:linear-gradient(transparent,#000 70%);mask-image:linear-gradient(transparent,#000 70%);opacity:.25}
+:root[data-skin=disco] .fx{display:block;inset:0;height:auto;background:conic-gradient(from 200deg at 50% -10%,transparent 0 8%,rgba(245,179,1,.09) 10%,transparent 13% 22%,rgba(34,201,142,.08) 24%,transparent 27% 36%,rgba(255,116,104,.07) 38%,transparent 41%)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16.5px/1.7 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;background-image:var(--pattern);background-size:var(--pattern-size);pointer-events:none;z-index:0}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.03em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(40px,5.4vw,72px)}
+h2{font-size:clamp(26px,2.8vw,36px)}
+h3{font-size:18px;letter-spacing:-.015em}
+em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+p{margin:0;text-wrap:pretty}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pillx{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 9px;border:1px solid var(--line);border-radius:999px;background:var(--surface-1);font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+.pillx i{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+.sf{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r)}
+.top{position:sticky;top:0;z-index:30;height:60px;display:flex;align-items:center;gap:10px;padding:0 max(2.5vw,14px);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(12px)}
+.top .prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0;transition:width .15s linear}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.02em;margin-right:auto}
+.brand svg{color:var(--accent)}
+.ib{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface-1);font-size:13.5px}
+.ib:hover{border-color:var(--line-2)}
+.ib.sq{width:36px;padding:0;justify-content:center}
+.ib.party{font-family:var(--mono);font-size:12.5px;color:var(--accent)}
+kbd,.kb{font:500 11px var(--mono);padding:2px 6px;border:1px solid var(--line-2);border-radius:5px;color:var(--muted)}
+.alekz{position:relative;display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px 4px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface-1);cursor:pointer;line-height:1;overflow:hidden}
+.alekz b{font:600 9.5px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.alekz i{position:relative;font:italic 400 16px var(--serif);color:var(--ink)}
+.alekz::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,color-mix(in srgb,var(--accent) 40%,transparent) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 4.8s var(--ease) infinite}
+@keyframes sheen{0%,62%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+html.still .alekz::after{animation:none;opacity:0}
+.layout{position:relative;z-index:1;display:grid;grid-template-columns:280px minmax(0,1fr);transition:grid-template-columns .35s var(--ease)}
+.layout.collapsed{grid-template-columns:64px minmax(0,1fr)}
+.side{position:sticky;top:60px;height:calc(100vh - 60px);overflow:auto;border-right:1px solid var(--line);padding:18px 14px;display:grid;align-content:start;gap:14px}
+.side .tog{justify-self:end}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.toc a{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;border-radius:9px;color:var(--muted);text-decoration:none;font-size:14.5px;transition:background .2s,color .2s}
+.toc a:hover{background:var(--surface-2);color:var(--ink)}
+.toc a.on{color:var(--ink);background:var(--surface-2)}
+.toc a.on .n{color:var(--accent)}
+.toc .n{font:500 12px var(--mono)}
+.toc .ck{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--line-2)}
+.toc .ck.done{background:var(--ok);border-color:var(--ok)}
+.layout.collapsed .toc .t,.layout.collapsed .toc .ck,.layout.collapsed .side .meta{display:none}
+.layout.collapsed .toc a{grid-template-columns:1fr;justify-items:center}
+.meta{display:grid;gap:8px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-1)}
+.ring{display:flex;align-items:center;gap:12px}
+.ring svg{flex:none}
+.doc{padding:clamp(28px,4vw,60px) clamp(18px,4vw,64px) 120px;max-width:1080px}
+.hero{display:grid;gap:22px;padding-bottom:42px;border-bottom:1px solid var(--line);margin-bottom:42px;animation:in .8s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(16px)}}
+.hero p{max-width:60ch;color:var(--muted);font-size:18px}
+.chap{display:grid;gap:22px;padding:8px 0 56px;border-bottom:1px solid var(--line);margin-bottom:48px}
+.chap > p,.chap > ul{max-width:70ch}
+.chap ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.chap-h{display:grid;gap:12px}
+.src{display:inline-flex;align-items:center;gap:6px;font:500 12px var(--mono);color:var(--muted)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cmp > div{padding:20px;display:grid;gap:10px;align-content:start;background:var(--surface-1)}
+.cmp > div + div{border-left:1px solid var(--line)}
+.cmp h3{display:flex;align-items:center;gap:8px}
+.cmp dl{margin:0;display:grid;gap:10px}
+.cmp dt{font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cmp dd{margin:0;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:s}
+.steps li{counter-increment:s;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-1);font-size:14px;display:grid;gap:6px}
+.steps li::before{content:"0" counter(s);font:500 12px var(--mono);color:var(--accent)}
+.map{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px}
+.map svg{width:100%;height:auto;display:block}
+.node{cursor:pointer}
+.node rect{fill:var(--surface-1);stroke:var(--line-2);transition:stroke .2s,fill .2s}
+.node text{fill:var(--ink);font:500 13px var(--sans)}
+.node:hover rect,.node:focus-visible rect{stroke:var(--accent)}
+.node.on rect{fill:var(--accent);stroke:var(--accent)}
+.node.on text{fill:var(--accent-ink)}
+.node:focus{outline:none}
+.edge{stroke:var(--line-2);stroke-width:1.5;fill:none}
+.edge.on{stroke:var(--accent)}
+.insp{padding:20px;display:grid;gap:12px;align-content:start}
+.recall{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.rc{display:grid;gap:12px;padding:18px;align-content:start;transition:border-color .25s var(--ease)}
+.rc.mastered{border-color:color-mix(in srgb,var(--ok) 55%,transparent)}
+.rc .ans{display:none;font-size:15px;padding-top:10px;border-top:1px dashed var(--line-2)}
+.rc.open .ans{display:block;animation:in .35s var(--ease)}
+.rc .row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--line-2);background:transparent;font-size:13.5px;font-weight:500}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--accent-ink)}
+.ov{position:fixed;inset:0;z-index:60;display:grid;place-items:start center;padding:12vh 16px 16px;background:color-mix(in srgb,#060606 50%,transparent);backdrop-filter:blur(3px);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dlg{width:min(620px,100%);background:var(--surface-1);border:1px solid var(--line-2);border-radius:16px;overflow:hidden;animation:pop .3s var(--ease)}
+:root[data-skin=glass] .dlg{background:rgba(20,26,48,.86)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.dlg .in{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dlg input{flex:1;border:0;background:none;outline:none;font-size:16px}
+.dlg ul{list-style:none;margin:0;padding:6px;max-height:52vh;overflow:auto}
+.dlg li{padding:10px 12px;border-radius:9px;cursor:pointer;display:grid;gap:2px}
+.dlg li small{color:var(--muted);font:500 11.5px var(--mono)}
+.dlg li[aria-selected=true]{background:var(--surface-2)}
+.dlg li mark{background:color-mix(in srgb,var(--accent) 25%,transparent);color:inherit;border-radius:3px}
+.pad{padding:22px;display:grid;gap:14px}
+.skins{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.skin{display:grid;gap:8px;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2);text-align:left;font-size:13.5px;font-weight:600}
+.skin[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.skin svg{width:100%;height:auto;border-radius:6px;display:block}
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:70;display:grid;gap:8px;width:min(460px,calc(100% - 28px))}
+.toast{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:14px;animation:tin .35s var(--ease)}
+.toast.out{animation:tout .25s forwards}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+@keyframes tout{to{opacity:0;transform:translateY(6px)}}
+@media (max-width:980px){.layout,.layout.collapsed{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.side .tog{display:none}.map{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.cmp{grid-template-columns:minmax(0,1fr)}.cmp > div + div{border-left:0;border-top:1px solid var(--line)}.hide-s{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="fx" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg>Atlas de Estudio</div>
+  <button class="alekz" type="button" data-alekz title="Pausar o animar la firma"><b>BY</b><i>Alekz</i></button>
+  <button class="ib hide-s" id="open-search" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar <kbd>Ctrl K</kbd></button>
+  <button class="ib party" id="open-party" type="button">/husshuss</button>
+  <button class="ib sq" id="theme" type="button" aria-label="Cambiar tema"></button>
+  <span class="prog" id="rprog" aria-hidden="true"></span>
+</header>
+<div class="layout" id="layout">
+  <nav class="side" aria-label="Capítulos">
+    <button class="ib sq tog" id="collapse" type="button" aria-label="Colapsar índice" aria-expanded="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+    <ol class="toc" id="toc"></ol>
+    <div class="meta"><div class="ring"><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="18" fill="none" stroke="var(--line)" stroke-width="4"/><circle id="ringc" cx="22" cy="22" r="18" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1" transform="rotate(-90 22 22)"/></svg><div><b class="mono" id="ringv">0 %</b><div class="eyebrow" style="font-size:10.5px">Lectura</div></div></div><span class="eyebrow" style="font-size:10.5px" id="mast">0 tarjetas dominadas</span></div>
+  </nav>
+  <main class="doc" id="doc"></main>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }, raw(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const root = document.documentElement;
+const P = { sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>', book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/>', arrow: '<path d="M7 17L17 7M9 7h8v8"/>', search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>', reset: '<path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/>' };
+const ic = (n, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+function toast(m, i = 'check') { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = ic(i, 17) + '<span>' + esc(m) + '</span>'; $('#toasts').appendChild(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 260); }, 3600); }
+function overlay(html, label, cls = 'dlg sf') {
+  const ov = document.createElement('div'); ov.className = 'ov'; ov.innerHTML = `<div class="${cls}" role="dialog" aria-modal="true" aria-label="${esc(label)}">${html}</div>`;
+  const prev = document.activeElement;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', kd, true); prev && prev.focus && prev.focus(); };
+  const kd = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } };
+  document.addEventListener('keydown', kd, true); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
+  document.body.appendChild(ov); return { el: ov.firstElementChild, close };
+}
+
+/* contenido */
+const SRC = 'Referencia Evaluación 2.pptx';
+const CH = [
+  { id: 'fundamentos', t: 'Fundamentos', lead: 'Qué es planificar estratégicamente y por qué una organización lo necesita.',
+    body: `<p>La planificación estratégica es un proceso que incluye <b>establecer objetivos</b> y <b>crear estrategias</b> en una organización. Da una dirección clara y un marco para decidir, ayuda a fijar metas de largo plazo y permite anticipar los cambios del entorno.</p>
+      <h3>Las cinco etapas</h3>
+      <ol class="steps"><li><b>Análisis del entorno</b><span class="mut">Interno y externo.</span></li><li><b>Metas y objetivos</b><span class="mut">Largo plazo, definidos con claridad.</span></li><li><b>Desarrollo de estrategias</b><span class="mut">Cómo se lograrán.</span></li><li><b>Implementación</b><span class="mut">Recursos, responsables, planes.</span></li><li><b>Seguimiento y control</b><span class="mut">Monitorear y ajustar.</span></li></ol>
+      <p>Los programas se clasifican <b>según el tiempo</b> (corto, mediano y largo plazo) y <b>según el contenido</b> (personales, organizacionales y de proyectos).</p>`, s: 's9 · s10 · s12' },
+  { id: 'direccion', t: 'Misión, visión y valores', lead: 'La brújula: propósito presente, futuro deseado y principios que guían.',
+    body: `<div class="cmp"><div><h3>${ic('book', 18)} Misión</h3><dl><dt>Responde</dt><dd>¿Qué hacemos? ¿Para quién? ¿Cuál es el beneficio?</dd><dt>Horizonte</dt><dd>Presente: de qué se trata la organización.</dd><dt>Ejemplo</dt><dd>Google: organizar la información del mundo y hacerla accesible y útil.</dd></dl></div>
+      <div><h3>${ic('arrow', 18)} Visión</h3><dl><dt>Responde</dt><dd>¿Cómo se verá el futuro si cumplimos la misión?</dd><dt>Horizonte</dt><dd>Futuro: lo que la organización desea llegar a ser.</dd><dt>Ejemplo</dt><dd>Tesla: crear la compañía de autos más convincente del siglo XXI.</dd></dl></div></div>
+      <p>Siete valores esenciales: honestidad, transparencia, pasión, diferenciación, orientación al cliente, calidad y responsabilidad social. Definirlos enfoca el esfuerzo hacia una dirección común, mejora la motivación y fideliza a los grupos de interés.</p>`, s: 's19 · s21 · s23 · s25' },
+  { id: 'benchmarking', t: 'Benchmarking', lead: 'Compararse con los mejores para aprender y mejorar.',
+    body: `<p>Comparar y medir el rendimiento, los procesos o los productos de una empresa con los de competidores y líderes de la industria, para identificar fortalezas y debilidades y aprovechar experiencias ajenas.</p>
+      <ul><li><b>Interno:</b> entre departamentos de la misma organización.</li><li><b>Competitivo:</b> contra competidores directos.</li><li><b>Funcional:</b> un proceso contra los mejores en esa área, aunque no compitan.</li><li><b>Genérico:</b> un proceso contra cualquier industria.</li><li><b>Externo:</b> contra líderes de otros sectores.</li><li><b>Colaborativo:</b> empresas similares que mejoran juntas.</li></ul>`, s: 's33 · s34–s39 · s41–s42' },
+  { id: 'entorno', t: 'FODA y PESTEL', lead: 'Dos lentes para leer el entorno: uno completo y uno macro.',
+    body: `<div class="cmp"><div><h3>FODA / SWOT</h3><dl><dt>Alcance</dt><dd>Interno y externo.</dd><dt>Componentes</dt><dd>Fortalezas y debilidades (internas); oportunidades y amenazas (externas).</dd><dt>Uso</dt><dd>Posición estratégica actual y prioridades.</dd></dl></div>
+      <div><h3>PESTEL</h3><dl><dt>Alcance</dt><dd>Solo macroentorno externo.</dd><dt>Componentes</dt><dd>Político, económico, social, tecnológico, ecológico y legal.</dd><dt>Uso</dt><dd>Anticipar cambios y tendencias que afectan al negocio.</dd></dl></div></div>
+      <p>Un <b>wild card</b> es un evento inesperado de baja probabilidad y gran impacto, como un desastre natural o un cambio regulatorio repentino. Incluirlos amplía la visión del futuro.</p>`, s: 's45 · s117 · s125 · s126' },
+  { id: 'estrategias', t: 'Estrategias competitivas', lead: 'Cómo competir: frente a rivales, hacia el cliente o fuera del mercado saturado.',
+    body: `<div class="cmp"><div><h3>Porter</h3><dl><dt>Foco</dt><dd>Ventaja competitiva frente a rivales.</dd><dt>Estrategias</dt><dd>Liderazgo en costos, diferenciación y enfoque.</dd><dt>Advierte</dt><dd>No quedar atrapado en el medio.</dd></dl></div>
+      <div><h3>Treacy y Wiersema</h3><dl><dt>Foco</dt><dd>Valor ofrecido al cliente.</dd><dt>Disciplinas</dt><dd>Excelencia operacional, liderazgo de producto e intimidad con el cliente.</dd><dt>Propone</dt><dd>Liderar una disciplina y ser aceptable en las otras dos.</dd></dl></div></div>
+      <p>El <b>Océano Azul</b> crea mercados nuevos en vez de competir en uno saturado, mediante análisis de clientes, innovación de producto o servicio y creación de valor. La <b>matriz Ansoff</b> cruza producto y mercado: penetración, desarrollo de mercado, desarrollo de producto y diversificación.</p>`, s: 's92–s96 · s140 · s147 · s155' },
+  { id: 'medicion', t: 'Medición y control', lead: 'Lo que no se mide no se gestiona: BSC, BCG, KPI y SERVQUAL.',
+    body: `<ul><li><b>Balanced Scorecard:</b> cuatro perspectivas: financiera, cliente, procesos internos y aprendizaje y desarrollo.</li><li><b>Matriz BCG:</b> crecimiento contra cuota. Estrella (alto/alta), vaca (bajo/alta), interrogante (alto/baja) y perro (bajo/baja).</li><li><b>KPI:</b> miden el progreso hacia los objetivos; pueden ser financieros, operativos, de clientes o de recursos humanos, entre otros.</li><li><b>SERVQUAL:</b> brecha entre expectativa y experiencia en cinco dimensiones: tangibles, fiabilidad, capacidad de respuesta, seguridad y empatía.</li></ul>
+      <p>Cuota de mercado = ventas de nuestro producto ÷ ventas totales del producto en el mercado.</p>`, s: 's163 · s168 · s177 · s184 · s196' }
+];
+const NODES = [
+  { id: 'pe', x: 250, y: 150, w: 170, t: 'Planificación estratégica', d: 'Proceso que incluye establecer objetivos y crear estrategias en una organización.', s: 's9', c: 'fundamentos' },
+  { id: 'dir', x: 70, y: 40, w: 130, t: 'Dirección', d: 'Misión (propósito actual), visión (futuro deseado) y valores (principios que guían decisiones).', s: 's19–s23', c: 'direccion' },
+  { id: 'ent', x: 430, y: 40, w: 130, t: 'Entorno', d: 'FODA (interno y externo), PESTEL (macro externo) y wild cards (baja probabilidad, gran impacto).', s: 's45 · s117 · s125', c: 'entorno' },
+  { id: 'est', x: 70, y: 260, w: 130, t: 'Estrategia', d: 'Porter, Treacy y Wiersema, Océano Azul y matriz Ansoff definen cómo competir y crecer.', s: 's92 · s140 · s155', c: 'estrategias' },
+  { id: 'ctl', x: 430, y: 260, w: 130, t: 'Control', d: 'BSC, KPI, BCG y SERVQUAL miden el avance y señalan dónde ajustar.', s: 's163 · s177 · s196', c: 'medicion' },
+  { id: 'ben', x: 250, y: 300, w: 130, t: 'Benchmarking', d: 'Comparar procesos con los mejores: interno, competitivo, funcional, genérico, externo y colaborativo.', s: 's33', c: 'benchmarking' }
+];
+const EDGES = [['pe', 'dir'], ['pe', 'ent'], ['pe', 'est'], ['pe', 'ctl'], ['pe', 'ben'], ['ent', 'est'], ['est', 'ctl'], ['ben', 'ctl']];
+const CARDS = [
+  ['¿Qué tres preguntas responde una misión?', '¿Qué hacemos?, ¿para quién lo hacemos? y ¿cuál es el beneficio?', 's19'],
+  ['¿En qué se diferencia PESTEL de FODA?', 'PESTEL analiza solo el macroentorno externo; FODA cubre lo interno y lo externo.', 's125'],
+  ['Comparar la inscripción en línea con Airbnb, ¿qué benchmarking es?', 'Funcional: un proceso contra los mejores en esa área aunque no sean competidores.', 's41'],
+  ['¿Qué es un producto vaca en la BCG?', 'Alta cuota de mercado y bajo crecimiento: maduro, genera caja con poca inversión.', 's171'],
+  ['¿Qué propone Treacy y Wiersema sobre combinar disciplinas?', 'Ser líder en una disciplina y aceptable en las otras dos.', 's147'],
+  ['¿Cómo se calcula la cuota de mercado?', 'Ventas de nuestro producto ÷ ventas totales del producto en el mercado.', 's177']
+];
+const KEY = 'atlas:plani';
+let mastered = ls.get(KEY + ':m', {}), readSet = ls.get(KEY + ':r', {});
+
+/* render documento */
+const doc = $('#doc');
+doc.innerHTML = `<section class="hero"><span class="pillx"><i></i>Guía interactiva · 6 capítulos</span><h1>Planificación estratégica, <em>en una sola lectura</em>.</h1><p>Recorre los conceptos clave de la Evaluación 2, explora el mapa conceptual y pon a prueba tu memoria con tarjetas de recuerdo activo. Tu avance se guarda en este navegador.</p><span class="src">${ic('book', 14)}Fuente única: ${esc(SRC)}</span></section>` +
+  CH.map((c, k) => `<section class="chap" id="${c.id}" data-i="${k}"><div class="chap-h"><span class="eyebrow">Capítulo ${String(k + 1).padStart(2, '0')}</span><h2>${esc(c.t)}</h2><p class="mut" style="font-size:18px">${esc(c.lead)}</p></div>${c.body}<span class="src">${ic('book', 14)}${esc(SRC)} · ${esc(c.s)}</span></section>`).join('') +
+  `<section class="chap" id="mapa"><div class="chap-h"><span class="eyebrow">Capítulo 07</span><h2>Mapa <em>conceptual</em></h2><p class="mut">Haz clic o usa Tab y Enter sobre un nodo para inspeccionarlo.</p></div>
+    <div class="map"><div class="sf" style="padding:12px"><svg viewBox="0 0 560 340" role="group" aria-label="Mapa conceptual" id="msvg"></svg></div><aside class="sf insp" id="insp" aria-live="polite"></aside></div></section>
+   <section class="chap" id="recall" style="border-bottom:0"><div class="chap-h"><span class="eyebrow">Capítulo 08</span><h2>Recuerdo <em>activo</em></h2><p class="mut">Intenta responder antes de revelar. Marca como dominada solo si acertaste sin mirar.</p></div>
+    <div class="row" style="display:flex;gap:8px"><button class="btn" id="reset-m" type="button">${ic('reset', 15)} Reiniciar tarjetas</button></div>
+    <div class="recall" id="cards"></div></section>`;
+const TOCITEMS = CH.map(c => [c.id, c.t]).concat([['mapa', 'Mapa conceptual'], ['recall', 'Recuerdo activo']]);
+function drawToc() {
+  $('#toc').innerHTML = TOCITEMS.map(([id, t], k) => `<li><a href="#${id}" data-id="${id}" title="${esc(t)}"><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="t">${esc(t)}</span><span class="ck ${readSet[id] ? 'done' : ''}" aria-label="${readSet[id] ? 'Leído' : 'Pendiente'}"></span></a></li>`).join('');
+}
+drawToc();
+/* mapa */
+const byId = Object.fromEntries(NODES.map(n => [n.id, n]));
+function drawMap(sel) {
+  const on = sel ? new Set(EDGES.filter(e => e.includes(sel)).flat()) : new Set();
+  $('#msvg').innerHTML = EDGES.map(([a, b]) => { const A = byId[a], B = byId[b]; return `<path class="edge ${sel && (a === sel || b === sel) ? 'on' : ''}" d="M${A.x} ${A.y} C ${A.x} ${(A.y + B.y) / 2}, ${B.x} ${(A.y + B.y) / 2}, ${B.x} ${B.y}"/>`; }).join('') +
+    NODES.map(n => `<g class="node ${n.id === sel ? 'on' : ''}" tabindex="0" role="button" aria-pressed="${n.id === sel}" data-n="${n.id}" style="opacity:${!sel || on.has(n.id) ? 1 : .45}"><rect x="${n.x - n.w / 2}" y="${n.y - 19}" width="${n.w}" height="38" rx="19" stroke-width="1.5"/><text x="${n.x}" y="${n.y + 5}" text-anchor="middle">${esc(n.t)}</text></g>`).join('');
+  $$('#msvg [data-n]').forEach(g => { g.onclick = () => pick(g.dataset.n); g.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(g.dataset.n); } }; });
+}
+function pick(id) {
+  const n = byId[id]; drawMap(id); $(`#msvg [data-n="${id}"]`).focus();
+  const links = EDGES.filter(e => e.includes(id)).map(e => byId[e[0] === id ? e[1] : e[0]].t);
+  $('#insp').innerHTML = `<span class="eyebrow">Nodo seleccionado</span><h3 style="font-size:24px">${esc(n.t)}</h3><p>${esc(n.d)}</p><div><span class="eyebrow">Conecta con</span><p class="mut" style="margin-top:6px">${links.map(esc).join(' · ')}</p></div><a class="btn" href="#${n.c}">${ic('arrow', 15)} Ir al capítulo</a><span class="src">${ic('book', 14)}${esc(SRC)} · ${esc(n.s)}</span>`;
+}
+drawMap(); $('#insp').innerHTML = `<svg width="72" height="72" viewBox="0 0 72 72" fill="none" stroke="var(--accent)" stroke-width="1.75" aria-hidden="true"><circle cx="36" cy="36" r="10"/><circle cx="12" cy="14" r="6"/><circle cx="60" cy="14" r="6"/><circle cx="12" cy="58" r="6"/><circle cx="60" cy="58" r="6"/><path d="M17 18l11 11M55 18L44 29M17 54l11-11M55 54L44 43"/></svg><b>Selecciona un nodo</b><p class="mut">El inspector muestra la definición, sus conexiones y la diapositiva de origen.</p>`;
+/* tarjetas */
+function drawCards() {
+  $('#cards').innerHTML = CARDS.map(([q, a, s], k) => `<article class="rc sf ${mastered[k] ? 'mastered' : ''}" data-k="${k}"><span class="eyebrow">Tarjeta ${String(k + 1).padStart(2, '0')}</span><p style="font-weight:600">${esc(q)}</p><div class="ans">${esc(a)}<div class="src" style="margin-top:8px">${ic('book', 13)}${s}</div></div><div class="row"><button class="btn pri" type="button" data-rev>${ic('eye', 15)} Revelar</button><button class="btn" type="button" data-mas aria-pressed="${!!mastered[k]}">${ic('check', 15)} Dominada</button></div></article>`).join('');
+  $$('#cards [data-rev]').forEach(b => b.onclick = () => { const c = b.closest('.rc'); const o = c.classList.toggle('open'); b.innerHTML = ic('eye', 15) + (o ? ' Ocultar' : ' Revelar'); });
+  $$('#cards [data-mas]').forEach(b => b.onclick = () => { const k = +b.closest('.rc').dataset.k; mastered[k] = !mastered[k]; ls.set(KEY + ':m', mastered); drawCards(); meta(); if (mastered[k]) toast('Tarjeta dominada. Sigue así.'); });
+  meta();
+}
+$('#reset-m').onclick = () => { mastered = {}; ls.set(KEY + ':m', mastered); drawCards(); toast('Tarjetas reiniciadas.', 'reset'); };
+function meta() { const n = Object.values(mastered).filter(Boolean).length; $('#mast').textContent = n + ' de ' + CARDS.length + ' tarjetas dominadas'; }
+drawCards();
+
+/* progreso de lectura e índice activo */
+const secs = TOCITEMS.map(([id]) => document.getElementById(id));
+function onScroll() {
+  const h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  $('#rprog').style.width = (p * 100) + '%';
+  let cur = secs[0].id; secs.forEach(s => { if (s.getBoundingClientRect().top < 140) cur = s.id; });
+  $$('#toc a').forEach(a => a.classList.toggle('on', a.dataset.id === cur));
+}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !readSet[e.target.id]) { readSet[e.target.id] = 1; ls.set(KEY + ':r', readSet); drawToc(); onScroll(); ring(); } }), { rootMargin: '0px 0px -55% 0px' });
+secs.forEach(s => io.observe(s));
+function ring() { const p = Object.keys(readSet).length / TOCITEMS.length; $('#ringc').style.strokeDashoffset = 113.1 * (1 - p); $('#ringv').textContent = Math.round(p * 100) + ' %'; }
+ring(); addEventListener('scroll', onScroll, { passive: true }); onScroll();
+$('#collapse').onclick = () => { const c = $('#layout').classList.toggle('collapsed'); $('#collapse').setAttribute('aria-expanded', String(!c)); $('#collapse').setAttribute('aria-label', c ? 'Expandir índice' : 'Colapsar índice'); };
+
+/* buscador Ctrl K */
+const INDEX = CH.map(c => ({ id: c.id, t: c.t, txt: (c.lead + ' ' + c.body.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ') })).concat(NODES.map(n => ({ id: 'mapa', t: 'Mapa · ' + n.t, txt: n.d })), CARDS.map((c, k) => ({ id: 'recall', t: 'Tarjeta ' + (k + 1), txt: c[0] + ' ' + c[1] })));
+function openSearch() {
+  const d = overlay(`<div class="in">${ic('search', 18)}<input id="sq" placeholder="Busca un concepto: BCG, misión, Porter..." aria-label="Buscar" autocomplete="off"><kbd class="kb">Esc</kbd></div><ul id="sl" role="listbox"></ul>`, 'Buscar');
+  const inp = d.el.querySelector('#sq'), ul = d.el.querySelector('#sl'); let res = [], sel = 0;
+  const hl = (t, q) => { const i = t.toLowerCase().indexOf(q); if (!q || i < 0) return esc(t.slice(0, 120)); const a = Math.max(0, i - 40); return (a ? '…' : '') + esc(t.slice(a, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length, i + q.length + 70)) + '…'; };
+  const draw = () => { const q = inp.value.trim().toLowerCase(); res = q ? INDEX.filter(x => (x.t + ' ' + x.txt).toLowerCase().includes(q)).slice(0, 8) : INDEX.slice(0, 6); sel = Math.min(sel, Math.max(0, res.length - 1));
+    ul.innerHTML = res.length ? res.map((r, k) => `<li role="option" aria-selected="${k === sel}" data-k="${k}"><b>${esc(r.t)}</b><small>${hl(r.txt, q)}</small></li>`).join('') : '<li><small>Sin resultados. Prueba con otra palabra.</small></li>'; };
+  const go = k => { const r = res[k]; if (!r) return; d.close(); document.getElementById(r.id).scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
+  inp.oninput = () => { sel = 0; draw(); };
+  inp.onkeydown = e => { if (e.key === 'ArrowDown') { sel = Math.min(res.length - 1, sel + 1); draw(); e.preventDefault(); } else if (e.key === 'ArrowUp') { sel = Math.max(0, sel - 1); draw(); e.preventDefault(); } else if (e.key === 'Enter') { go(sel); e.preventDefault(); } };
+  ul.onclick = e => { const li = e.target.closest('[data-k]'); if (li) go(+li.dataset.k); };
+  draw(); inp.focus();
+}
+$('#open-search').onclick = openSearch;
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!$('.ov')) openSearch(); } });
+
+/* tema, firma, /husshuss */
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paint = () => { $('#theme').innerHTML = ic(isDark() ? 'sun' : 'moon', 17); $('#theme').setAttribute('aria-label', isDark() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+$('#theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; ls.raw('alekz-theme', root.dataset.theme); paint(); if (root.dataset.skin) toast('El modo claro u oscuro aplica con el tema Base.', 'spark'); };
+paint();
+$$('[data-alekz]').forEach(b => b.onclick = () => { const st = root.classList.toggle('still'); ls.raw('alekz-still', st ? '1' : '0'); toast(st ? 'Firma en pausa.' : 'Firma animada.', 'spark'); });
+const SKINS = [{ id: 'base', name: 'Base', c: ['#FAFAF8', '#D9480F', '#111111'] }, { id: 'neon', name: "Neon 80's", c: ['#0D0221', '#FF2FB0', '#22E4FF'] }, { id: 'disco', name: 'Disco Fever', c: ['#120D05', '#F5B301', '#22C98E'] }, { id: 'arcade', name: 'Cyber Arcade', c: ['#040A07', '#39FF88', '#4D8DFF'] }, { id: 'glass', name: 'Modern Glass', c: ['#0A0F1E', '#8AB4FF', '#DB2777'] }];
+const sw = c => `<svg viewBox="0 0 120 56" aria-hidden="true"><rect width="120" height="56" fill="${c[0]}"/><path d="M0 44h120M0 50h120M20 56V38M60 56V38M100 56V38" stroke="${c[2]}" stroke-opacity=".35"/><rect x="10" y="10" width="46" height="6" rx="3" fill="${c[1]}"/><rect x="10" y="22" width="70" height="4" rx="2" fill="${c[2]}" fill-opacity=".7"/><circle cx="98" cy="18" r="8" fill="none" stroke="${c[1]}" stroke-width="2"/></svg>`;
+function openParty() {
+  const cur = root.dataset.skin || 'base';
+  const d = overlay(`<div class="pad"><span class="eyebrow">${ic('spark', 14)} /husshuss · Modo Fiesta Productiva</span><h2 style="font-size:30px">Hoy la fiesta es el <em>foco</em>.</h2><p class="mut">Elegiste estudiar en vez de salir. Esa decisión suma. Elige un tema para la sesión.</p><div class="skins">${SKINS.map(s => `<button class="skin" type="button" data-skin="${s.id}" aria-pressed="${s.id === cur}">${sw(s.c)}<span>${esc(s.name)}</span></button>`).join('')}</div><div><button class="btn" data-no type="button">Cerrar</button></div></div>`, 'Modo Fiesta Productiva');
+  d.el.querySelectorAll('[data-skin]').forEach(b => b.onclick = () => { const id = b.dataset.skin; if (id === 'base') delete root.dataset.skin; else root.dataset.skin = id; ls.raw('alekz-skin', id); d.el.querySelectorAll('[data-skin]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); toast(id === 'base' ? 'Tema Base restaurado. El foco sigue intacto.' : 'Modo Fiesta Productiva: ' + SKINS.find(s => s.id === id).name + '. Priorizar el estudio también es celebrar.', 'spark'); });
+  d.el.querySelector('[data-no]').onclick = d.close; (d.el.querySelector('[aria-pressed=true]')).focus();
+}
+$('#open-party').onclick = openParty;
+let typed = '';
+document.addEventListener('keydown', e => { const tg = e.target.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA') return; if (e.key.length === 1) { typed = (typed + e.key.toLowerCase()).slice(-9); if (typed === '/husshuss') { typed = ''; openParty(); } } });
+})();
+</script>
+<!-- alekz-mascot:start -->
+<style id="alekz-mascot-css">
+/* Mascota BY Alekz: personaje original (cara sonriente con lentes y pelo en punta) en SVG puro.
+   Cada 5 a 7 minutos hace UNO de 7 gestos discretos, en orden impredecible
+   (bolsa barajada, sin repetir el último): lentes de sol 8 s, siesta, brillo de
+   diente, guiño, mirada de reojo, sonrojo y bostezo. Pensados para sacar una
+   sonrisa sin interrumpir el estudio. El botón "Animaciones" de la barra las enciende o apaga TODAS. */
+.alekz-face{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink,currentColor);position:relative;flex:none}
+.alekz-face svg{width:34px;height:34px;overflow:visible;transform-origin:50% 90%}
+.alekz-face .closed,.alekz-face .spark,.alekz-face .zz,.alekz-face .shades,.alekz-face .blush,.alekz-face .yawn{opacity:0;transition:opacity .45s ease}
+.alekz-face .eye,.alekz-face .smile{transition:opacity .3s ease}
+/* 1 · lentes de sol (8 s) */
+.alekz-face.m-shades .shades{opacity:1;animation:am-shades .6s cubic-bezier(.22,1,.36,1)}
+@keyframes am-shades{from{transform:translateY(-4px)}}
+/* 2 · siesta */
+.alekz-face.m-sleep svg{animation:am-nod 6s ease-in-out}
+.alekz-face.m-sleep .eye{opacity:0}
+.alekz-face.m-sleep .closed{opacity:1}
+.alekz-face.m-sleep .zz{animation:am-zz 3s ease-out 2 .4s}
+@keyframes am-nod{0%,100%{transform:none}15%,85%{transform:rotate(-6deg)}}
+@keyframes am-zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(4px,-7px)}}
+/* 3 · brillo de diente */
+.alekz-face .spark{transform-origin:24px 30px;transform-box:view-box}
+.alekz-face.m-sparkle .spark{animation:am-spark 1.6s ease-out}
+@keyframes am-spark{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.5) rotate(90deg)}}
+/* 4 · guiño */
+.alekz-face.m-wink .eye.r{opacity:0}
+.alekz-face.m-wink .closed.r{opacity:1}
+/* 5 · mirada de reojo */
+.alekz-face.m-look .eye{animation:am-look 2.8s ease-in-out}
+@keyframes am-look{0%,100%{transform:none}20%,45%{transform:translateX(-1.5px)}60%,85%{transform:translateX(1.5px)}}
+/* 6 · sonrojo */
+.alekz-face.m-blush .blush{opacity:.55}
+.alekz-face.m-blush .eye{opacity:0}
+.alekz-face.m-blush .closed{opacity:1}
+/* 7 · bostezo */
+.alekz-face.m-yawn .smile{opacity:0}
+.alekz-face.m-yawn .yawn{opacity:1;animation:am-yawn 2.6s ease-in-out}
+.alekz-face.m-yawn .eye{opacity:0}
+.alekz-face.m-yawn .closed{opacity:1}
+.alekz-face .yawn{transform-origin:20px 30px;transform-box:view-box}
+@keyframes am-yawn{0%,100%{transform:scaleY(.4)}40%,70%{transform:scaleY(1)}}
+.alekz-calm{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:500 12.5px/1 system-ui,sans-serif;cursor:pointer}
+.alekz-calm .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.alekz-calm[aria-pressed=true] .dot{background:var(--ok,#2BB673);border-color:var(--ok,#2BB673)}
+.alekz-calm[aria-pressed=false]{color:var(--muted,currentColor)}
+@media (max-width:640px){.alekz-calm span{display:none}.alekz-calm{width:34px;padding:0;justify-content:center}}
+.alekz-tool{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:600 12.5px/1 var(--font-body,system-ui),system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.alekz-tool:hover{border-color:var(--ink,currentColor)}
+.alekz-type b{font:600 15px/1 var(--font-display,Georgia),Georgia,serif;letter-spacing:-.02em}
+@media (max-width:760px){.alekz-tool span{display:none}.alekz-tool{padding:0 9px}}
+/* Perfiles tipográficos sin dependencias externas (Aa). Píxel usa la fuente de Minecraft
+   (Minecraft/Minecraftia/Monocraft) solo si está instalada en el equipo. */
+html[data-type=editorial]{--font-display:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--font-body:'Seravek','Segoe UI',Optima,'Gill Sans',sans-serif;--font-mono:'SF Mono','Cascadia Code',Consolas,monospace;--font-accent:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif}
+html[data-type=swiss]{--font-display:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-body:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-mono:'SF Mono',Consolas,'Cascadia Code',monospace;--font-accent:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif}
+html[data-type=pixel]{--font-display:'Minecraft','Minecraftia','Monocraft','Press Start 2P','VT323','Lucida Console','Courier New',monospace;--font-body:'Minecraft','Minecraftia','Monocraft','VT323','Lucida Console','Courier New',monospace;--font-mono:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace;--font-accent:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace}
+html[data-type=pixel] body{-webkit-font-smoothing:none;font-smooth:never;letter-spacing:.01em}
+html[data-type=pixel] em{font-style:normal}
+html[data-type=pixel] h1,html[data-type=pixel] h2,html[data-type=pixel] h3{letter-spacing:0;font-weight:400}
+html[data-type=editorial],html[data-type=swiss],html[data-type=pixel]{--sans:var(--font-body);--display:var(--font-display);--serif:var(--font-accent);--mono:var(--font-mono)}
+html[data-type=swiss] .num,html[data-type=swiss] .mono,html[data-type=swiss] [class*=timer],html[data-type=swiss] b{font-variant-numeric:tabular-nums}
+html[data-type=swiss] em{font-style:normal;font-weight:600}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.calm .fx{display:none!important}
+</style>
+<script id="alekz-mascot-js">
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const FACE = `<svg viewBox="0 0 40 40" fill="none" stroke="#1B1D22" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="20" cy="22" r="14" fill="#F3D2B4"/>
+    <path d="M6.5 19C6 10.5 12.5 5 20 5s14 5.5 13.5 14l-3-3.6-2.6 3-2.4-4.4-2.8 3.6-2.7-4.6-2.7 4.6-2.8-3.6-2.4 4.4-2.6-3z" fill="#2B2118"/>
+    <ellipse class="blush" cx="10.6" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <ellipse class="blush" cx="29.4" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <rect x="9" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <rect x="21.5" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <path d="M18.5 21h3"/>
+    <circle class="eye l" cx="13.8" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <circle class="eye r" cx="26.2" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <path class="closed l" d="M12 22q1.8 1.4 3.6 0"/>
+    <path class="closed r" d="M24.4 22q1.8 1.4 3.6 0"/>
+    <g class="shades"><rect x="8.4" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><rect x="21" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><path d="M18.6 20.6h2.8" stroke="#121212" stroke-width="2"/><path d="M10.8 19.6l2 2.6M23.4 19.6l2 2.6" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.1"/></g>
+    <path class="smile" d="M13.5 28.5q6.5 6 13 0z" fill="#FFFFFF"/>
+    <ellipse class="yawn" cx="20" cy="30.4" rx="2.6" ry="3" fill="#5A2E2A"/>
+    <path class="spark" d="M24 26.4v7.2M20.4 30h7.2M21.6 27.6l4.8 4.8M26.4 27.6l-4.8 4.8" stroke="#F5B301" stroke-width="1.4"/>
+    <g class="zz" stroke="none" fill="currentColor" font-family="system-ui,sans-serif" font-weight="700"><text x="32" y="10" font-size="6">z</text><text x="35.5" y="5.5" font-size="4.5">z</text></g>
+  </svg>`;
+  const PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
+  const PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>';
+  const header = document.querySelector('header.top');
+  const brand = header && header.querySelector('.brand, .mark, .mk');
+  if (!brand) return;
+  const old = brand.querySelector('svg');
+  const face = document.createElement('span');
+  face.className = 'alekz-face'; face.setAttribute('role', 'img'); face.setAttribute('aria-label', 'Mascota BY Alekz'); face.innerHTML = FACE;
+  if (old) old.replaceWith(face); else brand.prepend(face);
+  const calmBtn = document.createElement('button');
+  calmBtn.type = 'button'; calmBtn.className = 'alekz-calm'; calmBtn.id = 'alekz-calm';
+  const themeBtn = header.querySelector('#theme');
+  if (themeBtn) themeBtn.before(calmBtn); else header.querySelector('.wrap, .top')?.append(calmBtn) || header.append(calmBtn);
+  /* Star del repositorio */
+  const REPO = 'https://github.com/Alekztr/maquina-de-estudio';
+  const star = document.createElement('a');
+  star.className = 'alekz-tool alekz-star'; star.href = REPO; star.target = '_blank'; star.rel = 'noopener noreferrer';
+  star.setAttribute('data-repo-star', ''); star.setAttribute('aria-label', 'Dale una estrella al repositorio en GitHub'); star.title = 'Dale una estrella al repositorio en GitHub';
+  star.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Star</span>';
+  calmBtn.before(star);
+  /* Selector tipográfico Aa: Original / Editorial / Suiza */
+  const TYPES = [['original', 'Original'], ['editorial', 'Editorial'], ['swiss', 'Suiza'], ['pixel', 'Píxel']];
+  const typeBtn = document.createElement('button');
+  typeBtn.type = 'button'; typeBtn.className = 'alekz-tool alekz-type';
+  const paintType = () => { const cur = root.dataset.type || 'original', t = TYPES.find(x => x[0] === cur) || TYPES[0]; typeBtn.innerHTML = '<b>Aa</b><span>' + t[1] + '</span>'; typeBtn.setAttribute('aria-label', 'Tipografía: ' + t[1] + '. Cambiar estilo tipográfico'); typeBtn.title = 'Tipografía: ' + t[1] + ' (clic para cambiar)'; };
+  typeBtn.addEventListener('click', () => { const i = TYPES.findIndex(x => x[0] === (root.dataset.type || 'original')); const nx = TYPES[(i + 1) % TYPES.length][0]; if (nx === 'original') delete root.dataset.type; else root.dataset.type = nx; store.set('studyhub:prefs:font', nx); paintType(); });
+  calmBtn.before(typeBtn); paintType();
+  const isCalm = () => root.classList.contains('calm');
+  const killSmil = () => { if (isCalm()) document.querySelectorAll('animate,animateTransform,animateMotion').forEach(a => a.remove()); };
+  const paint = () => { const c = isCalm(); calmBtn.setAttribute('aria-pressed', String(!c)); calmBtn.innerHTML = '<i class="dot" aria-hidden="true"></i><span>Animaciones</span>'; calmBtn.setAttribute('aria-label', c ? 'Animaciones desactivadas. Activar' : 'Animaciones activadas. Desactivar'); calmBtn.title = c ? 'Animaciones: desactivadas (clic para activar)' : 'Animaciones: activadas (clic para desactivar)'; };
+  const setCalm = on => { root.classList.toggle('calm', on); window.ALEKZ_CALM = on; store.set('alekz-calm', on ? '1' : '0'); if (on) { root.classList.add('still'); store.set('alekz-still', '1'); killSmil(); stop(); } paint(); schedule(); };
+  calmBtn.addEventListener('click', () => setCalm(!isCalm()));
+  new MutationObserver(killSmil).observe(document.body, { childList: true, subtree: true });
+
+  /* 7 gestos discretos [clase, duración ms] */
+  const EVENTS = [['m-shades', 8000], ['m-sleep', 6000], ['m-sparkle', 1600], ['m-wink', 900], ['m-look', 2800], ['m-blush', 3500], ['m-yawn', 2600]];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = null, endT = null, bag = [], last = '', current = '';
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const nextEvent = () => {
+    if (!bag.length) { bag = shuffle(EVENTS.slice()); if (bag[0][0] === last) bag.push(bag.shift()); }
+    return bag.shift();
+  };
+  function stop() { clearTimeout(endT); if (current) face.classList.remove(current); current = ''; }
+  const play = () => {
+    if (isCalm() || reduce.matches || document.hidden || current) return;
+    const [cls, ms] = nextEvent();
+    last = current = cls; face.classList.add(cls);
+    endT = setTimeout(stop, ms);
+  };
+  /* cada 5 a 7 minutos, con instante aleatorio dentro de esa ventana */
+  function schedule() { clearTimeout(timer); if (isCalm()) return; timer = setTimeout(() => { play(); schedule(); }, 300000 + Math.random() * 120000); }
+  face.style.cursor = 'pointer'; face.title = 'Haz clic y mira qué hace';
+  face.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); stop(); play(); });
+  window.ALEKZ_CALM = store.get('alekz-calm') === '1';
+  root.classList.toggle('calm', window.ALEKZ_CALM);
+  window.ALEKZ_MASCOT = { play, events: EVENTS.map(e => e[0]) };
+  killSmil(); paint(); schedule();
+})();
+</script>
+<!-- alekz-mascot:end -->
+</body>
+</html>
