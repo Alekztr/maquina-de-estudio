@@ -1,3 +1,5 @@
+input/*
+!input/.gitkeep
 build/*
 !build/.gitkeep
 output/*
