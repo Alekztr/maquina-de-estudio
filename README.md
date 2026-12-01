@@ -87,3 +87,4 @@ Clona el repositorio e instala las dependencias base:
 git clone https://github.com/Alekztr/maquina-de-estudio.git
 cd maquina-de-estudio
 pip install -r requirements.txt
+
