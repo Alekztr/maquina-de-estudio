@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script data-alekz-calm>try{var h=document.documentElement,f=localStorage.getItem('studyhub:prefs:font');if(localStorage.getItem('alekz-calm')==='1')h.classList.add('calm','still');if(f&&f!=='original')h.dataset.type=f}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de Gestión · Command Center — BY Alekz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem('alekz-theme');if(t)d.dataset.theme=t;if(localStorage.getItem('alekz-still')==='1')d.classList.add('still')}catch(e){}</script>
+<style>
+/* =====================================================================
+   VOICE       Sala de control financiero: densa, serena, sin adornos.
+   IDEA        Instrumento de señal (arquetipos Signalhouse y Fathom de
+               sitereel.ai): datos ruidosos convertidos en lectura humana.
+               Cada número tiene su línea base y su desvío visible.
+   PALETTE     Abismo #0B1A1F, paneles #11262C / #173239, hairlines blancas
+               al 14 %, coral sonar #FF7A5C como acento único, cian para
+               la serie comparada. Variante clara suiza en papel #F6F7F5.
+   TYPOGRAPHY  Sora (títulos), Inter (interfaz), JetBrains Mono tabular
+               para toda cifra, columna y etiqueta HUD.
+   LAYOUT      Grilla suiza de 12 columnas: franja de KPIs, tabla filtrable
+               y simulador What-If con cascada SVG. Densidad alta, aire en
+               los márgenes.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F6F7F5,#0B1A1F);
+  --surface-1:light-dark(#FFFFFF,#11262C);
+  --surface-2:light-dark(#EEF1EE,#173239);
+  --ink:light-dark(#0E1A1D,#EEF4F3);
+  --muted:light-dark(#56656A,#93A9AC);
+  --line:light-dark(rgba(14,26,29,.12),rgba(255,255,255,.12));
+  --line-2:light-dark(rgba(14,26,29,.24),rgba(255,255,255,.24));
+  --accent:light-dark(#D9502F,#FF7A5C);
+  --accent-2:light-dark(#0A7C8C,#5CD3E0);
+  --accent-ink:light-dark(#FFFFFF,#0B1A1F);
+  --ok:light-dark(#0B7A4B,#4ADE9B);
+  --bad:light-dark(#C8283C,#FF7A88);
+  --warn:light-dark(#9A5600,#F5B44A);
+  --grid:light-dark(rgba(14,26,29,.05),rgba(255,255,255,.04));
+  --r:10px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --display:"Sora",system-ui,sans-serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14.5px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(var(--grid) 1px,transparent 1.4px);background-size:18px 18px;z-index:0}
+h1,h2,h3{font-family:var(--display);font-weight:500;letter-spacing:-.02em;margin:0;text-wrap:balance;line-height:1.08}
+h1{font-size:clamp(26px,3vw,40px)}
+h2{font-size:17px}
+p{margin:0;text-wrap:pretty}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hud{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.wrap{position:relative;z-index:1;max-width:1360px;margin:0 auto;padding:0 max(3vw,16px)}
+.top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+.brand svg{color:var(--accent)}
+.ib{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface-1);font-size:13px}
+.ib.sq{width:34px;padding:0;justify-content:center}
+.ib:hover{border-color:var(--line-2)}
+kbd,.kb{font:500 10.5px var(--mono);padding:2px 5px;border:1px solid var(--line-2);border-radius:4px;color:var(--muted)}
+.alekz{position:relative;display:inline-flex;align-items:baseline;gap:5px;padding:3px 9px 4px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface-1);cursor:pointer;line-height:1;overflow:hidden}
+.alekz b{font:600 9.5px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.alekz i{position:relative;font:600 13.5px var(--display);font-style:normal;color:var(--ink);letter-spacing:-.01em}
+.alekz::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,color-mix(in srgb,var(--accent) 40%,transparent) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 5s var(--ease) infinite}
+@keyframes sheen{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+html.still .alekz::after{animation:none;opacity:0}
+.status{display:inline-flex;align-items:center;gap:6px}
+.status i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px transparent}}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:28px 0 18px}
+.head p{color:var(--muted);margin-top:8px;max-width:62ch}
+.seg{display:inline-flex;padding:3px;gap:2px;border:1px solid var(--line);border-radius:9px;background:var(--surface-1)}
+.seg button{border:0;background:none;height:30px;padding:0 12px;border-radius:6px;font-size:13px;color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--surface-2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.kpi{background:var(--surface-1);padding:16px 16px 12px;display:grid;gap:8px;position:relative;transition:background .25s var(--ease)}
+.kpi:hover{background:var(--surface-2)}
+.kpi .v{font:500 clamp(22px,2.2vw,30px)/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.kpi .d{display:flex;gap:10px;flex-wrap:wrap;font:500 12px var(--mono);font-variant-numeric:tabular-nums}
+.up{color:var(--ok)}.dn{color:var(--bad)}
+.kpi svg{width:100%;height:38px;display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;margin-top:16px;padding-bottom:56px}
+.panel{background:var(--surface-1);border:1px solid var(--line);border-radius:var(--r);display:grid;align-content:start}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pb{padding:16px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line)}
+.search{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border:1px solid var(--line-2);border-radius:8px;background:var(--bg);flex:1 1 220px}
+.search input{border:0;background:none;outline:none;width:100%;font-size:13.5px}
+.fchip{height:30px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:transparent;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.fchip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.fchip i{width:7px;height:7px;border-radius:50%}
+.tbl{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--surface-1);font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);z-index:1}
+th button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+th button:focus-visible{outline:2px solid var(--accent-2);outline-offset:2px}
+th[aria-sort] button{color:var(--ink)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tbody tr{cursor:pointer;transition:background .15s}
+tbody tr:hover{background:var(--surface-2)}
+.pill{display:inline-flex;align-items:center;gap:6px;font:500 11.5px var(--mono);padding:3px 8px;border-radius:5px}
+.pill i{width:6px;height:6px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent)}
+.pill.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,transparent)}
+.pill.bad{color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.bar{display:inline-block;width:70px;height:6px;border-radius:3px;background:var(--surface-2);vertical-align:middle;position:relative;overflow:hidden;margin-right:8px}
+.bar b{position:absolute;inset:0 auto 0 0;background:var(--accent-2)}
+.foot{display:flex;justify-content:space-between;padding:10px 16px;color:var(--muted);font-size:12.5px}
+.empty{display:grid;justify-items:center;gap:8px;padding:36px 16px;text-align:center;color:var(--muted)}
+.empty svg{color:var(--accent)}
+.sl{display:grid;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.sl:last-of-type{border-bottom:0}
+.sl header{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sl output{font:500 13px var(--mono);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--accent) var(--p,50%),var(--surface-2) var(--p,50%))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--surface-2)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--surface-1);border:2px solid var(--accent);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:var(--surface-1);border:2px solid var(--accent)}
+.out{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:14px 0}
+.out div{background:var(--bg);padding:12px;display:grid;gap:4px}
+.out b{font:500 19px var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+svg.wf text{font-family:var(--mono);font-size:11px;fill:var(--muted)}
+svg.wf .v{fill:var(--ink);font-size:11.5px}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600;font-size:13.5px}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#020607 60%,transparent);backdrop-filter:blur(3px);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dlg{width:min(560px,100%);background:var(--surface-1);border:1px solid var(--line-2);border-radius:14px;padding:22px;display:grid;gap:14px;animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;font-size:13.5px}
+.dl dt{color:var(--muted)}
+.dl dd{margin:0;text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:60;display:grid;gap:8px;width:min(380px,calc(100% - 32px))}
+.toast{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:10px;background:var(--ink);color:var(--bg);font-size:13.5px;animation:tin .35s var(--ease)}
+.toast.out{animation:tout .25s forwards}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+@keyframes tout{to{opacity:0;transform:translateY(6px)}}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-s{display:none}th,td{padding:9px 10px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 18V12M9 18V6M14 18v-8M19 18V9"/></svg>Andes Retail · Control de Gestión</div>
+  <span class="hud status hide-s"><i></i>Datos al 30 nov 2026</span>
+  <button class="alekz" type="button" data-alekz title="Pausar o animar la firma"><b>BY</b><i>Alekz</i></button>
+  <button class="ib hide-s" id="kfocus" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Buscar <kbd>/</kbd></button>
+  <button class="ib sq" id="theme" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main class="wrap">
+  <section class="head">
+    <div><span class="hud">Command Center · FY2026</span><h1 style="margin-top:10px">Ingresos sobre plan, margen bajo presión.</h1><p>Seguimiento mensual de 12 líneas de negocio contra presupuesto y período anterior. Haz clic en una fila para ver su detalle o mueve los sliders del simulador para estresar el margen.</p></div>
+    <div class="seg" id="period" role="group" aria-label="Período"><button type="button" data-p="3" aria-pressed="false">3M</button><button type="button" data-p="6" aria-pressed="false">6M</button><button type="button" data-p="12" aria-pressed="true">12M</button></div>
+  </section>
+  <section class="kpis" id="kpis" aria-label="Indicadores clave"></section>
+  <section class="grid">
+    <div class="panel">
+      <div class="ph"><h2>Líneas de negocio</h2><span class="hud" id="count"></span></div>
+      <div class="tools">
+        <label class="search"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" placeholder="Buscar línea, región o responsable" aria-label="Buscar en la tabla"></label>
+        <div class="row" id="fstate"></div>
+      </div>
+      <div class="tbl"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+      <div class="foot"><span id="sum"></span><button class="btn ghost" id="csv" type="button">Exportar CSV</button></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><h2>Simulador de escenarios <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">What-If</span></h2><button class="btn ghost" id="reset" type="button">Restablecer</button></div>
+      <div class="pb">
+        <div id="sliders"></div>
+        <div class="out" id="out"></div>
+        <svg class="wf" id="wf" viewBox="0 0 480 220" width="100%" role="img" aria-label="Cascada de EBITDA"></svg>
+        <p class="hud" style="margin-top:8px">Cascada: EBITDA base → efecto de cada palanca → EBITDA simulado (CLP MM)</p>
+      </div>
+    </div>
+  </section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf = (n, d = 0) => n.toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const sgn = (n, d = 1) => (n > 0 ? '+' : n < 0 ? '−' : '') + nf(Math.abs(n), d);
+const root = document.documentElement;
+const ICON = { sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', sort: '<path d="M8 9l4-4 4 4M8 15l4 4 4-4"/>', asc: '<path d="M8 14l4-4 4 4"/>', desc: '<path d="M8 10l4 4 4-4"/>' };
+const ic = (n, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[n]}</svg>`;
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = ic('check') + '<span>' + esc(m) + '</span>'; $('#toasts').appendChild(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 260); }, 3000); }
+function modal(html, label) {
+  const ov = document.createElement('div'); ov.className = 'ov'; ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(label)}">${html}</div>`;
+  const prev = document.activeElement;
+  const close = () => { ov.remove(); document.removeEventListener('keydown', kd, true); prev && prev.focus(); };
+  const kd = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
+  document.addEventListener('keydown', kd, true); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); });
+  document.body.appendChild(ov); return { el: ov.firstElementChild, close };
+}
+/* tema y firma */
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paint = () => { $('#theme').innerHTML = ic(isDark() ? 'sun' : 'moon', 16); $('#theme').setAttribute('aria-label', isDark() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+$('#theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('alekz-theme', root.dataset.theme); } catch (e) {} paint(); drawAll(); };
+paint();
+$$('[data-alekz]').forEach(b => b.onclick = () => { const st = root.classList.toggle('still'); try { localStorage.setItem('alekz-still', st ? '1' : '0'); } catch (e) {} toast(st ? 'Firma en pausa.' : 'Firma animada.'); });
+
+/* datos de ejemplo (CLP millones) */
+const MONTHS = ['Dic', 'Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov'];
+const KPI = [
+  { k: 'Ingresos', u: 'MM', s: [372, 351, 338, 366, 381, 392, 405, 398, 412, 421, 433, 451], b: 4680, fmt: v => '$ ' + nf(v), agg: 'sum' },
+  { k: 'Margen EBITDA', u: '%', s: [14.8, 14.1, 13.6, 13.9, 13.2, 12.9, 13.4, 12.6, 12.2, 12.5, 11.9, 11.6], b: 14, fmt: v => nf(v, 1) + ' %', agg: 'avg', inv: false },
+  { k: 'Cumplimiento ppto.', u: '%', s: [97, 95, 96, 99, 101, 102, 103, 101, 104, 104, 105, 107], b: 100, fmt: v => nf(v, 1) + ' %', agg: 'avg' },
+  { k: 'Rotación inventario', u: 'x', s: [5.1, 4.9, 4.8, 5.0, 5.2, 5.3, 5.2, 5.4, 5.5, 5.4, 5.6, 5.8], b: 5.5, fmt: v => nf(v, 1) + ' x', agg: 'avg' },
+  { k: 'NPS clientes', u: 'pts', s: [41, 40, 42, 39, 38, 40, 37, 36, 38, 35, 34, 33], b: 45, fmt: v => nf(v, 0), agg: 'avg' }
+];
+const ROWS = [
+  ['Electrohogar', 'Metropolitana', 'C. Rojas', 812, 760, 18.2], ['Vestuario', 'Valparaíso', 'M. Fuentes', 544, 590, 21.5],
+  ['Supermercado', 'Biobío', 'J. Pérez', 1210, 1150, 9.4], ['Hogar y deco', 'Coquimbo', 'A. Soto', 318, 340, 16.8],
+  ['Tecnología', 'Metropolitana', 'P. Lagos', 690, 610, 12.1], ['Deportes', 'Antofagasta', 'D. Muñoz', 205, 230, 19.9],
+  ['Farmacia', 'Maule', 'L. Vergara', 402, 395, 22.7], ['Mejoramiento', 'Araucanía', 'F. Castro', 288, 270, 14.3],
+  ['Mascotas', 'Los Lagos', 'V. Díaz', 96, 120, 25.4], ['Juguetería', 'Ñuble', 'S. Navarro', 141, 155, 17.6],
+  ['Belleza', 'Tarapacá', 'C. Morales', 174, 160, 27.9], ['E-commerce', 'Nacional', 'R. Espinoza', 760, 640, 10.8]
+].map(([l, r, o, real, ppto, mg], i) => ({ id: i + 1, l, r, o, real, ppto, mg, v: (real / ppto - 1) * 100, st: real / ppto >= 1 ? 'ok' : real / ppto >= .93 ? 'warn' : 'bad' }));
+const ST = { ok: 'En meta', warn: 'En riesgo', bad: 'Bajo meta' };
+
+/* KPIs */
+let period = 12;
+function sparkline(s, base) {
+  const w = 200, h = 38, min = Math.min(...s, base), max = Math.max(...s, base), sc = v => h - 4 - (v - min) / ((max - min) || 1) * (h - 8);
+  const pts = s.map((v, i) => `${(i / (s.length - 1)) * w},${sc(v)}`).join(' ');
+  return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="${w}" y1="${sc(base)}" y2="${sc(base)}" stroke="var(--muted)" stroke-dasharray="2 3" stroke-opacity=".6" vector-effect="non-scaling-stroke"/><polygon points="0,${h} ${pts} ${w},${h}" fill="var(--accent)" fill-opacity=".08"/><polyline points="${pts}" fill="none" stroke="var(--accent)" stroke-width="1.75" vector-effect="non-scaling-stroke" stroke-linejoin="round"/><circle cx="${w}" cy="${sc(s[s.length - 1])}" r="2.5" fill="var(--accent)"/></svg>`;
+}
+function drawKpis() {
+  $('#kpis').innerHTML = KPI.map(x => {
+    const s = x.s.slice(-period), prev = x.s.slice(-period * 2, -period);
+    const val = x.agg === 'sum' ? s.reduce((a, b) => a + b, 0) : s.reduce((a, b) => a + b, 0) / s.length;
+    const pv = prev.length ? (x.agg === 'sum' ? prev.reduce((a, b) => a + b, 0) * (s.length / prev.length) : prev.reduce((a, b) => a + b, 0) / prev.length) : x.s[0];
+    const base = x.agg === 'sum' ? x.b * period / 12 : x.b;
+    const vsB = x.u === '%' || x.u === 'pts' ? val - base : (val / base - 1) * 100;
+    const vsP = x.u === '%' || x.u === 'pts' ? val - pv : (val / pv - 1) * 100;
+    const unit = x.u === '%' ? ' pp' : x.u === 'pts' ? ' pts' : ' %';
+    return `<article class="kpi"><span class="hud">${esc(x.k)}</span><span class="v">${x.fmt(val)}</span>${sparkline(s, x.agg === 'sum' ? x.b / 12 : x.b)}<span class="d"><span class="${vsB >= 0 ? 'up' : 'dn'}">${sgn(vsB)}${unit} vs ppto.</span><span class="${vsP >= 0 ? 'up' : 'dn'}">${sgn(vsP)}${unit} vs ant.</span></span></article>`;
+  }).join('');
+}
+$$('#period [data-p]').forEach(b => b.onclick = () => { period = +b.dataset.p; $$('#period [data-p]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawKpis(); });
+
+/* tabla */
+const COLS = [['l', 'Línea'], ['r', 'Región'], ['real', 'Real', 1], ['ppto', 'Ppto.', 1], ['v', 'Var.', 1], ['mg', 'Margen', 1], ['st', 'Estado']];
+let sort = { k: 'v', d: -1 }, fstate = 'all';
+function drawTable() {
+  $('#th').innerHTML = '<tr>' + COLS.map(([k, t, n]) => `<th class="${n ? 'n' : ''}" ${sort.k === k ? `aria-sort="${sort.d > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" data-s="${k}">${t}${ic(sort.k === k ? (sort.d > 0 ? 'asc' : 'desc') : 'sort', 12)}</button></th>`).join('') + '</tr>';
+  const q = $('#q').value.trim().toLowerCase();
+  let rows = ROWS.filter(r => (fstate === 'all' || r.st === fstate) && (!q || (r.l + ' ' + r.r + ' ' + r.o).toLowerCase().includes(q)));
+  rows.sort((a, b) => (a[sort.k] > b[sort.k] ? 1 : a[sort.k] < b[sort.k] ? -1 : 0) * sort.d);
+  const maxMg = Math.max(...ROWS.map(r => r.mg));
+  $('#tb').innerHTML = rows.length ? rows.map(r => `<tr tabindex="0" data-id="${r.id}"><td><b style="font-weight:600">${esc(r.l)}</b></td><td>${esc(r.r)}</td><td class="n">${nf(r.real)}</td><td class="n">${nf(r.ppto)}</td><td class="n ${r.v >= 0 ? 'up' : 'dn'}">${sgn(r.v)} %</td><td class="n"><span class="bar"><b style="width:${r.mg / maxMg * 100}%"></b></span>${nf(r.mg, 1)} %</td><td><span class="pill ${r.st}"><i></i>${ST[r.st]}</span></td></tr>`).join('')
+    : `<tr><td colspan="7"><div class="empty"><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="M30 30l10 10M16 21h10" stroke-linecap="round"/></svg><b style="color:var(--ink)">Sin coincidencias</b><span>Prueba otra búsqueda o quita el filtro de estado.</span></div></td></tr>`;
+  const tr = rows.reduce((a, r) => a + r.real, 0), tp = rows.reduce((a, r) => a + r.ppto, 0);
+  $('#sum').innerHTML = `<span class="num">${rows.length} líneas · Real $ ${nf(tr)} MM · Ppto. $ ${nf(tp)} MM · ${tp ? sgn((tr / tp - 1) * 100) : '0'} %</span>`;
+  $('#count').textContent = ROWS.filter(r => r.st === 'bad').length + ' bajo meta';
+  $$('#th [data-s]').forEach(b => b.onclick = () => { const k = b.dataset.s; sort = { k, d: sort.k === k ? -sort.d : (k === 'l' || k === 'r' || k === 'st' ? 1 : -1) }; drawTable(); $(`#th [data-s="${k}"]`).focus(); });
+  $$('#tb tr[data-id]').forEach(tr => { tr.onclick = () => detail(+tr.dataset.id); tr.onkeydown = e => { if (e.key === 'Enter') detail(+tr.dataset.id); }; });
+}
+$('#fstate').innerHTML = [['all', 'Todas', 'var(--muted)'], ['ok', 'En meta', 'var(--ok)'], ['warn', 'En riesgo', 'var(--warn)'], ['bad', 'Bajo meta', 'var(--bad)']].map(([k, t, c]) => `<button type="button" class="fchip" data-f="${k}" aria-pressed="${k === 'all'}"><i style="background:${c}"></i>${t}</button>`).join('');
+$$('#fstate [data-f]').forEach(b => b.onclick = () => { fstate = b.dataset.f; $$('#fstate [data-f]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); drawTable(); });
+$('#q').oninput = drawTable;
+function detail(id) {
+  const r = ROWS.find(x => x.id === id);
+  const months = MONTHS.map((m, i) => r.real / 12 * (0.86 + 0.28 * (i / 11)) * (1 + Math.sin(i * 1.3 + id) * 0.05));
+  const max = Math.max(...months);
+  const bars = months.map((v, i) => `<rect x="${i * 38 + 4}" y="${110 - v / max * 96}" width="26" height="${v / max * 96}" rx="3" fill="${i === 11 ? 'var(--accent)' : 'var(--accent-2)'}" fill-opacity="${i === 11 ? 1 : .55}"/><text x="${i * 38 + 17}" y="126" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="JetBrains Mono">${MONTHS[i]}</text>`).join('');
+  const d = modal(`<div class="row" style="justify-content:space-between"><span class="hud">Detalle de línea</span><span class="pill ${r.st}"><i></i>${ST[r.st]}</span></div><h2 style="font-size:24px">${esc(r.l)}</h2>
+    <svg viewBox="0 0 460 132" width="100%" role="img" aria-label="Ventas mensuales">${bars}</svg>
+    <dl class="dl"><dt>Región</dt><dd>${esc(r.r)}</dd><dt>Responsable</dt><dd>${esc(r.o)}</dd><dt>Ventas reales</dt><dd>$ ${nf(r.real)} MM</dd><dt>Presupuesto</dt><dd>$ ${nf(r.ppto)} MM</dd><dt>Variación</dt><dd class="${r.v >= 0 ? 'up' : 'dn'}">${sgn(r.v)} %</dd><dt>Margen bruto</dt><dd>${nf(r.mg, 1)} %</dd></dl>
+    <div class="row"><button class="btn" type="button" data-ok>Marcar para comité</button><button class="btn ghost" type="button" data-no>Cerrar</button></div>`, 'Detalle ' + r.l);
+  d.el.querySelector('[data-no]').onclick = d.close;
+  d.el.querySelector('[data-ok]').onclick = () => { d.close(); toast(r.l + ' quedó en la agenda del comité.'); };
+  d.el.querySelector('[data-ok]').focus();
+}
+$('#csv').onclick = () => {
+  const lines = [['Línea', 'Región', 'Responsable', 'Real MM', 'Ppto MM', 'Var %', 'Margen %', 'Estado'].join(';')].concat(ROWS.map(r => [r.l, r.r, r.o, r.real, r.ppto, r.v.toFixed(1).replace('.', ','), String(r.mg).replace('.', ','), ST[r.st]].join(';')));
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + lines.join('\n')], { type: 'text/csv' })); a.download = 'control-gestion-lineas.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast('CSV exportado con ' + ROWS.length + ' líneas.');
+};
+
+/* simulador What-If */
+const BASE = { R: 4820, vc: .58, F: 1250 };
+const LEV = [{ k: 'p', t: 'Precio promedio', min: -10, max: 15 }, { k: 'v', t: 'Volumen vendido', min: -20, max: 20 }, { k: 'c', t: 'Costo variable unitario', min: -10, max: 15 }, { k: 'f', t: 'Gasto fijo', min: -15, max: 15 }];
+let W = { p: 0, v: 0, c: 0, f: 0 };
+$('#sliders').innerHTML = LEV.map(l => `<div class="sl"><header><label for="s-${l.k}">${l.t}</label><output id="o-${l.k}" class="num">0,0 %</output></header><input type="range" id="s-${l.k}" min="${l.min}" max="${l.max}" step="0.5" value="0"></div>`).join('');
+function calc(w) {
+  const R = BASE.R * (1 + w.p / 100) * (1 + w.v / 100);
+  const VC = BASE.R * BASE.vc * (1 + w.v / 100) * (1 + w.c / 100);
+  const F = BASE.F * (1 + w.f / 100);
+  return { R, VC, F, E: R - VC - F, m: (R - VC - F) / R * 100 };
+}
+function drawSim() {
+  LEV.forEach(l => { const s = $('#s-' + l.k); s.style.setProperty('--p', ((W[l.k] - l.min) / (l.max - l.min) * 100) + '%'); $('#o-' + l.k).textContent = sgn(W[l.k]) + ' %'; });
+  const b = calc({ p: 0, v: 0, c: 0, f: 0 }), r = calc(W);
+  const e1 = calc({ ...W, v: 0, c: 0, f: 0 }).E - b.E;
+  const e2 = calc({ ...W, c: 0, f: 0 }).E - b.E - e1;
+  const e3 = calc({ ...W, f: 0 }).E - b.E - e1 - e2;
+  const e4 = r.E - b.E - e1 - e2 - e3;
+  $('#out').innerHTML = `<div><span class="hud">Ingresos</span><b>$ ${nf(r.R)}</b><span class="num ${r.R >= b.R ? 'up' : 'dn'}" style="font-size:12px">${sgn((r.R / b.R - 1) * 100)} %</span></div><div><span class="hud">EBITDA</span><b>$ ${nf(r.E)}</b><span class="num ${r.E >= b.E ? 'up' : 'dn'}" style="font-size:12px">${sgn(r.E - b.E, 0)} MM</span></div><div><span class="hud">Margen</span><b>${nf(r.m, 1)} %</b><span class="num ${r.m >= b.m ? 'up' : 'dn'}" style="font-size:12px">${sgn(r.m - b.m)} pp</span></div>`;
+  const steps = [['Base', b.E, 'tot'], ['Precio', e1], ['Volumen', e2], ['Costo var.', e3], ['Gasto fijo', e4], ['Simulado', r.E, 'tot']];
+  let run = 0; const vals = []; steps.forEach(([t, v, k]) => { if (k) { vals.push([0, v]); run = v; } else { vals.push([run, run + v]); run += v; } });
+  const all = vals.flat(), lo = Math.min(0, ...all), hi = Math.max(...all) * 1.12, H = 170, y = v => 10 + (hi - v) / (hi - lo) * H, cw = 480 / steps.length;
+  $('#wf').innerHTML = `<line x1="0" x2="480" y1="${y(0)}" y2="${y(0)}" stroke="var(--line-2)"/>` + steps.map(([t, v, k], i) => {
+    const [a, c] = vals[i], top = y(Math.max(a, c)), h = Math.max(2, Math.abs(y(a) - y(c)));
+    const fill = k ? 'var(--accent-2)' : v >= 0 ? 'var(--ok)' : 'var(--bad)';
+    const conn = i < steps.length - 1 ? `<line x1="${i * cw + cw * .78}" x2="${(i + 1) * cw + cw * .22}" y1="${y(c)}" y2="${y(c)}" stroke="var(--muted)" stroke-dasharray="2 2"/>` : '';
+    return `<rect x="${i * cw + cw * .22}" y="${top}" width="${cw * .56}" height="${h}" rx="3" fill="${fill}" fill-opacity="${k ? .9 : .8}"/>${conn}<text class="v" x="${i * cw + cw / 2}" y="${top - 6}" text-anchor="middle">${k ? nf(v) : sgn(v, 0)}</text><text x="${i * cw + cw / 2}" y="${H + 34}" text-anchor="middle">${t}</text>`;
+  }).join('');
+}
+LEV.forEach(l => { $('#s-' + l.k).oninput = e => { W[l.k] = +e.target.value; drawSim(); }; });
+$('#reset').onclick = () => { W = { p: 0, v: 0, c: 0, f: 0 }; LEV.forEach(l => $('#s-' + l.k).value = 0); drawSim(); toast('Escenario restablecido al plan base.'); };
+
+/* atajos */
+const focusSearch = () => { $('#q').focus(); $('#q').select(); };
+$('#kfocus').onclick = focusSearch;
+document.addEventListener('keydown', e => {
+  const tg = e.target.tagName;
+  if ((e.key === '/' && tg !== 'INPUT') || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k')) { e.preventDefault(); focusSearch(); }
+  else if (e.key === 'Escape' && tg === 'INPUT') { e.target.value = ''; drawTable(); e.target.blur(); }
+});
+function drawAll() { drawKpis(); drawTable(); drawSim(); }
+drawAll();
+})();
+</script>
+<!-- alekz-mascot:start -->
+<style id="alekz-mascot-css">
+/* Mascota BY Alekz: personaje original (cara sonriente con lentes y pelo en punta) en SVG puro.
+   Cada 5 a 7 minutos hace UNO de 7 gestos discretos, en orden impredecible
+   (bolsa barajada, sin repetir el último): lentes de sol 8 s, siesta, brillo de
+   diente, guiño, mirada de reojo, sonrojo y bostezo. Pensados para sacar una
+   sonrisa sin interrumpir el estudio. El botón "Animaciones" de la barra las enciende o apaga TODAS. */
+.alekz-face{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink,currentColor);position:relative;flex:none}
+.alekz-face svg{width:34px;height:34px;overflow:visible;transform-origin:50% 90%}
+.alekz-face .closed,.alekz-face .spark,.alekz-face .zz,.alekz-face .shades,.alekz-face .blush,.alekz-face .yawn{opacity:0;transition:opacity .45s ease}
+.alekz-face .eye,.alekz-face .smile{transition:opacity .3s ease}
+/* 1 · lentes de sol (8 s) */
+.alekz-face.m-shades .shades{opacity:1;animation:am-shades .6s cubic-bezier(.22,1,.36,1)}
+@keyframes am-shades{from{transform:translateY(-4px)}}
+/* 2 · siesta */
+.alekz-face.m-sleep svg{animation:am-nod 6s ease-in-out}
+.alekz-face.m-sleep .eye{opacity:0}
+.alekz-face.m-sleep .closed{opacity:1}
+.alekz-face.m-sleep .zz{animation:am-zz 3s ease-out 2 .4s}
+@keyframes am-nod{0%,100%{transform:none}15%,85%{transform:rotate(-6deg)}}
+@keyframes am-zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(4px,-7px)}}
+/* 3 · brillo de diente */
+.alekz-face .spark{transform-origin:24px 30px;transform-box:view-box}
+.alekz-face.m-sparkle .spark{animation:am-spark 1.6s ease-out}
+@keyframes am-spark{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.5) rotate(90deg)}}
+/* 4 · guiño */
+.alekz-face.m-wink .eye.r{opacity:0}
+.alekz-face.m-wink .closed.r{opacity:1}
+/* 5 · mirada de reojo */
+.alekz-face.m-look .eye{animation:am-look 2.8s ease-in-out}
+@keyframes am-look{0%,100%{transform:none}20%,45%{transform:translateX(-1.5px)}60%,85%{transform:translateX(1.5px)}}
+/* 6 · sonrojo */
+.alekz-face.m-blush .blush{opacity:.55}
+.alekz-face.m-blush .eye{opacity:0}
+.alekz-face.m-blush .closed{opacity:1}
+/* 7 · bostezo */
+.alekz-face.m-yawn .smile{opacity:0}
+.alekz-face.m-yawn .yawn{opacity:1;animation:am-yawn 2.6s ease-in-out}
+.alekz-face.m-yawn .eye{opacity:0}
+.alekz-face.m-yawn .closed{opacity:1}
+.alekz-face .yawn{transform-origin:20px 30px;transform-box:view-box}
+@keyframes am-yawn{0%,100%{transform:scaleY(.4)}40%,70%{transform:scaleY(1)}}
+.alekz-calm{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:500 12.5px/1 system-ui,sans-serif;cursor:pointer}
+.alekz-calm .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.alekz-calm[aria-pressed=true] .dot{background:var(--ok,#2BB673);border-color:var(--ok,#2BB673)}
+.alekz-calm[aria-pressed=false]{color:var(--muted,currentColor)}
+@media (max-width:640px){.alekz-calm span{display:none}.alekz-calm{width:34px;padding:0;justify-content:center}}
+.alekz-tool{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:600 12.5px/1 var(--font-body,system-ui),system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.alekz-tool:hover{border-color:var(--ink,currentColor)}
+.alekz-type b{font:600 15px/1 var(--font-display,Georgia),Georgia,serif;letter-spacing:-.02em}
+@media (max-width:760px){.alekz-tool span{display:none}.alekz-tool{padding:0 9px}}
+/* Perfiles tipográficos sin dependencias externas (Aa). Píxel usa la fuente de Minecraft
+   (Minecraft/Minecraftia/Monocraft) solo si está instalada en el equipo. */
+html[data-type=editorial]{--font-display:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--font-body:'Seravek','Segoe UI',Optima,'Gill Sans',sans-serif;--font-mono:'SF Mono','Cascadia Code',Consolas,monospace;--font-accent:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif}
+html[data-type=swiss]{--font-display:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-body:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-mono:'SF Mono',Consolas,'Cascadia Code',monospace;--font-accent:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif}
+html[data-type=pixel]{--font-display:'Minecraft','Minecraftia','Monocraft','Press Start 2P','VT323','Lucida Console','Courier New',monospace;--font-body:'Minecraft','Minecraftia','Monocraft','VT323','Lucida Console','Courier New',monospace;--font-mono:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace;--font-accent:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace}
+html[data-type=pixel] body{-webkit-font-smoothing:none;font-smooth:never;letter-spacing:.01em}
+html[data-type=pixel] em{font-style:normal}
+html[data-type=pixel] h1,html[data-type=pixel] h2,html[data-type=pixel] h3{letter-spacing:0;font-weight:400}
+html[data-type=editorial],html[data-type=swiss],html[data-type=pixel]{--sans:var(--font-body);--display:var(--font-display);--serif:var(--font-accent);--mono:var(--font-mono)}
+html[data-type=swiss] .num,html[data-type=swiss] .mono,html[data-type=swiss] [class*=timer],html[data-type=swiss] b{font-variant-numeric:tabular-nums}
+html[data-type=swiss] em{font-style:normal;font-weight:600}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.calm .fx{display:none!important}
+</style>
+<script id="alekz-mascot-js">
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const FACE = `<svg viewBox="0 0 40 40" fill="none" stroke="#1B1D22" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="20" cy="22" r="14" fill="#F3D2B4"/>
+    <path d="M6.5 19C6 10.5 12.5 5 20 5s14 5.5 13.5 14l-3-3.6-2.6 3-2.4-4.4-2.8 3.6-2.7-4.6-2.7 4.6-2.8-3.6-2.4 4.4-2.6-3z" fill="#2B2118"/>
+    <ellipse class="blush" cx="10.6" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <ellipse class="blush" cx="29.4" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <rect x="9" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <rect x="21.5" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <path d="M18.5 21h3"/>
+    <circle class="eye l" cx="13.8" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <circle class="eye r" cx="26.2" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <path class="closed l" d="M12 22q1.8 1.4 3.6 0"/>
+    <path class="closed r" d="M24.4 22q1.8 1.4 3.6 0"/>
+    <g class="shades"><rect x="8.4" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><rect x="21" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><path d="M18.6 20.6h2.8" stroke="#121212" stroke-width="2"/><path d="M10.8 19.6l2 2.6M23.4 19.6l2 2.6" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.1"/></g>
+    <path class="smile" d="M13.5 28.5q6.5 6 13 0z" fill="#FFFFFF"/>
+    <ellipse class="yawn" cx="20" cy="30.4" rx="2.6" ry="3" fill="#5A2E2A"/>
+    <path class="spark" d="M24 26.4v7.2M20.4 30h7.2M21.6 27.6l4.8 4.8M26.4 27.6l-4.8 4.8" stroke="#F5B301" stroke-width="1.4"/>
+    <g class="zz" stroke="none" fill="currentColor" font-family="system-ui,sans-serif" font-weight="700"><text x="32" y="10" font-size="6">z</text><text x="35.5" y="5.5" font-size="4.5">z</text></g>
+  </svg>`;
+  const PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
+  const PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>';
+  const header = document.querySelector('header.top');
+  const brand = header && header.querySelector('.brand, .mark, .mk');
+  if (!brand) return;
+  const old = brand.querySelector('svg');
+  const face = document.createElement('span');
+  face.className = 'alekz-face'; face.setAttribute('role', 'img'); face.setAttribute('aria-label', 'Mascota BY Alekz'); face.innerHTML = FACE;
+  if (old) old.replaceWith(face); else brand.prepend(face);
+  const calmBtn = document.createElement('button');
+  calmBtn.type = 'button'; calmBtn.className = 'alekz-calm'; calmBtn.id = 'alekz-calm';
+  const themeBtn = header.querySelector('#theme');
+  if (themeBtn) themeBtn.before(calmBtn); else header.querySelector('.wrap, .top')?.append(calmBtn) || header.append(calmBtn);
+  /* Star del repositorio */
+  const REPO = 'https://github.com/Alekztr/maquina-de-estudio';
+  const star = document.createElement('a');
+  star.className = 'alekz-tool alekz-star'; star.href = REPO; star.target = '_blank'; star.rel = 'noopener noreferrer';
+  star.setAttribute('data-repo-star', ''); star.setAttribute('aria-label', 'Dale una estrella al repositorio en GitHub'); star.title = 'Dale una estrella al repositorio en GitHub';
+  star.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Star</span>';
+  calmBtn.before(star);
+  /* Selector tipográfico Aa: Original / Editorial / Suiza */
+  const TYPES = [['original', 'Original'], ['editorial', 'Editorial'], ['swiss', 'Suiza'], ['pixel', 'Píxel']];
+  const typeBtn = document.createElement('button');
+  typeBtn.type = 'button'; typeBtn.className = 'alekz-tool alekz-type';
+  const paintType = () => { const cur = root.dataset.type || 'original', t = TYPES.find(x => x[0] === cur) || TYPES[0]; typeBtn.innerHTML = '<b>Aa</b><span>' + t[1] + '</span>'; typeBtn.setAttribute('aria-label', 'Tipografía: ' + t[1] + '. Cambiar estilo tipográfico'); typeBtn.title = 'Tipografía: ' + t[1] + ' (clic para cambiar)'; };
+  typeBtn.addEventListener('click', () => { const i = TYPES.findIndex(x => x[0] === (root.dataset.type || 'original')); const nx = TYPES[(i + 1) % TYPES.length][0]; if (nx === 'original') delete root.dataset.type; else root.dataset.type = nx; store.set('studyhub:prefs:font', nx); paintType(); });
+  calmBtn.before(typeBtn); paintType();
+  const isCalm = () => root.classList.contains('calm');
+  const killSmil = () => { if (isCalm()) document.querySelectorAll('animate,animateTransform,animateMotion').forEach(a => a.remove()); };
+  const paint = () => { const c = isCalm(); calmBtn.setAttribute('aria-pressed', String(!c)); calmBtn.innerHTML = '<i class="dot" aria-hidden="true"></i><span>Animaciones</span>'; calmBtn.setAttribute('aria-label', c ? 'Animaciones desactivadas. Activar' : 'Animaciones activadas. Desactivar'); calmBtn.title = c ? 'Animaciones: desactivadas (clic para activar)' : 'Animaciones: activadas (clic para desactivar)'; };
+  const setCalm = on => { root.classList.toggle('calm', on); window.ALEKZ_CALM = on; store.set('alekz-calm', on ? '1' : '0'); if (on) { root.classList.add('still'); store.set('alekz-still', '1'); killSmil(); stop(); } paint(); schedule(); };
+  calmBtn.addEventListener('click', () => setCalm(!isCalm()));
+  new MutationObserver(killSmil).observe(document.body, { childList: true, subtree: true });
+
+  /* 7 gestos discretos [clase, duración ms] */
+  const EVENTS = [['m-shades', 8000], ['m-sleep', 6000], ['m-sparkle', 1600], ['m-wink', 900], ['m-look', 2800], ['m-blush', 3500], ['m-yawn', 2600]];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = null, endT = null, bag = [], last = '', current = '';
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const nextEvent = () => {
+    if (!bag.length) { bag = shuffle(EVENTS.slice()); if (bag[0][0] === last) bag.push(bag.shift()); }
+    return bag.shift();
+  };
+  function stop() { clearTimeout(endT); if (current) face.classList.remove(current); current = ''; }
+  const play = () => {
+    if (isCalm() || reduce.matches || document.hidden || current) return;
+    const [cls, ms] = nextEvent();
+    last = current = cls; face.classList.add(cls);
+    endT = setTimeout(stop, ms);
+  };
+  /* cada 5 a 7 minutos, con instante aleatorio dentro de esa ventana */
+  function schedule() { clearTimeout(timer); if (isCalm()) return; timer = setTimeout(() => { play(); schedule(); }, 300000 + Math.random() * 120000); }
+  face.style.cursor = 'pointer'; face.title = 'Haz clic y mira qué hace';
+  face.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); stop(); play(); });
+  window.ALEKZ_CALM = store.get('alekz-calm') === '1';
+  root.classList.toggle('calm', window.ALEKZ_CALM);
+  window.ALEKZ_MASCOT = { play, events: EVENTS.map(e => e[0]) };
+  killSmil(); paint(); schedule();
+})();
+</script>
+<!-- alekz-mascot:end -->
+</body>
+</html>

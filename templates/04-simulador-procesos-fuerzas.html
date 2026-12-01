@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script data-alekz-calm>try{var h=document.documentElement,f=localStorage.getItem('studyhub:prefs:font');if(localStorage.getItem('alekz-calm')==='1')h.classList.add('calm','still');if(f&&f!=='original')h.dataset.type=f}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analizador de Procesos y Campo de Fuerzas — BY Alekz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>try{var d=document.documentElement,t=localStorage.getItem('alekz-theme');if(t)d.dataset.theme=t;if(localStorage.getItem('alekz-still')==='1')d.classList.add('still')}catch(e){}</script>
+<style>
+/* =====================================================================
+   VOICE       Pizarra de ingeniería: táctil, precisa, silenciosa.
+   IDEA        Ficha técnica de producto (arquetipo TAVO 01 de sitereel.ai):
+               interfaz monocroma, hairlines y cotas; el color solo aparece
+               cuando el sistema detecta riesgo.
+   PALETTE     Negro #030303 / blanco #FFFFFF con hairlines al 12–22 %.
+               Señales: verde equilibrio, ámbar fragilidad, rojo bloqueo.
+   TYPOGRAPHY  Inter Tight (interfaz y titulares, tracking −0.03em) +
+               JetBrains Mono para pesos, capacidades y cotas.
+   LAYOUT      Lienzo con retícula de puntos SVG; panel de control a la
+               izquierda, visualización viva a la derecha, alertas abajo.
+   ===================================================================== */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#F4F4F2,#030303);
+  --surface-1:light-dark(#FFFFFF,#0C0C0C);
+  --surface-2:light-dark(#ECECEA,#151515);
+  --ink:light-dark(#030303,#FFFFFF);
+  --muted:light-dark(#5E5E5A,#9A9A96);
+  --line:light-dark(rgba(3,3,3,.12),rgba(255,255,255,.12));
+  --line-2:light-dark(rgba(3,3,3,.26),rgba(255,255,255,.24));
+  --dot:light-dark(rgba(3,3,3,.14),rgba(255,255,255,.12));
+  --ok:light-dark(#0B7A4B,#4ADE9B);
+  --warn:light-dark(#9A5600,#F5B44A);
+  --bad:light-dark(#C8283C,#FF6B7A);
+  --r:8px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --sans:"Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--sans);letter-spacing:-.01em;-webkit-font-smoothing:antialiased;background-image:radial-gradient(var(--dot) 1px,transparent 1.3px);background-size:22px 22px}
+h1,h2,h3{margin:0;font-weight:500;letter-spacing:-.04em;line-height:1;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,72px)}
+h2{font-size:20px;letter-spacing:-.02em}
+p{margin:0;text-wrap:pretty}
+button,input,select{font:inherit;color:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+.lbl{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(3vw,16px)}
+.top{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:600;letter-spacing:-.03em}
+.ib{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface-1);font-size:13.5px}
+.ib:hover{border-color:var(--line-2)}
+.ib.sq{width:34px;padding:0;justify-content:center}
+.alekz{position:relative;display:inline-flex;align-items:baseline;gap:5px;padding:4px 10px;border:1px solid var(--line-2);border-radius:999px;background:var(--surface-1);cursor:pointer;line-height:1;overflow:hidden}
+.alekz b{font:600 9.5px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.alekz i{font:600 14px var(--sans);font-style:normal;letter-spacing:-.03em}
+.alekz::before{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;animation:draw 4s var(--ease) infinite}
+@keyframes draw{0%,20%{transform:scaleX(0);transform-origin:left}55%{transform:scaleX(1);transform-origin:left}56%{transform-origin:right}90%,100%{transform:scaleX(0);transform-origin:right}}
+html.still .alekz::before{animation:none;transform:scaleX(1)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;padding:40px 0 26px}
+.hero p{color:var(--muted);max-width:58ch;margin-top:14px;font-size:16px}
+.tabs{display:inline-flex;border:1px solid var(--line-2);border-radius:999px;padding:3px;background:var(--surface-1)}
+.tabs button{border:0;background:none;height:34px;padding:0 16px;border-radius:999px;font-size:14px;color:var(--muted);transition:all .3s var(--ease)}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.board{display:grid;grid-template-columns:400px minmax(0,1fr);gap:14px;padding-bottom:56px}
+.panel{background:var(--surface-1);border:1px solid var(--line);border-radius:12px;display:grid;align-content:start}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.pb{padding:14px 16px;display:grid;gap:10px}
+.grp{display:grid;gap:8px}
+.grp + .grp{padding-top:12px;border-top:1px solid var(--line)}
+.force{display:grid;grid-template-columns:minmax(0,1fr) 92px 24px 30px;gap:8px;align-items:center}
+.force input[type=text],.stage input[type=text]{width:100%;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 9px;font-size:13.5px}
+.force input[type=text]:focus,.stage input:focus{border-color:var(--ink);outline:none}
+.force output{font:500 13px var(--mono);text-align:right}
+.x{width:30px;height:30px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--muted)}
+.x:hover{color:var(--bad);border-color:var(--bad)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--line-2)}
+input[type=range]::-moz-range-track{height:2px;background:var(--line-2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:var(--ink);margin-top:-6px}
+input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--ink)}
+.add{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px;border:1px dashed var(--line-2);border-radius:6px;background:transparent;font-size:13px;color:var(--muted)}
+.add:hover{color:var(--ink);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 78px 30px;gap:8px;align-items:center}
+.stage input[type=number]{width:100%;height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:0 8px;font:500 13px var(--mono);text-align:right}
+.viz{padding:14px;display:grid;gap:12px}
+.viz svg{width:100%;height:auto;display:block}
+.viz text{font-family:var(--mono);font-size:11px;fill:var(--muted);letter-spacing:0}
+.viz .big{font-family:var(--sans);font-size:13px;fill:var(--ink);letter-spacing:-.01em}
+.meter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.meter div{background:var(--surface-1);padding:12px 14px;display:grid;gap:4px}
+.meter b{font:500 24px/1 var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.alerts{display:grid;gap:8px}
+.alert{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--line);border-left:3px solid var(--c);border-radius:8px;background:var(--surface-1);font-size:14px;animation:in .4s var(--ease)}
+.alert svg{color:var(--c);margin-top:1px}
+.alert b{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+.btn{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font-size:13.5px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-2)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ov{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:color-mix(in srgb,#000 55%,transparent);backdrop-filter:blur(3px);animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.dlg{width:min(620px,100%);background:var(--surface-1);border:1px solid var(--line-2);border-radius:14px;padding:22px;display:grid;gap:14px;animation:pop .3s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.dlg pre{margin:0;max-height:46vh;overflow:auto;padding:14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:12.5px/1.6 var(--mono);white-space:pre-wrap}
+.toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(420px,calc(100% - 28px))}
+.toast{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13.5px;animation:in .35s var(--ease)}
+.toast.out{opacity:0;transition:opacity .25s}
+[hidden]{display:none!important}
+@media (max-width:980px){.board{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.meter{grid-template-columns:minmax(0,1fr)}.force{grid-template-columns:minmax(0,1fr) 80px 22px 30px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M2 12h7M15 12h7M9 8l-4 4 4 4M15 8l4 4-4 4"/><path d="M12 4v16"/></svg>Campo de Fuerzas</div>
+  <button class="alekz" type="button" data-alekz title="Pausar o animar la firma"><b>BY</b><i>Alekz</i></button>
+  <button class="ib" id="export" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Exportar resumen</button>
+  <button class="ib sq" id="theme" type="button" aria-label="Cambiar tema"></button>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <div><span class="lbl">Modelo de Lewin · Análisis de procesos</span><h1 style="margin-top:14px" id="title">Adopción del trabajo híbrido.</h1><p id="desc">Ajusta el peso de cada fuerza (1 a 5). El equilibrio se recalcula en vivo y el sistema alerta cuando una resistencia puede devolver el cambio a su punto de partida.</p></div>
+    <div class="tabs" role="tablist" aria-label="Modo"><button role="tab" type="button" data-tab="ff" aria-selected="true">Campo de fuerzas</button><button role="tab" type="button" data-tab="pr" aria-selected="false">Proceso</button></div>
+  </section>
+  <section class="board" id="ff">
+    <div class="panel">
+      <div class="ph"><h2>Fuerzas</h2><button class="ib" id="reset" type="button">Restablecer</button></div>
+      <div class="pb">
+        <div class="grp"><div class="row" style="justify-content:space-between"><span class="lbl">Impulsoras</span><span class="lbl mono" id="sumI"></span></div><div id="listI" class="grp" style="padding:0;border:0"></div><button class="add" type="button" data-add="I">+ Agregar impulsora</button></div>
+        <div class="grp"><div class="row" style="justify-content:space-between"><span class="lbl">Restrictivas</span><span class="lbl mono" id="sumR"></span></div><div id="listR" class="grp" style="padding:0;border:0"></div><button class="add" type="button" data-add="R">+ Agregar restrictiva</button></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph"><h2>Equilibrio</h2><span class="lbl" id="state"></span></div>
+      <div class="viz">
+        <div class="meter" id="meter"></div>
+        <svg id="fsvg" viewBox="0 0 720 360" role="img" aria-label="Diagrama de campo de fuerzas"></svg>
+        <div class="alerts" id="alerts" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+  <section class="board" id="pr" hidden>
+    <div class="panel">
+      <div class="ph"><h2>Etapas</h2><span class="lbl">Capacidad por día</span></div>
+      <div class="pb"><div id="listS" class="grp" style="padding:0;border:0"></div><button class="add" type="button" id="addS">+ Agregar etapa</button>
+        <div class="grp"><label class="lbl" for="dem">Demanda diaria</label><input type="range" id="dem" min="5" max="80" step="1"><output class="mono" id="demo"></output></div></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><h2>Flujo</h2><span class="lbl" id="pstate"></span></div>
+      <div class="viz"><div class="meter" id="pmeter"></div><svg id="psvg" viewBox="0 0 720 300" role="img" aria-label="Flujo del proceso"></svg><div class="alerts" id="palerts" aria-live="polite"></div></div>
+    </div>
+  </section>
+</main>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const nf = (n, d = 0) => n.toLocaleString('es-CL', { minimumFractionDigits: d, maximumFractionDigits: d });
+const root = document.documentElement;
+const P = { sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>', moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', alert: '<path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17.5v.01"/>', ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>', spring: '<path d="M4 12c2-6 4 6 6 0s4 6 6 0 4 6 4 0"/>', check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>' };
+const ic = (n, s = 16) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+function toast(m) { const t = document.createElement('div'); t.className = 'toast'; t.innerHTML = ic('check') + '<span>' + esc(m) + '</span>'; $('#toasts').appendChild(t); setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 260); }, 2800); }
+function modal(html, label) { const ov = document.createElement('div'); ov.className = 'ov'; ov.innerHTML = `<div class="dlg" role="dialog" aria-modal="true" aria-label="${esc(label)}">${html}</div>`; const prev = document.activeElement; const close = () => { ov.remove(); document.removeEventListener('keydown', kd, true); prev && prev.focus(); }; const kd = e => { if (e.key === 'Escape') { e.stopPropagation(); close(); } }; document.addEventListener('keydown', kd, true); ov.addEventListener('mousedown', e => { if (e.target === ov) close(); }); document.body.appendChild(ov); return { el: ov.firstElementChild, close }; }
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const paint = () => { $('#theme').innerHTML = ic(isDark() ? 'sun' : 'moon', 16); $('#theme').setAttribute('aria-label', isDark() ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'); };
+$('#theme').onclick = () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('alekz-theme', root.dataset.theme); } catch (e) {} paint(); };
+paint();
+$$('[data-alekz]').forEach(b => b.onclick = () => { const st = root.classList.toggle('still'); try { localStorage.setItem('alekz-still', st ? '1' : '0'); } catch (e) {} toast(st ? 'Firma en pausa.' : 'Firma animada.'); });
+
+/* estado */
+const KEY = 'forcefield:v1';
+const DEF = {
+  I: [{ t: 'Ahorro en arriendo de oficinas', w: 4 }, { t: 'Demanda de flexibilidad del talento joven', w: 5 }, { t: 'Herramientas digitales ya instaladas', w: 3 }, { t: 'Menos tiempo de traslado', w: 3 }],
+  R: [{ t: 'Cultura de control presencial de jefaturas', w: 5 }, { t: 'Brechas de conectividad en regiones', w: 2 }, { t: 'Miedo a perder cohesión de equipo', w: 3 }],
+  S: [{ t: 'Publicación del cargo', c: 60 }, { t: 'Filtro curricular', c: 34 }, { t: 'Entrevista por competencias', c: 12 }, { t: 'Evaluación técnica', c: 18 }, { t: 'Oferta y cierre', c: 25 }],
+  demand: 20
+};
+let M = ls.get(KEY, null) || JSON.parse(JSON.stringify(DEF));
+const save = () => ls.set(KEY, M);
+
+/* campo de fuerzas */
+function listHtml(side) {
+  return M[side].map((f, k) => `<div class="force"><input type="text" value="${esc(f.t)}" data-t="${side}${k}" aria-label="Nombre de la fuerza"><input type="range" min="1" max="5" step="1" value="${f.w}" data-w="${side}${k}" aria-label="Peso de ${esc(f.t)}"><output class="mono">${f.w}</output><button class="x" type="button" data-del="${side}${k}" aria-label="Eliminar ${esc(f.t)}">${ic('x', 14)}</button></div>`).join('');
+}
+function drawLists() {
+  $('#listI').innerHTML = listHtml('I'); $('#listR').innerHTML = listHtml('R');
+  $$('[data-w]').forEach(s => s.oninput = () => { const [sd, k] = [s.dataset.w[0], +s.dataset.w.slice(1)]; M[sd][k].w = +s.value; s.nextElementSibling.value = s.value; s.nextElementSibling.textContent = s.value; save(); drawFF(); });
+  $$('[data-t]').forEach(i => i.oninput = () => { const [sd, k] = [i.dataset.t[0], +i.dataset.t.slice(1)]; M[sd][k].t = i.value; save(); drawFF(); });
+  $$('[data-del]').forEach(b => b.onclick = () => { const [sd, k] = [b.dataset.del[0], +b.dataset.del.slice(1)]; if (M[sd].length <= 1) { toast('Cada lado necesita al menos una fuerza.'); return; } const t = M[sd][k].t; M[sd].splice(k, 1); save(); drawLists(); drawFF(); toast('Fuerza eliminada: ' + t); });
+}
+$$('[data-add]').forEach(b => b.onclick = () => { const sd = b.dataset.add; M[sd].push({ t: sd === 'I' ? 'Nueva fuerza impulsora' : 'Nueva fuerza restrictiva', w: 3 }); save(); drawLists(); drawFF(); const ins = $$(`[data-t^="${sd}"]`); ins[ins.length - 1].focus(); ins[ins.length - 1].select(); });
+function ffAnalysis() {
+  const sI = M.I.reduce((a, f) => a + f.w, 0), sR = M.R.reduce((a, f) => a + f.w, 0);
+  const net = sI - sR, ratio = sI / Math.max(1, sR);
+  const al = [];
+  const top = M.R.slice().sort((a, b) => b.w - a.w)[0];
+  if (sR && top.w / sR >= .4 && top.w >= 4) al.push(['bad', 'spring', 'Efecto resorte', `"${top.t}" concentra el ${Math.round(top.w / sR * 100)} % de la resistencia. Si avanzas sin debilitarla, el sistema tenderá a volver al estado anterior.`]);
+  if (net < 0) al.push(['bad', 'alert', 'Cambio bloqueado', `Las restrictivas superan a las impulsoras por ${-net} puntos. Prioriza reducir resistencias antes que sumar presión.`]);
+  else if (ratio < 1.25) al.push(['warn', 'alert', 'Equilibrio frágil', `La ventaja de las impulsoras es mínima (${nf(ratio, 2)}x). Cualquier evento adverso puede revertir el avance.`]);
+  else al.push(['ok', 'ok', 'Cambio viable', `Las impulsoras superan a las restrictivas ${nf(ratio, 2)}x. Congela el nuevo estado con normas, indicadores y refuerzo.`]);
+  return { sI, sR, net, ratio, al };
+}
+function drawFF() {
+  const A = ffAnalysis();
+  $('#sumI').textContent = 'Σ ' + A.sI; $('#sumR').textContent = 'Σ ' + A.sR;
+  $('#state').textContent = A.net >= 0 ? 'Desplazamiento →' : '← Retroceso';
+  $('#meter').innerHTML = `<div><span class="lbl">Impulsoras</span><b>${A.sI}</b></div><div><span class="lbl">Restrictivas</span><b>${A.sR}</b></div><div><span class="lbl">Balance neto</span><b style="color:${A.net >= 0 ? 'var(--ok)' : 'var(--bad)'}">${A.net > 0 ? '+' : ''}${A.net}</b></div>`;
+  const W = 720, cx = 360 + Math.max(-120, Math.min(120, A.net * 12)), n = Math.max(M.I.length, M.R.length), rh = Math.min(56, 300 / n), y0 = 40;
+  const arrow = (x1, x2, y, w, dir, c) => { const len = Math.abs(x2 - x1), hw = 4 + w * 2; return `<g><line x1="${x1}" y1="${y}" x2="${x2 - dir * 10}" y2="${y}" stroke="${c}" stroke-width="${hw}" stroke-linecap="butt"/><path d="M${x2} ${y} l${-dir * 16} ${-hw - 4} v${hw * 2 + 8} z" fill="${c}"/></g>`; };
+  let s = `<line x1="360" y1="20" x2="360" y2="${y0 + n * rh + 10}" stroke="var(--line-2)" stroke-dasharray="3 5"/><text x="360" y="14" text-anchor="middle">Estado actual</text>`;
+  s += `<line x1="${cx}" y1="26" x2="${cx}" y2="${y0 + n * rh + 10}" stroke="var(--ink)" stroke-width="2"><animate attributeName="x1" to="${cx}" dur=".5s"/></line><rect x="${cx - 34}" y="${y0 + n * rh + 14}" width="68" height="22" rx="11" fill="var(--ink)"/><text x="${cx}" y="${y0 + n * rh + 29}" text-anchor="middle" style="fill:var(--bg)">${A.net > 0 ? '+' : ''}${A.net}</text>`;
+  M.I.forEach((f, k) => { const y = y0 + k * rh + rh / 2, len = 30 + f.w * 46; s += arrow(cx - 8 - len, cx - 8, y, f.w, 1, 'var(--ink)') + `<text class="big" x="${Math.max(4, cx - 14 - len)}" y="${y - 10 - f.w}" >${esc(f.t.length > 34 ? f.t.slice(0, 33) + '…' : f.t)}</text><text x="${cx - 14}" y="${y + 4}" text-anchor="end" style="fill:var(--bg)">${f.w}</text>`; });
+  M.R.forEach((f, k) => { const y = y0 + k * rh + rh / 2, len = 30 + f.w * 46; s += arrow(cx + 8 + len, cx + 8, y, f.w, -1, 'var(--muted)') + `<text class="big" x="${Math.min(W - 4, cx + 14 + len)}" y="${y - 10 - f.w}" text-anchor="end">${esc(f.t.length > 34 ? f.t.slice(0, 33) + '…' : f.t)}</text><text x="${cx + 14}" y="${y + 4}" style="fill:var(--bg)">${f.w}</text>`; });
+  $('#fsvg').setAttribute('viewBox', `0 0 ${W} ${y0 + n * rh + 44}`);
+  $('#fsvg').innerHTML = s;
+  const C = { ok: 'var(--ok)', warn: 'var(--warn)', bad: 'var(--bad)' };
+  $('#alerts').innerHTML = A.al.map(([k, i, t, d]) => `<div class="alert" style="--c:${C[k]}">${ic(i, 18)}<div><b>${esc(t)}</b><span style="color:var(--muted)">${esc(d)}</span></div></div>`).join('');
+}
+$('#reset').onclick = () => { M.I = JSON.parse(JSON.stringify(DEF.I)); M.R = JSON.parse(JSON.stringify(DEF.R)); save(); drawLists(); drawFF(); toast('Fuerzas restablecidas.'); };
+
+/* proceso */
+function drawStages() {
+  $('#listS').innerHTML = M.S.map((s, k) => `<div class="stage"><input type="text" value="${esc(s.t)}" data-st="${k}" aria-label="Etapa ${k + 1}"><input type="number" min="1" max="999" value="${s.c}" data-sc="${k}" aria-label="Capacidad diaria de ${esc(s.t)}"><button class="x" type="button" data-sd="${k}" aria-label="Eliminar ${esc(s.t)}">${ic('x', 14)}</button></div>`).join('');
+  $$('[data-st]').forEach(i => i.oninput = () => { M.S[+i.dataset.st].t = i.value; save(); drawPR(); });
+  $$('[data-sc]').forEach(i => i.oninput = () => { M.S[+i.dataset.sc].c = Math.max(1, +i.value || 1); save(); drawPR(); });
+  $$('[data-sd]').forEach(b => b.onclick = () => { if (M.S.length <= 2) { toast('Un proceso necesita al menos dos etapas.'); return; } M.S.splice(+b.dataset.sd, 1); save(); drawStages(); drawPR(); });
+}
+$('#addS').onclick = () => { M.S.push({ t: 'Nueva etapa', c: 20 }); save(); drawStages(); drawPR(); };
+$('#dem').value = M.demand; $('#dem').oninput = e => { M.demand = +e.target.value; save(); drawPR(); };
+function prAnalysis() {
+  const caps = M.S.map(s => s.c), min = Math.min(...caps), bi = caps.indexOf(min), thr = Math.min(min, M.demand), util = M.S.map(s => Math.min(1, thr / s.c));
+  const al = [];
+  if (M.demand > min) al.push(['bad', 'alert', 'Cuello de botella', `"${M.S[bi].t}" procesa ${min}/día y la demanda es ${M.demand}/día. Se acumulan ${M.demand - min} casos por día antes de esa etapa.`]);
+  const hi = M.S.filter(s => thr / s.c >= .85 && s.c !== min);
+  if (hi.length) al.push(['warn', 'alert', 'Etapas al límite', hi.map(s => s.t).join(', ') + ' operan sobre 85 % de su capacidad.']);
+  if (!al.length) al.push(['ok', 'ok', 'Flujo estable', `Todas las etapas absorben la demanda. Holgura mínima: ${min - M.demand} casos por día en "${M.S[bi].t}".`]);
+  return { min, bi, thr, util, al };
+}
+function drawPR() {
+  const A = prAnalysis();
+  $('#demo').textContent = M.demand + ' casos / día';
+  $('#pstate').textContent = 'Throughput ' + A.thr + ' / día';
+  $('#pmeter').innerHTML = `<div><span class="lbl">Demanda</span><b>${M.demand}</b></div><div><span class="lbl">Throughput</span><b>${A.thr}</b></div><div><span class="lbl">Cuello</span><b style="font-size:16px;font-family:var(--sans)">${esc(M.S[A.bi].t)}</b></div>`;
+  const n = M.S.length, gap = 18, bw = (720 - gap * (n - 1)) / n, maxC = Math.max(...M.S.map(s => s.c), M.demand);
+  let s = '';
+  M.S.forEach((st, k) => {
+    const x = k * (bw + gap), h = 40 + st.c / maxC * 170, y = 230 - h, isB = k === A.bi, u = A.util[k];
+    s += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="6" fill="var(--surface-2)" stroke="${isB ? 'var(--bad)' : 'var(--line-2)'}" stroke-width="${isB ? 2 : 1}"/>`;
+    s += `<rect x="${x}" y="${230 - h * u}" width="${bw}" height="${h * u}" rx="6" fill="${isB && M.demand > A.min ? 'var(--bad)' : 'var(--ink)'}" fill-opacity=".85"/>`;
+    s += `<text x="${x + bw / 2}" y="${y - 8}" text-anchor="middle">${st.c}/día · ${Math.round(u * 100)} %</text><text class="big" x="${x + bw / 2}" y="252" text-anchor="middle">${esc(st.t.length > 16 ? st.t.slice(0, 15) + '…' : st.t)}</text>`;
+    if (k < n - 1) s += `<path d="M${x + bw + 3} 140 h${gap - 8} m-5 -5 l5 5 -5 5" stroke="var(--muted)" fill="none"/>`;
+  });
+  const dy = 230 - (40 + M.demand / maxC * 170);
+  s += `<line x1="0" x2="720" y1="${dy}" y2="${dy}" stroke="var(--warn)" stroke-dasharray="5 5"/><text x="716" y="${dy - 6}" text-anchor="end" style="fill:var(--warn)">Demanda ${M.demand}/día</text>`;
+  $('#psvg').innerHTML = s;
+  const C = { ok: 'var(--ok)', warn: 'var(--warn)', bad: 'var(--bad)' };
+  $('#palerts').innerHTML = A.al.map(([k, i, t, d]) => `<div class="alert" style="--c:${C[k]}">${ic(i, 18)}<div><b>${esc(t)}</b><span style="color:var(--muted)">${esc(d)}</span></div></div>`).join('');
+}
+
+/* pestañas, exportar y atajos */
+function tab(id) { $$('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === id))); $('#ff').hidden = id !== 'ff'; $('#pr').hidden = id !== 'pr'; $('#title').textContent = id === 'ff' ? 'Adopción del trabajo híbrido.' : 'Proceso de selección de personal.'; $('#desc').textContent = id === 'ff' ? 'Ajusta el peso de cada fuerza (1 a 5). El equilibrio se recalcula en vivo y el sistema alerta cuando una resistencia puede devolver el cambio a su punto de partida.' : 'Define la capacidad diaria de cada etapa y la demanda. El flujo detecta el cuello de botella y las etapas que operan al límite.'; }
+$$('[data-tab]').forEach(b => b.onclick = () => tab(b.dataset.tab));
+document.addEventListener('keydown', e => { const tg = e.target.tagName; if (tg === 'INPUT' || $('.ov')) return; if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { if (document.activeElement && document.activeElement.dataset && document.activeElement.dataset.tab) { const id = $('#ff').hidden ? 'ff' : 'pr'; tab(id); $(`[data-tab="${id}"]`).focus(); } } });
+$('#export').onclick = () => {
+  const F = ffAnalysis(), R = prAnalysis();
+  const txt = [`RESUMEN · ${new Date().toLocaleDateString('es-CL')}`, '', 'CAMPO DE FUERZAS · Adopción del trabajo híbrido', ...M.I.map(f => `  + ${f.t} (${f.w})`), ...M.R.map(f => `  − ${f.t} (${f.w})`), `  Balance neto: ${F.net > 0 ? '+' : ''}${F.net} · Razón ${nf(F.ratio, 2)}x`, ...F.al.map(a => `  [${a[2]}] ${a[3]}`), '', 'PROCESO · Selección de personal', ...M.S.map((s, k) => `  ${k + 1}. ${s.t}: ${s.c}/día`), `  Demanda ${M.demand}/día · Throughput ${R.thr}/día · Cuello: ${M.S[R.bi].t}`, ...R.al.map(a => `  [${a[2]}] ${a[3]}`), '', 'BY Alekz'].join('\n');
+  const d = modal(`<span class="lbl">Exportación</span><h2>Resumen del análisis</h2><pre>${esc(txt)}</pre><div class="row"><button class="btn" type="button" data-copy>Copiar</button><button class="btn ghost" type="button" data-dl>Descargar .txt</button><button class="btn ghost" type="button" data-no>Cerrar</button></div>`, 'Resumen');
+  d.el.querySelector('[data-no]').onclick = d.close;
+  d.el.querySelector('[data-copy]').onclick = async () => { try { await navigator.clipboard.writeText(txt); toast('Resumen copiado al portapapeles.'); } catch (e) { toast('No se pudo copiar; usa Descargar.'); } };
+  d.el.querySelector('[data-dl]').onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'text/plain' })); a.download = 'resumen-campo-de-fuerzas.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast('Archivo descargado.'); };
+  d.el.querySelector('[data-copy]').focus();
+};
+drawLists(); drawFF(); drawStages(); drawPR();
+})();
+</script>
+<!-- alekz-mascot:start -->
+<style id="alekz-mascot-css">
+/* Mascota BY Alekz: personaje original (cara sonriente con lentes y pelo en punta) en SVG puro.
+   Cada 5 a 7 minutos hace UNO de 7 gestos discretos, en orden impredecible
+   (bolsa barajada, sin repetir el último): lentes de sol 8 s, siesta, brillo de
+   diente, guiño, mirada de reojo, sonrojo y bostezo. Pensados para sacar una
+   sonrisa sin interrumpir el estudio. El botón "Animaciones" de la barra las enciende o apaga TODAS. */
+.alekz-face{display:inline-grid;place-items:center;width:34px;height:34px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink,currentColor);position:relative;flex:none}
+.alekz-face svg{width:34px;height:34px;overflow:visible;transform-origin:50% 90%}
+.alekz-face .closed,.alekz-face .spark,.alekz-face .zz,.alekz-face .shades,.alekz-face .blush,.alekz-face .yawn{opacity:0;transition:opacity .45s ease}
+.alekz-face .eye,.alekz-face .smile{transition:opacity .3s ease}
+/* 1 · lentes de sol (8 s) */
+.alekz-face.m-shades .shades{opacity:1;animation:am-shades .6s cubic-bezier(.22,1,.36,1)}
+@keyframes am-shades{from{transform:translateY(-4px)}}
+/* 2 · siesta */
+.alekz-face.m-sleep svg{animation:am-nod 6s ease-in-out}
+.alekz-face.m-sleep .eye{opacity:0}
+.alekz-face.m-sleep .closed{opacity:1}
+.alekz-face.m-sleep .zz{animation:am-zz 3s ease-out 2 .4s}
+@keyframes am-nod{0%,100%{transform:none}15%,85%{transform:rotate(-6deg)}}
+@keyframes am-zz{0%{opacity:0;transform:translate(0,0)}25%{opacity:.9}100%{opacity:0;transform:translate(4px,-7px)}}
+/* 3 · brillo de diente */
+.alekz-face .spark{transform-origin:24px 30px;transform-box:view-box}
+.alekz-face.m-sparkle .spark{animation:am-spark 1.6s ease-out}
+@keyframes am-spark{0%{opacity:0;transform:scale(.2) rotate(0)}35%{opacity:1;transform:scale(1) rotate(45deg)}100%{opacity:0;transform:scale(.5) rotate(90deg)}}
+/* 4 · guiño */
+.alekz-face.m-wink .eye.r{opacity:0}
+.alekz-face.m-wink .closed.r{opacity:1}
+/* 5 · mirada de reojo */
+.alekz-face.m-look .eye{animation:am-look 2.8s ease-in-out}
+@keyframes am-look{0%,100%{transform:none}20%,45%{transform:translateX(-1.5px)}60%,85%{transform:translateX(1.5px)}}
+/* 6 · sonrojo */
+.alekz-face.m-blush .blush{opacity:.55}
+.alekz-face.m-blush .eye{opacity:0}
+.alekz-face.m-blush .closed{opacity:1}
+/* 7 · bostezo */
+.alekz-face.m-yawn .smile{opacity:0}
+.alekz-face.m-yawn .yawn{opacity:1;animation:am-yawn 2.6s ease-in-out}
+.alekz-face.m-yawn .eye{opacity:0}
+.alekz-face.m-yawn .closed{opacity:1}
+.alekz-face .yawn{transform-origin:20px 30px;transform-box:view-box}
+@keyframes am-yawn{0%,100%{transform:scaleY(.4)}40%,70%{transform:scaleY(1)}}
+.alekz-calm{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:500 12.5px/1 system-ui,sans-serif;cursor:pointer}
+.alekz-calm .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid currentColor;flex:none}
+.alekz-calm[aria-pressed=true] .dot{background:var(--ok,#2BB673);border-color:var(--ok,#2BB673)}
+.alekz-calm[aria-pressed=false]{color:var(--muted,currentColor)}
+@media (max-width:640px){.alekz-calm span{display:none}.alekz-calm{width:34px;padding:0;justify-content:center}}
+.alekz-tool{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 10px;border:1px solid var(--line-2,currentColor);border-radius:999px;background:transparent;color:var(--ink,currentColor);font:600 12.5px/1 var(--font-body,system-ui),system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.alekz-tool:hover{border-color:var(--ink,currentColor)}
+.alekz-type b{font:600 15px/1 var(--font-display,Georgia),Georgia,serif;letter-spacing:-.02em}
+@media (max-width:760px){.alekz-tool span{display:none}.alekz-tool{padding:0 9px}}
+/* Perfiles tipográficos sin dependencias externas (Aa). Píxel usa la fuente de Minecraft
+   (Minecraft/Minecraftia/Monocraft) solo si está instalada en el equipo. */
+html[data-type=editorial]{--font-display:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;--font-body:'Seravek','Segoe UI',Optima,'Gill Sans',sans-serif;--font-mono:'SF Mono','Cascadia Code',Consolas,monospace;--font-accent:'Iowan Old Style','Palatino Linotype','Book Antiqua',Georgia,serif}
+html[data-type=swiss]{--font-display:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-body:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif;--font-mono:'SF Mono',Consolas,'Cascadia Code',monospace;--font-accent:'Helvetica Neue','Arial Nova','Liberation Sans',Arial,sans-serif}
+html[data-type=pixel]{--font-display:'Minecraft','Minecraftia','Monocraft','Press Start 2P','VT323','Lucida Console','Courier New',monospace;--font-body:'Minecraft','Minecraftia','Monocraft','VT323','Lucida Console','Courier New',monospace;--font-mono:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace;--font-accent:'Minecraft','Minecraftia','Monocraft','Lucida Console','Courier New',monospace}
+html[data-type=pixel] body{-webkit-font-smoothing:none;font-smooth:never;letter-spacing:.01em}
+html[data-type=pixel] em{font-style:normal}
+html[data-type=pixel] h1,html[data-type=pixel] h2,html[data-type=pixel] h3{letter-spacing:0;font-weight:400}
+html[data-type=editorial],html[data-type=swiss],html[data-type=pixel]{--sans:var(--font-body);--display:var(--font-display);--serif:var(--font-accent);--mono:var(--font-mono)}
+html[data-type=swiss] .num,html[data-type=swiss] .mono,html[data-type=swiss] [class*=timer],html[data-type=swiss] b{font-variant-numeric:tabular-nums}
+html[data-type=swiss] em{font-style:normal;font-weight:600}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.calm .fx{display:none!important}
+</style>
+<script id="alekz-mascot-js">
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const FACE = `<svg viewBox="0 0 40 40" fill="none" stroke="#1B1D22" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="20" cy="22" r="14" fill="#F3D2B4"/>
+    <path d="M6.5 19C6 10.5 12.5 5 20 5s14 5.5 13.5 14l-3-3.6-2.6 3-2.4-4.4-2.8 3.6-2.7-4.6-2.7 4.6-2.8-3.6-2.4 4.4-2.6-3z" fill="#2B2118"/>
+    <ellipse class="blush" cx="10.6" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <ellipse class="blush" cx="29.4" cy="27.2" rx="2.4" ry="1.4" fill="#EF8A80" stroke="none"/>
+    <rect x="9" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <rect x="21.5" y="18" width="9.5" height="7.5" rx="2.6" fill="#FFFFFF" fill-opacity=".55"/>
+    <path d="M18.5 21h3"/>
+    <circle class="eye l" cx="13.8" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <circle class="eye r" cx="26.2" cy="21.8" r="1.5" fill="#1B1D22" stroke="none"/>
+    <path class="closed l" d="M12 22q1.8 1.4 3.6 0"/>
+    <path class="closed r" d="M24.4 22q1.8 1.4 3.6 0"/>
+    <g class="shades"><rect x="8.4" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><rect x="21" y="17.4" width="10.6" height="8.4" rx="2.8" fill="#121212"/><path d="M18.6 20.6h2.8" stroke="#121212" stroke-width="2"/><path d="M10.8 19.6l2 2.6M23.4 19.6l2 2.6" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="1.1"/></g>
+    <path class="smile" d="M13.5 28.5q6.5 6 13 0z" fill="#FFFFFF"/>
+    <ellipse class="yawn" cx="20" cy="30.4" rx="2.6" ry="3" fill="#5A2E2A"/>
+    <path class="spark" d="M24 26.4v7.2M20.4 30h7.2M21.6 27.6l4.8 4.8M26.4 27.6l-4.8 4.8" stroke="#F5B301" stroke-width="1.4"/>
+    <g class="zz" stroke="none" fill="currentColor" font-family="system-ui,sans-serif" font-weight="700"><text x="32" y="10" font-size="6">z</text><text x="35.5" y="5.5" font-size="4.5">z</text></g>
+  </svg>`;
+  const PAUSE = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>';
+  const PLAY = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg>';
+  const header = document.querySelector('header.top');
+  const brand = header && header.querySelector('.brand, .mark, .mk');
+  if (!brand) return;
+  const old = brand.querySelector('svg');
+  const face = document.createElement('span');
+  face.className = 'alekz-face'; face.setAttribute('role', 'img'); face.setAttribute('aria-label', 'Mascota BY Alekz'); face.innerHTML = FACE;
+  if (old) old.replaceWith(face); else brand.prepend(face);
+  const calmBtn = document.createElement('button');
+  calmBtn.type = 'button'; calmBtn.className = 'alekz-calm'; calmBtn.id = 'alekz-calm';
+  const themeBtn = header.querySelector('#theme');
+  if (themeBtn) themeBtn.before(calmBtn); else header.querySelector('.wrap, .top')?.append(calmBtn) || header.append(calmBtn);
+  /* Star del repositorio */
+  const REPO = 'https://github.com/Alekztr/maquina-de-estudio';
+  const star = document.createElement('a');
+  star.className = 'alekz-tool alekz-star'; star.href = REPO; star.target = '_blank'; star.rel = 'noopener noreferrer';
+  star.setAttribute('data-repo-star', ''); star.setAttribute('aria-label', 'Dale una estrella al repositorio en GitHub'); star.title = 'Dale una estrella al repositorio en GitHub';
+  star.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/></svg><span>Star</span>';
+  calmBtn.before(star);
+  /* Selector tipográfico Aa: Original / Editorial / Suiza */
+  const TYPES = [['original', 'Original'], ['editorial', 'Editorial'], ['swiss', 'Suiza'], ['pixel', 'Píxel']];
+  const typeBtn = document.createElement('button');
+  typeBtn.type = 'button'; typeBtn.className = 'alekz-tool alekz-type';
+  const paintType = () => { const cur = root.dataset.type || 'original', t = TYPES.find(x => x[0] === cur) || TYPES[0]; typeBtn.innerHTML = '<b>Aa</b><span>' + t[1] + '</span>'; typeBtn.setAttribute('aria-label', 'Tipografía: ' + t[1] + '. Cambiar estilo tipográfico'); typeBtn.title = 'Tipografía: ' + t[1] + ' (clic para cambiar)'; };
+  typeBtn.addEventListener('click', () => { const i = TYPES.findIndex(x => x[0] === (root.dataset.type || 'original')); const nx = TYPES[(i + 1) % TYPES.length][0]; if (nx === 'original') delete root.dataset.type; else root.dataset.type = nx; store.set('studyhub:prefs:font', nx); paintType(); });
+  calmBtn.before(typeBtn); paintType();
+  const isCalm = () => root.classList.contains('calm');
+  const killSmil = () => { if (isCalm()) document.querySelectorAll('animate,animateTransform,animateMotion').forEach(a => a.remove()); };
+  const paint = () => { const c = isCalm(); calmBtn.setAttribute('aria-pressed', String(!c)); calmBtn.innerHTML = '<i class="dot" aria-hidden="true"></i><span>Animaciones</span>'; calmBtn.setAttribute('aria-label', c ? 'Animaciones desactivadas. Activar' : 'Animaciones activadas. Desactivar'); calmBtn.title = c ? 'Animaciones: desactivadas (clic para activar)' : 'Animaciones: activadas (clic para desactivar)'; };
+  const setCalm = on => { root.classList.toggle('calm', on); window.ALEKZ_CALM = on; store.set('alekz-calm', on ? '1' : '0'); if (on) { root.classList.add('still'); store.set('alekz-still', '1'); killSmil(); stop(); } paint(); schedule(); };
+  calmBtn.addEventListener('click', () => setCalm(!isCalm()));
+  new MutationObserver(killSmil).observe(document.body, { childList: true, subtree: true });
+
+  /* 7 gestos discretos [clase, duración ms] */
+  const EVENTS = [['m-shades', 8000], ['m-sleep', 6000], ['m-sparkle', 1600], ['m-wink', 900], ['m-look', 2800], ['m-blush', 3500], ['m-yawn', 2600]];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = null, endT = null, bag = [], last = '', current = '';
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const nextEvent = () => {
+    if (!bag.length) { bag = shuffle(EVENTS.slice()); if (bag[0][0] === last) bag.push(bag.shift()); }
+    return bag.shift();
+  };
+  function stop() { clearTimeout(endT); if (current) face.classList.remove(current); current = ''; }
+  const play = () => {
+    if (isCalm() || reduce.matches || document.hidden || current) return;
+    const [cls, ms] = nextEvent();
+    last = current = cls; face.classList.add(cls);
+    endT = setTimeout(stop, ms);
+  };
+  /* cada 5 a 7 minutos, con instante aleatorio dentro de esa ventana */
+  function schedule() { clearTimeout(timer); if (isCalm()) return; timer = setTimeout(() => { play(); schedule(); }, 300000 + Math.random() * 120000); }
+  face.style.cursor = 'pointer'; face.title = 'Haz clic y mira qué hace';
+  face.addEventListener('click', e => { e.stopPropagation(); e.preventDefault(); stop(); play(); });
+  window.ALEKZ_CALM = store.get('alekz-calm') === '1';
+  root.classList.toggle('calm', window.ALEKZ_CALM);
+  window.ALEKZ_MASCOT = { play, events: EVENTS.map(e => e[0]) };
+  killSmil(); paint(); schedule();
+})();
+</script>
+<!-- alekz-mascot:end -->
+</body>
+</html>

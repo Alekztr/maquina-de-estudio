@@ -11,3 +11,11 @@ venv/
 .env
 .DS_Store
 Thumbs.db
+
+# Material de estudio y apuntes privados (no se suben al repositorio)
+material/
+Material/
+materiales/
+Materiales/
+apuntes/
+Apuntes/
