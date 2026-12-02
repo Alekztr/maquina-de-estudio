@@ -414,11 +414,11 @@ html.p1 .s0-in>.down,html.p2 .s0-in>.s1-t,html.p2 .s0-in>.s0-sub{opacity:0;visib
 #app{position:relative}
 html.home #app{overflow-y:clip}
 .cord{position:absolute;top:100%;left:var(--cx,-18px);width:calc(4 * var(--sc));margin-left:calc(-2 * var(--sc));height:var(--ch,0);background:var(--hero-stroke);opacity:.45;pointer-events:none}
-.cord,.cord i{min-width:2px}
-.cord{overflow:visible}
-.cord i{position:absolute;inset:0;width:calc(8 * var(--sc));left:calc(-2 * var(--sc));overflow:clip;display:block}
-.cord i::before{content:"";position:absolute;inset:0 0 calc(-220 * var(--sc)) 0;background:repeating-linear-gradient(180deg,var(--accent) 0 calc(46 * var(--sc)),transparent calc(46 * var(--sc)) calc(220 * var(--sc)))}
-.art .amp{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-dasharray:46 174}
+.cord{min-width:2px}
+/* corriente: rayos en zigzag que suben por el cable hacia el equipo, del color del contorno */
+.zap{position:absolute!important;top:0;left:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:1!important}
+.zap.dn{top:100%;z-index:0!important}
+.zap path{fill:none;stroke:var(--hero-stroke);stroke-width:2.5;stroke-linejoin:miter;stroke-miterlimit:6;stroke-linecap:round;stroke-dasharray:92 268;stroke-dashoffset:var(--o,0)}
 .s1-t{display:grid;justify-items:center;gap:12px;text-align:center;max-width:100%}
 .s1-t h1{font-size:clamp(46px,min(10.5vw,22vh),180px);line-height:.9;letter-spacing:-.05em;font-weight:700}
 .s1-t .alekz{max-width:100%}
@@ -475,12 +475,15 @@ html.home #app{overflow-y:clip}
 .art .glow{animation:h-glow 9s ease-in-out infinite}
 .art .beam{animation:h-beam 9s cubic-bezier(.4,0,.2,1) infinite}
 .art .head{animation:h-head 9s cubic-bezier(.4,0,.2,1) infinite}
+.art .hd-o{stroke-dasharray:100;animation:h-draw 9s cubic-bezier(.45,0,.2,1) infinite}
+.art .hd-n{animation:h-neck 9s ease-in-out infinite}
+.art .hd-h{animation:h-hair 9s ease-in-out infinite}
+.art .hd-f{animation:h-face 9s ease-out infinite}
 .art .stump{animation:h-stump 9s linear infinite}
 .art .torso{animation:h-lean 9s cubic-bezier(.34,1.2,.64,1) infinite}
 .art .bits{animation:h-bits 9s linear infinite}
 .art .bits circle{animation:h-bit 9s cubic-bezier(.15,.6,.3,1) infinite}
-.art .amp{animation:h-amp 1.5s linear infinite}
-.cord i::before{animation:cord-amp 1.5s linear infinite}
+.zap path{animation:zap-run 1.15s linear infinite}
 .art .wv{stroke-dasharray:26 18;animation:h-wv .6s linear infinite}
 @supports (animation-timeline:view()){
 html.home .s0{view-timeline:--s0 block}
@@ -493,16 +496,20 @@ html.home .s2>*{animation:s2-in linear both;animation-timeline:--s2;animation-ra
 @keyframes s0-out{to{opacity:0;transform:translateY(-24px)}}
 @keyframes art-out{from{opacity:.62}to{opacity:.45}}
 @keyframes s2-in{from{opacity:.25;transform:translateY(36px)}}
+/* regreso: 76-88 las partículas vuelven en curva · 83-92 se traza el contorno · 90-95 pelo y cara · 92-98 asentada */
 /* 0-22 calma · 22-32 la pantalla carga · 32-40 sale el rayo · 40-56 empuja · 56-72 se deshace · 72-90 sin cabeza · 90-100 vuelve */
 @keyframes h-glow{0%,18%,64%,100%{opacity:0}24%{opacity:.5}27%{opacity:.15}32%,58%{opacity:.9}}
 @keyframes h-beam{0%,31%{opacity:0;transform:scaleX(0)}33%{opacity:1;transform:scaleX(.1)}40%,57%{opacity:1;transform:none}63%{opacity:0;transform:scaleY(.15)}64%,100%{opacity:0;transform:scaleX(0)}}
-@keyframes h-head{0%,39%{opacity:1;transform:none}43%{opacity:1;transform:translate(10px,-4px) rotate(8deg)}50%{opacity:1;transform:translate(13px,-5px) rotate(11deg)}56%{opacity:1;transform:translate(16px,-6px) rotate(14deg) scale(1.04)}61%,90%{opacity:0;transform:translate(22px,-8px) rotate(16deg) scale(.7)}91%{opacity:0;transform:scale(.6)}97%,100%{opacity:1;transform:none}}
-@keyframes h-stump{0%,57%,95%,100%{opacity:0}60%,91%{opacity:1}}
-@keyframes h-lean{0%,39%,96%,100%{transform:none}45%,57%{transform:rotate(3.5deg)}68%,90%{transform:rotate(-1.5deg)}}
-@keyframes h-bits{0%,56%,80%,100%{opacity:0}58%,68%{opacity:1}}
-@keyframes h-bit{0%,56%{transform:none}78%,100%{transform:translate(var(--x),var(--y)) scale(.2)}}
-@keyframes h-amp{to{stroke-dashoffset:220}}
-@keyframes cord-amp{to{transform:translateY(calc(-220 * var(--sc)))}}
+@keyframes h-head{0%,39%{opacity:1;transform:none}43%{opacity:1;transform:translate(10px,-4px) rotate(8deg)}50%{opacity:1;transform:translate(13px,-5px) rotate(11deg)}56%{opacity:1;transform:translate(16px,-6px) rotate(14deg) scale(1.04)}61%{opacity:0;transform:translate(22px,-8px) rotate(16deg) scale(.7)}62%,82%{opacity:0;transform:rotate(-5deg) scale(.95)}83%{opacity:1;transform:rotate(-5deg) scale(.95)}92%{opacity:1;transform:rotate(2deg) scale(1.03)}98%,100%{opacity:1;transform:none}}
+@keyframes h-draw{0%,62%{stroke-dashoffset:0;stroke-opacity:1;fill-opacity:1}63%,83%{stroke-dashoffset:100;stroke-opacity:0;fill-opacity:0}84%{stroke-opacity:1}92%,100%{stroke-dashoffset:0;stroke-opacity:1;fill-opacity:1}}
+@keyframes h-neck{0%,62%{opacity:1}63%,83%{opacity:0}89%,100%{opacity:1}}
+@keyframes h-hair{0%,62%{opacity:1}63%,89%{opacity:0}95%,100%{opacity:1}}
+@keyframes h-face{0%,62%{opacity:1}63%,92%{opacity:0}96%,100%{opacity:1}}
+@keyframes h-stump{0%,57%,89%,100%{opacity:0}60%,83%{opacity:1}}
+@keyframes h-lean{0%,39%,98%,100%{transform:none}45%,57%{transform:rotate(3.5deg)}68%,86%{transform:rotate(-1.5deg)}92%{transform:rotate(.7deg)}}
+@keyframes h-bits{0%,56%,73%,76%,92%,100%{opacity:0}58%,66%,80%,87%{opacity:1}}
+@keyframes h-bit{0%,56%{transform:none}74%,76%{transform:translate(var(--x),var(--y)) scale(.2);animation-timing-function:ease-in}83%{transform:translate(calc(var(--x)*.4),calc(var(--y)*-.3)) scale(.7);animation-timing-function:ease-out}89%,100%{transform:none}}
+@keyframes zap-run{0%{stroke-dashoffset:var(--o,0);opacity:1}30%{opacity:.75}38%{opacity:1}70%{opacity:.85}100%{stroke-dashoffset:calc(var(--o,0) + 360);opacity:1}}
 @keyframes h-wv{to{stroke-dashoffset:-44}}
 
 /* arranque: sale una vez por sesión */
@@ -1482,12 +1489,12 @@ function attPanel() {
 /* portada: 1) personaje frente al monitor 2) haz de datos 3) sin cabeza; ciclo de 5 s en CSS */
 const twice = d => `<path class="lo" d="${d}"/><path class="li" d="${d}"/>`;
 const ART = `<div class="art" aria-hidden="true"><svg viewBox="0 190 1600 710" preserveAspectRatio="xMidYMid meet"><defs><pattern id="h-dot" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="6" cy="6" r="2.3" fill="var(--hero-stroke)"/></pattern></defs>
-<path class="ln" d="M20 600H1400M90 600V880M1340 600V880M-3000 880h7600"/><path class="ln cb" d=""/><path class="amp cb" d=""/>
+<path class="ln" d="M20 600H1400M90 600V880M1340 600V880M-3000 880h7600"/><path class="ln cb" d=""/>
 <rect class="ln fl" x="70" y="225" width="180" height="225" rx="14"/><path class="dots" d="M88 243h144v189H88z"/><path class="ln" d="M250 250l12 12v150l-12 12M150 450v90M95 600q0-60 55-60t55 60"/><rect class="ln fl" x="1170" y="582" width="58" height="18" rx="9"/>
 <path class="ln" d="M1400 700h150l20-250M1475 700v120M1400 880l75-60 75 60"/>
 <g class="torso">${twice('M1490 690C1530 560 1480 460 1400 420')}<path class="lh" d="M1490 690C1530 560 1480 460 1400 420"/>
 <g class="stump">${twice('M1400 420Q1360 395 1332 432')}<path class="ln" d="M1318 448l12 10M1310 430l-14 2M1322 474l-8 14"/></g>
-<g class="head">${twice('M1400 420L1358 388')}<ellipse class="ln fl" cx="1328" cy="350" rx="50" ry="60" transform="rotate(-22 1328 350)"/><path class="dots" d="M1290 310q30-40 72-12 24 24 12 70-20-50-84-58z"/><path class="ln" d="M1298 344v14M1282 388q12 6 24 2"/></g>
+<g class="head"><g class="hd-n">${twice('M1400 420L1358 388')}</g><ellipse class="ln fl hd-o" pathLength="100" cx="1328" cy="350" rx="50" ry="60" transform="rotate(-22 1328 350)"/><path class="dots hd-h" d="M1290 310q30-40 72-12 24 24 12 70-20-50-84-58z"/><path class="ln hd-f" d="M1298 344v14M1282 388q12 6 24 2"/></g>
 ${twice('M1400 425C1390 520 1350 590 1225 578')}</g>
 ${twice('M1450 500C1560 600 1580 760 1545 858')}
 ${twice('M1490 700L1330 690L1300 860L1262 862')}
@@ -1520,7 +1527,7 @@ function home() {
   if (CFG.types.length === KINDS.length) CFG.types = [];
   const errs = errPool().length, err = CFG.mode === 'errors', avail = err ? errs : testPool().length, will = err ? errs : Math.min(CFG.n, avail);
   app.innerHTML = `
-  <section class="s0"><div class="s0-in">${ART}<div class="s1-t"><h1>SIMULADOR</h1><button class="alekz" type="button" data-alekz aria-pressed="${root.classList.contains('still')}" title="Pausar o animar la firma"><b>BY</b><i data-t="Alekz">Alekz</i></button></div><p class="s0-sub">${esc(RAW.title || '')} · ${Q.length} preguntas</p><button type="button" class="down" id="down0">${ic('down', 16)} Baja para configurar tu prueba</button></div><div class="cord" aria-hidden="true"><i></i></div></section>
+  <section class="s0"><div class="s0-in">${ART}<svg class="zap" aria-hidden="true"><path/></svg><div class="s1-t"><h1>SIMULADOR</h1><button class="alekz" type="button" data-alekz aria-pressed="${root.classList.contains('still')}" title="Pausar o animar la firma"><b>BY</b><i data-t="Alekz">Alekz</i></button></div><p class="s0-sub">${esc(RAW.title || '')} · ${Q.length} preguntas</p><button type="button" class="down" id="down0">${ic('down', 16)} Baja para configurar tu prueba</button></div><div class="cord" aria-hidden="true"></div><svg class="zap dn" aria-hidden="true"><path/></svg></section>
   <section class="s1">
     <div class="s1-p sf">
       <div class="cfg-head"><div><span class="eyebrow">${esc(RAW.title || 'Simulador')}</span><h2>Configura tu <em>prueba</em></h2></div>
@@ -1936,6 +1943,13 @@ function cable() {
   const L = ((b.left + px) - m.e) / m.a;
   const d = `M70 400H${(L + 60).toFixed(1)}Q${L.toFixed(1)} 400 ${L.toFixed(1)} 460V6000`;
   document.querySelectorAll('.art .cb').forEach(p => p.setAttribute('d', d));
+  const guide = $('.art .cb'), box = $('.s0-in').getBoundingClientRect(), a = Math.min(8, -px * .55), scale = m.a;
+  /* zigzag con forma de rayo: bajada larga en diagonal y retroceso corto, siguiendo el trazo del cable */
+  const zig = (at, len) => { let p = '', n = 0, t = 0, side = 1, out = 0, last = null; while (t <= len) { const c = at(t), q = at(Math.min(len, t + 1)), h = Math.hypot(q[0] - c[0], q[1] - c[1]) || 1, k = a * side * (.75 + ((n * 37) % 10) / 20), x = c[0] - (q[1] - c[1]) / h * k, y = c[1] + (q[0] - c[0]) / h * k; p += (n ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); if (last) out += Math.hypot(x - last[0], y - last[1]); last = [x, y]; t += side > 0 ? 17 : 4; side = -side; n++; } return [p, out]; };
+  const bottom = (box.bottom - m.f) / m.d, total = Math.max(0, (guide.getTotalLength() - (6000 - bottom)) * scale);
+  const up = zig(t => { const g = guide.getPointAtLength(t / scale); return [g.x * m.a + m.e - box.left, g.y * m.d + m.f - box.top]; }, total - 1);
+  const ch = Math.max(0, app.offsetHeight - z.offsetHeight - z.offsetTop), dn = zig(t => [px, t], ch);
+  const [zu, zd] = ['.zap:not(.dn) path', '.zap.dn path'].map(k => $(k)); zu.setAttribute('d', up[0]); zd.setAttribute('d', dn[0] || 'M0 0'); zd.style.setProperty('--o', (up[1] % 360).toFixed(1));
   z.style.setProperty('--cx', px + 'px'); z.style.setProperty('--ch', Math.max(0, app.offsetHeight - z.offsetHeight - z.offsetTop) + 'px');
 };
 new ResizeObserver(cable).observe(app); addEventListener('resize', cable);
