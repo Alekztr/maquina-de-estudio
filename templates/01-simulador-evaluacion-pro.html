@@ -398,15 +398,27 @@ body,.sf,.btn,.chip,.seg,.opt,.mode{transition:background-color .25s ease,color 
 /* ---------- inicio en dos pantallas ---------- */
 html.home{scroll-padding-top:60px}
 /* portada fija: la configuración sube por encima y durante ese tramo se ven las dos */
-.s0{--hero-stroke:var(--ink);--hero-fill:var(--bg);position:relative;height:190dvh}
+.s0{--hero-stroke:var(--ink);--hero-fill:var(--bg);--sc:min(100vw / 1600, (100dvh - 60px) / 710);position:relative;height:200dvh}
 .s0-in{position:sticky;top:60px;height:calc(100dvh - 60px);display:grid;place-items:center;align-content:center;gap:20px;isolation:isolate}
 .s0-in>*{position:relative;z-index:2}
 .s0-in>.art{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:.62;overflow:hidden}
 .s0-in>.down{position:absolute;bottom:22px}
 .s0-sub{font:600 12.5px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
 .s1,.s2{position:relative;z-index:3}
-.s1{margin-top:-90dvh;min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:18px;padding:40px 0}
-.art svg{width:100%;height:100%;display:block}
+.s1{margin-top:-100dvh;min-height:100dvh;display:grid;align-content:center;justify-items:center;gap:18px;padding:40px 0}
+.art svg{width:100%;height:100%;display:block;overflow:visible}
+/* el texto y el título se esconden con una clase: no dependen de que el navegador soporte scroll-timeline */
+.s0-in>.down,.s0-in>.s1-t,.s0-in>.s0-sub{transition:opacity .35s var(--ease),visibility .35s}
+html.p1 .s0-in>.down,html.p2 .s0-in>.s1-t,html.p2 .s0-in>.s0-sub{opacity:0;visibility:hidden}
+/* cable del equipo: dentro del dibujo es un trazo; desde ahí sigue recto hasta el final de la página */
+#app{position:relative}
+html.home #app{overflow-y:clip}
+.cord{position:absolute;top:100%;left:var(--cx,-18px);width:calc(4 * var(--sc));margin-left:calc(-2 * var(--sc));height:var(--ch,0);background:var(--hero-stroke);opacity:.45;pointer-events:none}
+.cord,.cord i{min-width:2px}
+.cord{overflow:visible}
+.cord i{position:absolute;inset:0;width:calc(8 * var(--sc));left:calc(-2 * var(--sc));overflow:clip;display:block}
+.cord i::before{content:"";position:absolute;inset:0 0 calc(-220 * var(--sc)) 0;background:repeating-linear-gradient(180deg,var(--accent) 0 calc(46 * var(--sc)),transparent calc(46 * var(--sc)) calc(220 * var(--sc)))}
+.art .amp{fill:none;stroke:var(--accent);stroke-width:8;stroke-linecap:round;stroke-dasharray:46 174}
 .s1-t{display:grid;justify-items:center;gap:12px;text-align:center;max-width:100%}
 .s1-t h1{font-size:clamp(46px,min(10.5vw,22vh),180px);line-height:.9;letter-spacing:-.05em;font-weight:700}
 .s1-t .alekz{max-width:100%}
@@ -467,6 +479,8 @@ html.home{scroll-padding-top:60px}
 .art .torso{animation:h-lean 9s cubic-bezier(.34,1.2,.64,1) infinite}
 .art .bits{animation:h-bits 9s linear infinite}
 .art .bits circle{animation:h-bit 9s cubic-bezier(.15,.6,.3,1) infinite}
+.art .amp{animation:h-amp 1.5s linear infinite}
+.cord i::before{animation:cord-amp 1.5s linear infinite}
 .art .wv{stroke-dasharray:26 18;animation:h-wv .6s linear infinite}
 @supports (animation-timeline:view()){
 html.home .s0{view-timeline:--s0 block}
@@ -477,7 +491,7 @@ html.home .s2{view-timeline:--s2 block}
 html.home .s2>*{animation:s2-in linear both;animation-timeline:--s2;animation-range:entry 0% entry 70%}
 }}
 @keyframes s0-out{to{opacity:0;transform:translateY(-24px)}}
-@keyframes art-out{from{opacity:.62}to{opacity:.12}}
+@keyframes art-out{from{opacity:.62}to{opacity:.45}}
 @keyframes s2-in{from{opacity:.25;transform:translateY(36px)}}
 /* 0-22 calma · 22-32 la pantalla carga · 32-40 sale el rayo · 40-56 empuja · 56-72 se deshace · 72-90 sin cabeza · 90-100 vuelve */
 @keyframes h-glow{0%,18%,64%,100%{opacity:0}24%{opacity:.5}27%{opacity:.15}32%,58%{opacity:.9}}
@@ -487,6 +501,8 @@ html.home .s2>*{animation:s2-in linear both;animation-timeline:--s2;animation-ra
 @keyframes h-lean{0%,39%,96%,100%{transform:none}45%,57%{transform:rotate(3.5deg)}68%,90%{transform:rotate(-1.5deg)}}
 @keyframes h-bits{0%,56%,80%,100%{opacity:0}58%,68%{opacity:1}}
 @keyframes h-bit{0%,56%{transform:none}78%,100%{transform:translate(var(--x),var(--y)) scale(.2)}}
+@keyframes h-amp{to{stroke-dashoffset:220}}
+@keyframes cord-amp{to{transform:translateY(calc(-220 * var(--sc)))}}
 @keyframes h-wv{to{stroke-dashoffset:-44}}
 
 /* arranque: sale una vez por sesión */
@@ -563,7 +579,8 @@ html.home .s2>*{animation:s2-in linear both;animation-timeline:--s2;animation-ra
 .top .wrap{gap:6px}
 .top .alekz{padding:3px 8px 4px;flex:none}
 .top .alekz i{font-size:14px}
-.s0-in>.art{height:56vw;top:auto;bottom:16vh}
+.s0{--sc:calc(100vw / 1600)}
+.art svg{transform:translateY(21vh)}
 .s1-p .figs{gap:18px}
 .s1-p .seg{width:100%}
 .s1-p .seg button{flex:1}
@@ -1464,8 +1481,8 @@ function attPanel() {
 }
 /* portada: 1) personaje frente al monitor 2) haz de datos 3) sin cabeza; ciclo de 5 s en CSS */
 const twice = d => `<path class="lo" d="${d}"/><path class="li" d="${d}"/>`;
-const ART = `<div class="art" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"><defs><pattern id="h-dot" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="6" cy="6" r="2.3" fill="var(--hero-stroke)"/></pattern></defs>
-<path class="ln" d="M20 600H1400M90 600V880M1340 600V880M0 880h1600"/>
+const ART = `<div class="art" aria-hidden="true"><svg viewBox="0 190 1600 710" preserveAspectRatio="xMidYMid meet"><defs><pattern id="h-dot" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="6" cy="6" r="2.3" fill="var(--hero-stroke)"/></pattern></defs>
+<path class="ln" d="M20 600H1400M90 600V880M1340 600V880M-3000 880h7600"/><path class="ln cb" d=""/><path class="amp cb" d=""/>
 <rect class="ln fl" x="70" y="225" width="180" height="225" rx="14"/><path class="dots" d="M88 243h144v189H88z"/><path class="ln" d="M250 250l12 12v150l-12 12M150 450v90M95 600q0-60 55-60t55 60"/><rect class="ln fl" x="1170" y="582" width="58" height="18" rx="9"/>
 <path class="ln" d="M1400 700h150l20-250M1475 700v120M1400 880l75-60 75 60"/>
 <g class="torso">${twice('M1490 690C1530 560 1480 460 1400 420')}<path class="lh" d="M1490 690C1530 560 1480 460 1400 420"/>
@@ -1503,7 +1520,7 @@ function home() {
   if (CFG.types.length === KINDS.length) CFG.types = [];
   const errs = errPool().length, err = CFG.mode === 'errors', avail = err ? errs : testPool().length, will = err ? errs : Math.min(CFG.n, avail);
   app.innerHTML = `
-  <section class="s0"><div class="s0-in">${ART}<div class="s1-t"><h1>SIMULADOR</h1><button class="alekz" type="button" data-alekz aria-pressed="${root.classList.contains('still')}" title="Pausar o animar la firma"><b>BY</b><i data-t="Alekz">Alekz</i></button></div><p class="s0-sub">${esc(RAW.title || '')} · ${Q.length} preguntas</p><button type="button" class="down" id="down0">${ic('down', 16)} Baja para configurar tu prueba</button></div></section>
+  <section class="s0"><div class="s0-in">${ART}<div class="s1-t"><h1>SIMULADOR</h1><button class="alekz" type="button" data-alekz aria-pressed="${root.classList.contains('still')}" title="Pausar o animar la firma"><b>BY</b><i data-t="Alekz">Alekz</i></button></div><p class="s0-sub">${esc(RAW.title || '')} · ${Q.length} preguntas</p><button type="button" class="down" id="down0">${ic('down', 16)} Baja para configurar tu prueba</button></div><div class="cord" aria-hidden="true"><i></i></div></section>
   <section class="s1">
     <div class="s1-p sf">
       <div class="cfg-head"><div><span class="eyebrow">${esc(RAW.title || 'Simulador')}</span><h2>Configura tu <em>prueba</em></h2></div>
@@ -1564,6 +1581,7 @@ function home() {
     $('#cur-x').onclick = () => confirmDlg('¿Descartar el intento en curso?', 'Se borran las respuestas guardadas de ese intento. Tu historial no cambia.', 'Descartar', () => { discardCur(); home(); });
   }
   $('#wipe').onclick = wipeHist;
+  cable();
   decorate();
 }
 
@@ -1857,6 +1875,7 @@ function results() {
   $('#home').onclick = () => { S = { screen: 'home' }; render(); };
   $$('.grid-an [data-start]').forEach(b => b.onclick = () => start(b.dataset.start));
   $('#wipe').onclick = wipeHist;
+  cable();
   decorate();
   $$('#tabs [data-f]').forEach(b => b.onclick = () => { S.filter = b.dataset.f; results(); });
 }
@@ -1910,8 +1929,21 @@ function boot() {
   d.onclick = () => close(true);
   timer = setTimeout(() => close(false), 2600);
 }
+/* el cable baja siempre por el margen, fuera de los recuadros */
+function cable() {
+  const z = $('.s0'), sv = $('.art svg'), m = sv && sv.getScreenCTM(); if (!z || !m) return;
+  const b = z.getBoundingClientRect(), px = -Math.max(6, Math.min(26, b.left * .6));
+  const L = ((b.left + px) - m.e) / m.a;
+  const d = `M70 400H${(L + 60).toFixed(1)}Q${L.toFixed(1)} 400 ${L.toFixed(1)} 460V6000`;
+  document.querySelectorAll('.art .cb').forEach(p => p.setAttribute('d', d));
+  z.style.setProperty('--cx', px + 'px'); z.style.setProperty('--ch', Math.max(0, app.offsetHeight - z.offsetHeight - z.offsetTop) + 'px');
+};
+new ResizeObserver(cable).observe(app); addEventListener('resize', cable);
+const pass = () => { const p = scrollY / innerHeight; root.classList.toggle('p1', p > .12); root.classList.toggle('p2', p > .6); };
+addEventListener('scroll', pass, { passive: true });
 render();
 boot();
+pass();
 setTimeout(mascotMood, 0); /* la mascota se monta en el script siguiente */
 })();
 </script>
