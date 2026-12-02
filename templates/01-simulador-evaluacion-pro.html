@@ -415,10 +415,10 @@ html.p1 .s0-in>.down,html.p2 .s0-in>.s1-t,html.p2 .s0-in>.s0-sub{opacity:0;visib
 html.home #app{overflow-y:clip}
 .cord{position:absolute;top:100%;left:var(--cx,-18px);width:calc(4 * var(--sc));margin-left:calc(-2 * var(--sc));height:var(--ch,0);background:var(--hero-stroke);opacity:.45;pointer-events:none}
 .cord{min-width:2px}
-/* corriente: rayos en zigzag que suben por el cable hacia el equipo, del color del contorno */
+/* corriente: tramos rectos del color del contorno que suben por el cable hacia el equipo */
 .zap{position:absolute!important;top:0;left:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:1!important}
 .zap.dn{top:100%;z-index:0!important}
-.zap path{fill:none;stroke:var(--hero-stroke);stroke-width:2.5;stroke-linejoin:miter;stroke-miterlimit:6;stroke-linecap:round;stroke-dasharray:92 268;stroke-dashoffset:var(--o,0)}
+.zap path{fill:none;stroke:var(--hero-stroke);stroke-width:max(4px,calc(8 * var(--sc)));stroke-dasharray:46px 174px}
 .s1-t{display:grid;justify-items:center;gap:12px;text-align:center;max-width:100%}
 .s1-t h1{font-size:clamp(46px,min(10.5vw,22vh),180px);line-height:.9;letter-spacing:-.05em;font-weight:700}
 .s1-t .alekz{max-width:100%}
@@ -483,7 +483,7 @@ html.home #app{overflow-y:clip}
 .art .torso{animation:h-lean 9s cubic-bezier(.34,1.2,.64,1) infinite}
 .art .bits{animation:h-bits 9s linear infinite}
 .art .bits circle{animation:h-bit 9s cubic-bezier(.15,.6,.3,1) infinite}
-.zap path{animation:zap-run 1.15s linear infinite}
+.zap path{animation:zap-run 1.5s linear infinite}
 .art .wv{stroke-dasharray:26 18;animation:h-wv .6s linear infinite}
 @supports (animation-timeline:view()){
 html.home .s0{view-timeline:--s0 block}
@@ -509,7 +509,7 @@ html.home .s2>*{animation:s2-in linear both;animation-timeline:--s2;animation-ra
 @keyframes h-lean{0%,39%,98%,100%{transform:none}45%,57%{transform:rotate(3.5deg)}68%,86%{transform:rotate(-1.5deg)}92%{transform:rotate(.7deg)}}
 @keyframes h-bits{0%,56%,73%,76%,92%,100%{opacity:0}58%,66%,80%,87%{opacity:1}}
 @keyframes h-bit{0%,56%{transform:none}74%,76%{transform:translate(var(--x),var(--y)) scale(.2);animation-timing-function:ease-in}83%{transform:translate(calc(var(--x)*.4),calc(var(--y)*-.3)) scale(.7);animation-timing-function:ease-out}89%,100%{transform:none}}
-@keyframes zap-run{0%{stroke-dashoffset:var(--o,0);opacity:1}30%{opacity:.75}38%{opacity:1}70%{opacity:.85}100%{stroke-dashoffset:calc(var(--o,0) + 360);opacity:1}}
+@keyframes zap-run{from{stroke-dashoffset:0px}to{stroke-dashoffset:220px}}
 @keyframes h-wv{to{stroke-dashoffset:-44}}
 
 /* arranque: sale una vez por sesión */
@@ -1496,7 +1496,7 @@ const ART = `<div class="art" aria-hidden="true"><svg viewBox="0 190 1600 710" p
 <g class="stump">${twice('M1400 420Q1360 395 1332 432')}<path class="ln" d="M1318 448l12 10M1310 430l-14 2M1322 474l-8 14"/></g>
 <g class="head"><g class="hd-n">${twice('M1400 420L1358 388')}</g><ellipse class="ln fl hd-o" pathLength="100" cx="1328" cy="350" rx="50" ry="60" transform="rotate(-22 1328 350)"/><path class="dots hd-h" d="M1290 310q30-40 72-12 24 24 12 70-20-50-84-58z"/><path class="ln hd-f" d="M1298 344v14M1282 388q12 6 24 2"/></g>
 ${twice('M1400 425C1390 520 1350 590 1225 578')}</g>
-${twice('M1450 500C1560 600 1580 760 1545 858')}
+${twice('M1486 704L1392 698L1404 858L1366 860')}
 ${twice('M1490 700L1330 690L1300 860L1262 862')}
 <g class="bits">${Array.from({ length: 34 }, (_, k) => { const a = k * 2.4, d = 8 + k * 1.35; return `<circle cx="${(1328 + Math.cos(a) * d).toFixed(1)}" cy="${(350 + Math.sin(a) * d * 1.15).toFixed(1)}" r="${3 + k % 3}" style="--x:${90 + (k * 37) % 190}px;--y:${-150 + (k * 53) % 210}px"/>`; }).join('')}</g>
 <rect class="ln glow" x="60" y="215" width="200" height="245" rx="20" stroke-dasharray="4 12"/>
@@ -1939,17 +1939,16 @@ function boot() {
 /* el cable baja siempre por el margen, fuera de los recuadros */
 function cable() {
   const z = $('.s0'), sv = $('.art svg'), m = sv && sv.getScreenCTM(); if (!z || !m) return;
-  const b = z.getBoundingClientRect(), px = -Math.max(6, Math.min(26, b.left * .6));
-  const L = ((b.left + px) - m.e) / m.a;
-  const d = `M70 400H${(L + 60).toFixed(1)}Q${L.toFixed(1)} 400 ${L.toFixed(1)} 460V6000`;
+  const b = z.getBoundingClientRect(), margin = -Math.max(6, Math.min(26, b.left * .6)), L = Math.min(14, (b.left + margin - m.e) / m.a), px = L * m.a + m.e - b.left;
+  const d = `M70 400H${Math.min(70, L + 60).toFixed(1)}Q${L.toFixed(1)} 400 ${L.toFixed(1)} 460V6000`;
   document.querySelectorAll('.art .cb').forEach(p => p.setAttribute('d', d));
-  const guide = $('.art .cb'), box = $('.s0-in').getBoundingClientRect(), a = Math.min(8, -px * .55), scale = m.a;
-  /* zigzag con forma de rayo: bajada larga en diagonal y retroceso corto, siguiendo el trazo del cable */
-  const zig = (at, len) => { let p = '', n = 0, t = 0, side = 1, out = 0, last = null; while (t <= len) { const c = at(t), q = at(Math.min(len, t + 1)), h = Math.hypot(q[0] - c[0], q[1] - c[1]) || 1, k = a * side * (.75 + ((n * 37) % 10) / 20), x = c[0] - (q[1] - c[1]) / h * k, y = c[1] + (q[0] - c[0]) / h * k; p += (n ? 'L' : 'M') + x.toFixed(1) + ' ' + y.toFixed(1); if (last) out += Math.hypot(x - last[0], y - last[1]); last = [x, y]; t += side > 0 ? 17 : 4; side = -side; n++; } return [p, out]; };
+  const guide = $('.art .cb'), box = $('.s0-in').getBoundingClientRect(), scale = m.a;
+  /* el mismo recorrido del cable, en píxeles */
+  const trace = (at, len) => { let p = '', out = 0, last = null; for (let t = 0; t <= len; t = t < len && t + 6 > len ? len : t + 6) { const c = at(t); p += (last ? 'L' : 'M') + c[0].toFixed(1) + ' ' + c[1].toFixed(1); if (last) out += Math.hypot(c[0] - last[0], c[1] - last[1]); last = c; } return [p, out]; };
   const bottom = (box.bottom - m.f) / m.d, total = Math.max(0, (guide.getTotalLength() - (6000 - bottom)) * scale);
-  const up = zig(t => { const g = guide.getPointAtLength(t / scale); return [g.x * m.a + m.e - box.left, g.y * m.d + m.f - box.top]; }, total - 1);
-  const ch = Math.max(0, app.offsetHeight - z.offsetHeight - z.offsetTop), dn = zig(t => [px, t], ch);
-  const [zu, zd] = ['.zap:not(.dn) path', '.zap.dn path'].map(k => $(k)); zu.setAttribute('d', up[0]); zd.setAttribute('d', dn[0] || 'M0 0'); zd.style.setProperty('--o', (up[1] % 360).toFixed(1));
+  const up = trace(t => { const g = guide.getPointAtLength(t / scale); return [g.x * m.a + m.e - box.left, g.y * m.d + m.f - box.top]; }, total);
+  const ch = Math.max(0, app.offsetHeight - z.offsetHeight - z.offsetTop), dn = trace(t => [px, t], ch);
+  const [zu, zd] = ['.zap:not(.dn) path', '.zap.dn path'].map(k => $(k)); zu.setAttribute('d', up[0]); zd.setAttribute('d', dn[0] || 'M0 0'); zd.style.animationDelay = (-(up[1] % 220) / 220 * 1.5).toFixed(3) + 's';
   z.style.setProperty('--cx', px + 'px'); z.style.setProperty('--ch', Math.max(0, app.offsetHeight - z.offsetHeight - z.offsetTop) + 'px');
 };
 new ResizeObserver(cable).observe(app); addEventListener('resize', cable);
