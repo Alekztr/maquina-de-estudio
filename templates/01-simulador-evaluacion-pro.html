@@ -466,14 +466,14 @@ html.home #app{overflow-y:clip}
 .art .lh{stroke:url(#h-dot);stroke-width:36;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .art .dots{fill:url(#h-dot)}
 /* las coordenadas del personaje llegan ya listas: solo se anima transform y opacity */
-.art .beam{opacity:0;transform-origin:262px 338px}
+.art .beam{opacity:0;transform-box:fill-box}
 .art .bits,.art .stump,.art .glow{opacity:0}
 .art .torso{transform-origin:1490px 690px}
 .art .head{transform-origin:1358px 388px}
 .art .bits circle{fill:var(--hero-stroke);transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:no-preference){
 .art .glow{animation:h-glow 9s ease-in-out infinite}
-.art .beam{animation:h-beam 9s cubic-bezier(.4,0,.2,1) infinite}
+.art .beam{animation:h-beam 9s linear infinite}
 .art .head{animation:h-head 9s cubic-bezier(.4,0,.2,1) infinite}
 .art .hd-o{stroke-dasharray:100;animation:h-draw 9s cubic-bezier(.45,0,.2,1) infinite}
 .art .hd-n{animation:h-neck 9s ease-in-out infinite}
@@ -499,7 +499,8 @@ html.home .s2>*{animation:s2-in linear both;animation-timeline:--s2;animation-ra
 /* regreso: 76-88 las partículas vuelven en curva · 83-92 se traza el contorno · 90-95 pelo y cara · 92-98 asentada */
 /* 0-22 calma · 22-32 la pantalla carga · 32-40 sale el rayo · 40-56 empuja · 56-72 se deshace · 72-90 sin cabeza · 90-100 vuelve */
 @keyframes h-glow{0%,18%,64%,100%{opacity:0}24%{opacity:.5}27%{opacity:.15}32%,58%{opacity:.9}}
-@keyframes h-beam{0%,31%{opacity:0;transform:scaleX(0)}33%{opacity:1;transform:scaleX(.1)}40%,57%{opacity:1;transform:none}63%{opacity:0;transform:scaleY(.15)}64%,100%{opacity:0;transform:scaleX(0)}}
+/* el rayo se descubre de una sola vez, de la pantalla al personaje, sin estirarse; al final se va por la cola */
+@keyframes h-beam{0%,32%{opacity:1;visibility:hidden;clip-path:inset(-4% 100% -4% 0)}32.01%{opacity:1;visibility:visible;clip-path:inset(-4% 100% -4% 0);animation-timing-function:cubic-bezier(.3,.2,.7,1)}43%,57%{opacity:1;visibility:visible;clip-path:inset(-4% -2% -4% 0);animation-timing-function:cubic-bezier(.5,0,.7,.4)}63%{opacity:0;visibility:visible;clip-path:inset(-4% -2% -4% 100%)}63.01%,100%{opacity:0;visibility:hidden;clip-path:inset(-4% -2% -4% 100%)}}
 @keyframes h-head{0%,39%{opacity:1;transform:none}43%{opacity:1;transform:translate(10px,-4px) rotate(8deg)}50%{opacity:1;transform:translate(13px,-5px) rotate(11deg)}56%{opacity:1;transform:translate(16px,-6px) rotate(14deg) scale(1.04)}61%{opacity:0;transform:translate(22px,-8px) rotate(16deg) scale(.7)}62%,82%{opacity:0;transform:rotate(-5deg) scale(.95)}83%{opacity:1;transform:rotate(-5deg) scale(.95)}92%{opacity:1;transform:rotate(2deg) scale(1.03)}98%,100%{opacity:1;transform:none}}
 @keyframes h-draw{0%,62%{stroke-dashoffset:0;stroke-opacity:1;fill-opacity:1}63%,83%{stroke-dashoffset:100;stroke-opacity:0;fill-opacity:0}84%{stroke-opacity:1}92%,100%{stroke-dashoffset:0;stroke-opacity:1;fill-opacity:1}}
 @keyframes h-neck{0%,62%{opacity:1}63%,83%{opacity:0}89%,100%{opacity:1}}
@@ -539,15 +540,29 @@ html.home .s2>*{animation:s2-in linear both;animation-timeline:--s2;animation-ra
 .cx{position:absolute;inset:0;z-index:-1;border-radius:inherit;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .35s}
 .has-cx{position:relative;isolation:isolate}
 .has-cx:hover>.cx{opacity:1}
-.cx .gl{position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 60%,color-mix(in srgb,var(--accent) 14%,transparent) 75%,transparent 90%);filter:blur(35px)}
-.cx .ti{position:absolute;inset:0;background:conic-gradient(color-mix(in srgb,var(--accent) 7%,transparent) 25%,transparent 0 50%,color-mix(in srgb,var(--accent) 7%,transparent) 0 75%,transparent 0) 0 0/28px 28px;-webkit-mask-image:radial-gradient(circle at 85% 12%,#000,transparent 46%);mask-image:radial-gradient(circle at 85% 12%,#000,transparent 46%)}
-.cx .line::before,.cx .line::after{content:"";position:absolute;background:var(--accent);transition:transform .5s var(--ease)}
-.cx .line::before{left:0;right:0;top:0;height:2px;transform:scaleX(0);transform-origin:left}
-.cx .line::after{top:0;bottom:0;right:0;width:2px;transform:scaleY(0);transform-origin:top}
-.has-cx:hover>.cx .line::before,.has-cx:hover>.cx .line::after{transform:none}
-@media (prefers-reduced-motion:no-preference){.has-cx:hover>.cx .gl{animation:cx-spin 5s linear infinite}.has-cx:hover>.cx .ti{animation:tile-flicker 1.8s steps(4) infinite}}
-@keyframes cx-spin{to{transform:rotate(1turn)}}
-@keyframes tile-flicker{50%{opacity:.35}}
+/* luz que sigue al cursor: dos manchas con distinto retraso, por eso se estira como líquido */
+.cx .gl,.cx .ti{position:absolute;left:0;top:0;width:260px;height:260px;margin:-130px 0 0 -130px;border-radius:46% 54% 58% 42%/52% 44% 56% 48%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 7%,transparent),color-mix(in srgb,var(--accent) 3%,transparent) 55%,transparent);will-change:transform}
+.cx .ti{width:130px;height:130px;margin:-65px 0 0 -65px;opacity:.6;border-radius:58% 42% 45% 55%/44% 58% 42% 56%}
+.opt>.cx .gl{width:220px;height:220px;margin:-110px 0 0 -110px}
+.opt>.cx .ti{display:none}
+/* barra superior: marca la tarjeta activa y brilla más sobre el cursor */
+.cx .line{position:absolute;left:0;right:0;top:0;height:2px;background:radial-gradient(220px 40px at var(--mx,50%) 0,color-mix(in srgb,var(--accent) 85%,var(--ink)),transparent) ,color-mix(in srgb,var(--accent) 32%,transparent);transform:scaleX(0);transform-origin:var(--mx,50%) 0;transition:transform .45s var(--ease)}
+.has-cx:hover>.cx .line{transform:none}
+.cx.now,.cx.now *{transition:none!important}
+/* antes del clic: una mancha líquida crece desde el cursor dentro del botón */
+@property --lq{syntax:'<length>';inherits:false;initial-value:0px}
+@media (hover:hover){
+.chip,.btn,.seg button,.xpill,.swb,.adv>summary,.opt{--lqc:color-mix(in srgb,var(--accent) 13%,transparent);background-image:radial-gradient(circle at var(--bx,50%) var(--by,50%),var(--lqc) 0,var(--lqc) calc(var(--lq)*.55),transparent var(--lq))!important}
+.btn:not(.ghost){--lqc:rgba(255,255,255,.16)}
+.chip[aria-pressed=true]{--lqc:color-mix(in srgb,var(--accent) 28%,transparent)}
+.chip,.btn,.seg button,.xpill,.swb,.adv>summary,.opt{transition:background-color .25s ease,color .25s ease,border-color .25s ease,transform .2s var(--ease),--lq .6s cubic-bezier(.22,1,.36,1)}
+.chip:hover:not([disabled]),.btn:hover:not([disabled]),.seg button:hover,.xpill:hover,.swb:hover,.adv>summary:hover{--lq:150px}
+.btn:hover:not([disabled]){--lq:240px}
+.opt:hover:not([disabled]){--lq:0px}
+.chip:hover:not([disabled]){border-color:var(--accent)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.s1 .chip:hover:not([disabled]),.s1 .seg button:hover,.btn:hover:not([disabled]){animation:lq-wob .5s ease-out}}
+@keyframes lq-wob{30%{scale:1.008 .985}65%{scale:.998 1.008}}
 
 /* ---------- completar, secuencias y explicación oral ---------- */
 .cloze{font-size:17px;line-height:2.3;max-width:70ch}
@@ -1196,7 +1211,39 @@ function bindOral(card, i, q, devAns) {
   };
 }
 /* capas del efecto al pasar el cursor */
-function decorate() { $$('#app .panel,#app .card,#app .opt,#app .s1-p').forEach(el => { if (el.classList.contains('has-cx')) return; el.classList.add('has-cx'); const c = document.createElement('i'); c.className = 'cx'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<i class="gl"></i><i class="ti"></i><i class="line"></i>'; el.appendChild(c); }); }
+const PT = { x: -1, y: -1, el: null, ax: 0, ay: 0, bx: 0, by: 0, raf: 0 };
+function decorate() {
+  $$('#app .panel,#app .card,#app .opt,#app .s1-p').forEach(el => {
+    if (el.classList.contains('has-cx')) return; el.classList.add('has-cx');
+    const c = document.createElement('i'); c.className = 'cx now'; c.setAttribute('aria-hidden', 'true'); c.innerHTML = '<i class="gl"></i><i class="ti"></i><i class="line"></i>'; el.appendChild(c);
+    setTimeout(() => c.classList.remove('now'), 120);
+  });
+  if (PT.x >= 0) requestAnimationFrame(() => cxAim(document.elementFromPoint(PT.x, PT.y), true));
+}
+/* la luz sigue al cursor: la mancha chica llega antes y la grande después */
+function cxAim(t, jump) {
+  const all = []; for (let e = t && t.closest && t.closest('.has-cx'); e; e = e.parentElement.closest('.has-cx')) all.push(e);
+  const key = all[0] || null;
+  if (key !== PT.el) { PT.el = key; jump = true; }
+  PT.all = all; if (!key) return;
+  if (jump) { PT.ax = PT.bx = PT.x; PT.ay = PT.by = PT.y; }
+  const b = t.closest('.chip,.btn,.seg button,.xpill,.swb,.adv>summary');
+  if (b) { const r = b.getBoundingClientRect(); b.style.setProperty('--bx', (PT.x - r.left) + 'px'); b.style.setProperty('--by', (PT.y - r.top) + 'px'); }
+  if (!PT.raf) PT.raf = requestAnimationFrame(cxTick);
+}
+function cxTick() {
+  const still = root.classList.contains('calm') || matchMedia('(prefers-reduced-motion: reduce)').matches, k1 = still ? 1 : .28, k2 = still ? 1 : .12;
+  PT.ax += (PT.x - PT.ax) * k1; PT.ay += (PT.y - PT.ay) * k1; PT.bx += (PT.x - PT.bx) * k2; PT.by += (PT.y - PT.by) * k2;
+  const dx = PT.x - PT.bx, dy = PT.y - PT.by, st = Math.min(.3, Math.hypot(dx, dy) / 500), an = Math.atan2(dy, dx);
+  (PT.all || []).forEach(el => {
+    const c = [...el.children].find(x => x.classList.contains('cx')); if (!c) return; const r = c.getBoundingClientRect();
+    c.children[0].style.transform = `translate(${PT.bx - r.left}px,${PT.by - r.top}px) rotate(${an}rad) scale(${1 + st},${1 - st * .6}) rotate(${-an}rad)`;
+    c.children[1].style.transform = `translate(${PT.ax - r.left}px,${PT.ay - r.top}px)`;
+    c.style.setProperty('--mx', (PT.ax - r.left) + 'px');
+  });
+  PT.raf = PT.el && Math.hypot(dx, dy) > .4 ? requestAnimationFrame(cxTick) : 0;
+}
+document.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; PT.x = e.clientX; PT.y = e.clientY; cxAim(e.target); }, { passive: true });
 
 /* ---------- vista (layout switcher) ---------- */
 function paintLayout() {
@@ -1489,6 +1536,7 @@ function attPanel() {
 /* portada: 1) personaje frente al monitor 2) haz de datos 3) sin cabeza; ciclo de 5 s en CSS */
 const twice = d => `<path class="lo" d="${d}"/><path class="li" d="${d}"/>`;
 const ART = `<div class="art" aria-hidden="true"><svg viewBox="0 190 1600 710" preserveAspectRatio="xMidYMid meet"><defs><pattern id="h-dot" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="6" cy="6" r="2.3" fill="var(--hero-stroke)"/></pattern></defs>
+<g class="beam"><path class="fl" d="M262 265L2700 194V552L262 410z"/><path class="dots" d="M262 265L2700 194V552L262 410z"/><path class="ln" d="M262 265L2700 194M262 410L2700 552"/>${[300, 335, 370].map((y, k) => `<path class="ln wv" d="M262 ${y}${Array.from({ length: 19 }, (_, n) => `q64 ${(n + k) % 2 ? 40 : -40} 128 0`).join('')}"/>`).join('')}</g>
 <path class="ln" d="M20 600H1400M90 600V880M1340 600V880M-3000 880h7600"/><path class="ln cb" d=""/>
 <rect class="ln fl" x="70" y="225" width="180" height="225" rx="14"/><path class="dots" d="M88 243h144v189H88z"/><path class="ln" d="M250 250l12 12v150l-12 12M150 450v90M95 600q0-60 55-60t55 60"/><rect class="ln fl" x="1170" y="582" width="58" height="18" rx="9"/>
 <path class="ln" d="M1400 700h150l20-250M1475 700v120M1400 880l75-60 75 60"/>
@@ -1500,7 +1548,7 @@ ${twice('M1486 704L1392 698L1404 858L1366 860')}
 ${twice('M1490 700L1330 690L1300 860L1262 862')}
 <g class="bits">${Array.from({ length: 34 }, (_, k) => { const a = k * 2.4, d = 8 + k * 1.35; return `<circle cx="${(1328 + Math.cos(a) * d).toFixed(1)}" cy="${(350 + Math.sin(a) * d * 1.15).toFixed(1)}" r="${3 + k % 3}" style="--x:${90 + (k * 37) % 190}px;--y:${-150 + (k * 53) % 210}px"/>`; }).join('')}</g>
 <rect class="ln glow" x="60" y="215" width="200" height="245" rx="20" stroke-dasharray="4 12"/>
-<g class="beam"><path class="fl" d="M262 265L1290 235V470L262 410z"/><path class="dots" d="M262 265L1290 235V470L262 410z"/><path class="ln" d="M262 265L1290 235M262 410L1290 470"/>${[300, 335, 370].map((y, k) => `<path class="ln wv" d="M262 ${y}${Array.from({ length: 8 }, (_, n) => `q64 ${(n + k) % 2 ? 40 : -40} 128 0`).join('')}"/>`).join('')}<path class="ln" d="M1296 250l26-36M1300 455l22 36M1285 300l-34-18M1285 410l-34 18"/></g></svg></div>`;
+</svg></div>`;
 /* tipos de pregunta: se pueden combinar. CFG.types vacío = todos */
 const KINDS = [['mcq', 'Alternativas', 'list'], ['truefalse', 'Verdadero o falso', 'check'], ['applied_exercise', 'Ejercicio aplicado', 'target'], ['matching', 'Términos pareados', 'layers'], ['ordering', 'Ordenar pasos', 'layers'], ['numeric', 'Cálculo', 'chart'], ['cloze', 'Completar conceptos', 'book'], ['development', 'Desarrollo', 'mic']].filter(k => Q.some(q => q.type === k[0]));
 const OLDM = { vf: 'truefalse', seq: 'ordering', cloze: 'cloze', oral: 'development' };
