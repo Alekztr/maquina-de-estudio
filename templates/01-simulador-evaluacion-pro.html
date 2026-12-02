@@ -467,7 +467,7 @@ html.home #app{overflow-y:clip}
 .art .dots{fill:url(#h-dot)}
 /* las coordenadas del personaje llegan ya listas: solo se anima transform y opacity */
 .art .beam{opacity:0;transform-box:fill-box}
-.art .bits,.art .stump,.art .glow{opacity:0}
+.art .bits,.art .glow{opacity:0}
 .art .torso{transform-origin:1490px 690px}
 .art .head{transform-origin:1358px 388px}
 .art .bits circle{fill:var(--hero-stroke);transform-box:fill-box;transform-origin:center}
@@ -479,7 +479,6 @@ html.home #app{overflow-y:clip}
 .art .hd-n{animation:h-neck 9s ease-in-out infinite}
 .art .hd-h{animation:h-hair 9s ease-in-out infinite}
 .art .hd-f{animation:h-face 9s ease-out infinite}
-.art .stump{animation:h-stump 9s linear infinite}
 .art .torso{animation:h-lean 9s cubic-bezier(.34,1.2,.64,1) infinite}
 .art .bits{animation:h-bits 9s linear infinite}
 .art .bits circle{animation:h-bit 9s cubic-bezier(.15,.6,.3,1) infinite}
@@ -506,9 +505,8 @@ html.home .s2>*{animation:s2-in linear both;animation-timeline:--s2;animation-ra
 @keyframes h-neck{0%,62%{opacity:1}63%,83%{opacity:0}89%,100%{opacity:1}}
 @keyframes h-hair{0%,62%{opacity:1}63%,89%{opacity:0}95%,100%{opacity:1}}
 @keyframes h-face{0%,62%{opacity:1}63%,92%{opacity:0}96%,100%{opacity:1}}
-@keyframes h-stump{0%,57%,89%,100%{opacity:0}60%,83%{opacity:1}}
 @keyframes h-lean{0%,39%,98%,100%{transform:none}45%,57%{transform:rotate(3.5deg)}68%,86%{transform:rotate(-1.5deg)}92%{transform:rotate(.7deg)}}
-@keyframes h-bits{0%,56%,73%,76%,92%,100%{opacity:0}58%,66%,80%,87%{opacity:1}}
+@keyframes h-bits{0%,56%,69%,77%,92%,100%{opacity:0}58%,62%,80%,87%{opacity:1}}
 @keyframes h-bit{0%,56%{transform:none}74%,76%{transform:translate(var(--x),var(--y)) scale(.2);animation-timing-function:ease-in}83%{transform:translate(calc(var(--x)*.4),calc(var(--y)*-.3)) scale(.7);animation-timing-function:ease-out}89%,100%{transform:none}}
 @keyframes zap-run{from{stroke-dashoffset:0px}to{stroke-dashoffset:220px}}
 @keyframes h-wv{to{stroke-dashoffset:-44}}
@@ -1535,14 +1533,13 @@ function attPanel() {
 }
 /* portada: 1) personaje frente al monitor 2) haz de datos 3) sin cabeza; ciclo de 5 s en CSS */
 const twice = d => `<path class="lo" d="${d}"/><path class="li" d="${d}"/>`;
-const ART = `<div class="art" aria-hidden="true"><svg viewBox="0 190 1600 710" preserveAspectRatio="xMidYMid meet"><defs><pattern id="h-dot" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="6" cy="6" r="2.3" fill="var(--hero-stroke)"/></pattern></defs>
+const ART = `<div class="art" aria-hidden="true"><svg viewBox="0 190 1600 710" preserveAspectRatio="xMidYMid meet"><defs><pattern id="h-dot" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="6" cy="6" r="2.3" fill="var(--hero-stroke)"/></pattern><clipPath id="h-cl"><ellipse cx="1328" cy="350" rx="46" ry="56" transform="rotate(-22 1328 350)"/></clipPath></defs>
 <g class="beam"><path class="fl" d="M262 265L2700 194V552L262 410z"/><path class="dots" d="M262 265L2700 194V552L262 410z"/><path class="ln" d="M262 265L2700 194M262 410L2700 552"/>${[300, 335, 370].map((y, k) => `<path class="ln wv" d="M262 ${y}${Array.from({ length: 19 }, (_, n) => `q64 ${(n + k) % 2 ? 40 : -40} 128 0`).join('')}"/>`).join('')}</g>
 <path class="ln" d="M20 600H1400M90 600V880M1340 600V880M-3000 880h7600"/><path class="ln cb" d=""/>
 <rect class="ln fl" x="70" y="225" width="180" height="225" rx="14"/><path class="dots" d="M88 243h144v189H88z"/><path class="ln" d="M250 250l12 12v150l-12 12M150 450v90M95 600q0-60 55-60t55 60"/><rect class="ln fl" x="1170" y="582" width="58" height="18" rx="9"/>
 <path class="ln" d="M1400 700h150l20-250M1475 700v120M1400 880l75-60 75 60"/>
 <g class="torso">${twice('M1490 690C1530 560 1480 460 1400 420')}<path class="lh" d="M1490 690C1530 560 1480 460 1400 420"/>
-<g class="stump">${twice('M1400 420Q1360 395 1332 432')}<path class="ln" d="M1318 448l12 10M1310 430l-14 2M1322 474l-8 14"/></g>
-<g class="head"><g class="hd-n">${twice('M1400 420L1358 388')}</g><ellipse class="ln fl hd-o" pathLength="100" cx="1328" cy="350" rx="50" ry="60" transform="rotate(-22 1328 350)"/><path class="dots hd-h" d="M1290 310q30-40 72-12 24 24 12 70-20-50-84-58z"/><path class="ln hd-f" d="M1298 344v14M1282 388q12 6 24 2"/></g>
+<g class="head"><g class="hd-n">${twice('M1400 420L1358 388')}</g><ellipse class="ln fl hd-o" pathLength="100" cx="1328" cy="350" rx="50" ry="60" transform="rotate(-22 1328 350)"/><path class="dots hd-h" clip-path="url(#h-cl)" d="M1290 310q30-40 72-12 24 24 12 70-20-50-84-58z"/><path class="ln hd-f" d="M1298 344v14M1302 381q8 11 24 7"/></g>
 ${twice('M1400 425C1390 520 1350 590 1225 578')}</g>
 ${twice('M1486 704L1392 698L1404 858L1366 860')}
 ${twice('M1490 700L1330 690L1300 860L1262 862')}
