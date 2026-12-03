@@ -401,7 +401,9 @@ html.home{scroll-padding-top:60px}
 .s0{--hero-stroke:var(--ink);--hero-fill:var(--bg);--sc:min(100vw / 1600, (100dvh - 60px) / 710);position:relative;height:200dvh}
 .s0-in{position:sticky;top:60px;height:calc(100dvh - 60px);display:grid;place-items:center;align-content:center;gap:20px;isolation:isolate}
 .s0-in>*{position:relative;z-index:2}
-.s0-in>.art{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:.62;overflow:hidden}
+.s0-in>.art{position:absolute;z-index:0;top:0;left:50%;width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;opacity:calc(.62 - .48 * var(--dim,0));overflow:hidden}
+/* al bajar, el fondo se oscurece y el dibujo se apaga de a poco (--dim va de 0 a 1 con el scroll) */
+.s0-in::before{content:"";position:fixed;inset:0;z-index:1;background:light-dark(rgba(40,36,30,.1),rgba(0,0,0,.5));opacity:var(--dim,0);pointer-events:none}
 .s0-in>.down{position:absolute;bottom:22px}
 .s0-sub{font:600 12.5px/1.4 var(--font-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
 .s1,.s2{position:relative;z-index:3}
@@ -413,10 +415,10 @@ html.p1 .s0-in>.down,html.p2 .s0-in>.s1-t,html.p2 .s0-in>.s0-sub{opacity:0;visib
 /* cable del equipo: dentro del dibujo es un trazo; desde ahí sigue recto hasta el final de la página */
 #app{position:relative}
 html.home #app{overflow-y:clip}
-.cord{position:absolute;top:100%;left:var(--cx,-18px);width:calc(4 * var(--sc));margin-left:calc(-2 * var(--sc));height:var(--ch,0);background:var(--hero-stroke);opacity:.45;pointer-events:none}
+.cord{position:absolute;top:100%;left:var(--cx,-18px);width:calc(4 * var(--sc));margin-left:calc(-2 * var(--sc));height:var(--ch,0);background:var(--hero-stroke);opacity:calc(.45 - .3 * var(--dim,0));pointer-events:none}
 .cord{min-width:2px}
 /* corriente: tramos rectos del color del contorno que suben por el cable hacia el equipo */
-.zap{position:absolute!important;top:0;left:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:1!important}
+.zap{opacity:calc(1 - .68 * var(--dim,0));position:absolute!important;top:0;left:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:1!important}
 .zap.dn{top:100%;z-index:0!important}
 .zap path{fill:none;stroke:var(--hero-stroke);stroke-width:max(4px,calc(8 * var(--sc)));stroke-dasharray:46px 174px}
 .s1-t{display:grid;justify-items:center;gap:12px;text-align:center;max-width:100%}
@@ -467,7 +469,12 @@ html.home #app{overflow-y:clip}
 .art .dots{fill:url(#h-dot)}
 /* las coordenadas del personaje llegan ya listas: solo se anima transform y opacity */
 .art .beam{opacity:0;transform-box:fill-box}
-.art .bits,.art .glow{opacity:0}
+.art .bits,.art .glow,.art .fc-s,.art .ck{opacity:0}
+.art .pu{fill:var(--hero-stroke)}
+.art .arm{transform-origin:1400px 425px}
+.art .ms{transform-box:fill-box;transform-origin:50% 100%}
+.art .ck,.art .eye{transform-box:fill-box;transform-origin:50% 100%}
+.art .eye{transform-origin:50% 50%}
 .art .torso{transform-origin:1490px 690px}
 .art .head{transform-origin:1358px 388px}
 .art .bits circle{fill:var(--hero-stroke);transform-box:fill-box;transform-origin:center}
@@ -476,6 +483,12 @@ html.home #app{overflow-y:clip}
 .art .beam{animation:h-beam 9s linear infinite}
 .art .head{animation:h-head 9s cubic-bezier(.4,0,.2,1) infinite}
 .art .hd-o{stroke-dasharray:100;animation:h-draw 9s cubic-bezier(.45,0,.2,1) infinite}
+.art .fc-n{animation:h-calm 9s linear infinite}
+.art .fc-s{animation:h-wow 9s linear infinite}
+.art .eye{animation:h-blink 9s linear infinite}
+.art .arm{animation:h-arm 9s ease-in-out infinite}
+.art .ms{animation:h-ms 9s linear infinite}
+.art .ck{animation:h-ck 9s ease-out infinite}
 .art .hd-n{animation:h-neck 9s ease-in-out infinite}
 .art .hd-h{animation:h-hair 9s ease-in-out infinite}
 .art .hd-f{animation:h-face 9s ease-out infinite}
@@ -488,19 +501,24 @@ html.home #app{overflow-y:clip}
 html.home .s0{view-timeline:--s0 block}
 html.home .s0-in>.down{animation:s0-out linear both;animation-timeline:--s0;animation-range:contain 0% contain 40%}
 html.home .s0-in>.s1-t,html.home .s0-in>.s0-sub{animation:s0-out linear both;animation-timeline:--s0;animation-range:contain 45% contain 100%}
-html.home .s0-in>.art{animation:art-out linear both;animation-timeline:--s0;animation-range:contain 60% exit 60%}
 html.home .s2{view-timeline:--s2 block}
 html.home .s2>*{animation:s2-in linear both;animation-timeline:--s2;animation-range:entry 0% entry 70%}
 }}
 @keyframes s0-out{to{opacity:0;transform:translateY(-24px)}}
-@keyframes art-out{from{opacity:.62}to{opacity:.45}}
 @keyframes s2-in{from{opacity:.25;transform:translateY(36px)}}
 /* regreso: 76-88 las partículas vuelven en curva · 83-92 se traza el contorno · 90-95 pelo y cara · 92-98 asentada */
 /* 0-22 calma · 22-32 la pantalla carga · 32-40 sale el rayo · 40-56 empuja · 56-72 se deshace · 72-90 sin cabeza · 90-100 vuelve */
 @keyframes h-glow{0%,18%,64%,100%{opacity:0}24%{opacity:.5}27%{opacity:.15}32%,58%{opacity:.9}}
 /* el rayo se descubre de una sola vez, de la pantalla al personaje, sin estirarse; al final se va por la cola */
 @keyframes h-beam{0%,32%{opacity:1;visibility:hidden;clip-path:inset(-4% 100% -4% 0)}32.01%{opacity:1;visibility:visible;clip-path:inset(-4% 100% -4% 0);animation-timing-function:cubic-bezier(.3,.2,.7,1)}43%,57%{opacity:1;visibility:visible;clip-path:inset(-4% -2% -4% 0);animation-timing-function:cubic-bezier(.5,0,.7,.4)}63%{opacity:0;visibility:visible;clip-path:inset(-4% -2% -4% 100%)}63.01%,100%{opacity:0;visibility:hidden;clip-path:inset(-4% -2% -4% 100%)}}
-@keyframes h-head{0%,39%{opacity:1;transform:none}43%{opacity:1;transform:translate(10px,-4px) rotate(8deg)}50%{opacity:1;transform:translate(13px,-5px) rotate(11deg)}56%{opacity:1;transform:translate(16px,-6px) rotate(14deg) scale(1.04)}61%{opacity:0;transform:translate(22px,-8px) rotate(16deg) scale(.7)}62%,82%{opacity:0;transform:rotate(-5deg) scale(.95)}83%{opacity:1;transform:rotate(-5deg) scale(.95)}92%{opacity:1;transform:rotate(2deg) scale(1.03)}98%,100%{opacity:1;transform:none}}
+@keyframes h-head{0%,35%{opacity:1;transform:none}37%{opacity:1;transform:translate(3px,-8px) rotate(2deg)}39%{opacity:1;transform:translate(5px,-3px) rotate(4deg)}43%{opacity:1;transform:translate(10px,-4px) rotate(8deg)}50%{opacity:1;transform:translate(13px,-5px) rotate(11deg)}56%{opacity:1;transform:translate(16px,-6px) rotate(14deg) scale(1.04)}61%{opacity:0;transform:translate(22px,-8px) rotate(16deg) scale(.7)}62%,82%{opacity:0;transform:rotate(-5deg) scale(.95)}83%{opacity:1;transform:rotate(-5deg) scale(.95)}92%{opacity:1;transform:rotate(2deg) scale(1.03)}98%,100%{opacity:1;transform:none}}
+/* en reposo hace clics (doble, uno, doble) y pestañea; al llegarle el rayo abre los ojos y levanta la mano */
+@keyframes h-calm{0%,35.4%,64%,100%{opacity:1}35.5%,63.9%{opacity:0}}
+@keyframes h-wow{0%,35.4%,64%,100%{opacity:0}35.5%,63.9%{opacity:1}}
+@keyframes h-blink{0%,9.4%,11%,19.4%,21%,100%{transform:none}10.2%,20.2%{transform:scaleY(.12)}}
+@keyframes h-arm{0%,2%,4.4%,6.8%,13%,15.6%,23%,25.4%,27.8%,35%,64%,100%{transform:none}3.2%,5.6%,14.4%,24.2%,26.6%{transform:rotate(2.2deg)}38%,55%{transform:rotate(11deg)}}
+@keyframes h-ms{0%,4.2%,5.2%,6.6%,7.6%,15.4%,16.4%,25.2%,26.2%,27.6%,28.6%,100%{transform:none}4.6%,7%,15.8%,25.6%,28%{transform:scaleY(.68)}}
+@keyframes h-ck{0%,4.3%,6.3%,6.7%,9%,15.5%,18%,25.3%,27.3%,27.7%,30%,100%{opacity:0;transform:scale(.6)}4.7%,7.1%,15.9%,25.7%,28.1%{opacity:1;transform:none}}
 @keyframes h-draw{0%,62%{stroke-dashoffset:0;stroke-opacity:1;fill-opacity:1}63%,83%{stroke-dashoffset:100;stroke-opacity:0;fill-opacity:0}84%{stroke-opacity:1}92%,100%{stroke-dashoffset:0;stroke-opacity:1;fill-opacity:1}}
 @keyframes h-neck{0%,62%{opacity:1}63%,83%{opacity:0}89%,100%{opacity:1}}
 @keyframes h-hair{0%,62%{opacity:1}63%,89%{opacity:0}95%,100%{opacity:1}}
@@ -1533,14 +1551,14 @@ function attPanel() {
 }
 /* portada: 1) personaje frente al monitor 2) haz de datos 3) sin cabeza; ciclo de 5 s en CSS */
 const twice = d => `<path class="lo" d="${d}"/><path class="li" d="${d}"/>`;
-const ART = `<div class="art" aria-hidden="true"><svg viewBox="0 190 1600 710" preserveAspectRatio="xMidYMid meet"><defs><pattern id="h-dot" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="6" cy="6" r="2.3" fill="var(--hero-stroke)"/></pattern><clipPath id="h-cl"><ellipse cx="1328" cy="350" rx="46" ry="56" transform="rotate(-22 1328 350)"/></clipPath></defs>
+const ART = `<div class="art" aria-hidden="true"><svg viewBox="0 190 1600 710" preserveAspectRatio="xMidYMid meet"><defs><pattern id="h-dot" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="6" cy="6" r="2.3" fill="var(--hero-stroke)"/></pattern><clipPath id="h-cl"><ellipse cx="1328" cy="350" rx="50" ry="60" transform="rotate(-22 1328 350)"/></clipPath></defs>
 <g class="beam"><path class="fl" d="M262 265L2700 194V552L262 410z"/><path class="dots" d="M262 265L2700 194V552L262 410z"/><path class="ln" d="M262 265L2700 194M262 410L2700 552"/>${[300, 335, 370].map((y, k) => `<path class="ln wv" d="M262 ${y}${Array.from({ length: 19 }, (_, n) => `q64 ${(n + k) % 2 ? 40 : -40} 128 0`).join('')}"/>`).join('')}</g>
 <path class="ln" d="M20 600H1400M90 600V880M1340 600V880M-3000 880h7600"/><path class="ln cb" d=""/>
-<rect class="ln fl" x="70" y="225" width="180" height="225" rx="14"/><path class="dots" d="M88 243h144v189H88z"/><path class="ln" d="M250 250l12 12v150l-12 12M150 450v90M95 600q0-60 55-60t55 60"/><rect class="ln fl" x="1170" y="582" width="58" height="18" rx="9"/>
+<rect class="ln fl" x="70" y="225" width="180" height="225" rx="14"/><path class="dots" d="M88 243h144v189H88z"/><path class="ln" d="M250 250l12 12v150l-12 12M150 450v90M95 600q0-60 55-60t55 60"/><rect class="ln fl ms" x="1170" y="582" width="58" height="18" rx="9"/><path class="ln ck" d="M1158 574l-14-10M1176 566l-5-17M1197 564l4-17"/>
 <path class="ln" d="M1400 700h150l20-250M1475 700v120M1400 880l75-60 75 60"/>
 <g class="torso">${twice('M1490 690C1530 560 1480 460 1400 420')}<path class="lh" d="M1490 690C1530 560 1480 460 1400 420"/>
-<g class="head"><g class="hd-n">${twice('M1400 420L1358 388')}</g><ellipse class="ln fl hd-o" pathLength="100" cx="1328" cy="350" rx="50" ry="60" transform="rotate(-22 1328 350)"/><path class="dots hd-h" clip-path="url(#h-cl)" d="M1290 310q30-40 72-12 24 24 12 70-20-50-84-58z"/><path class="ln hd-f" d="M1298 344v14M1302 381q8 11 24 7"/></g>
-${twice('M1400 425C1390 520 1350 590 1225 578')}</g>
+<g class="head"><g class="hd-n">${twice('M1400 420L1358 388')}</g><ellipse class="ln fl hd-o" pathLength="100" cx="1328" cy="350" rx="50" ry="60" transform="rotate(-22 1328 350)"/><g class="hd-h" clip-path="url(#h-cl)"><g transform="translate(1328 350) rotate(-22)"><path class="dots" d="M-60-80H70V14C46 8 44-18 24-27C2-37-22-28-60-30Z"/><path class="ln" d="M-60-30C-22-28 2-37 24-27C44-18 46 8 70 14"/></g></g><g class="hd-f" transform="translate(1328 350) rotate(-11)"><g class="fc-n"><path class="ln eye" d="M-31-2v5M-7-2v5" style="stroke-width:6"/><path class="ln" d="M-39-3q7-3 16-2M-15-5q9-1 16 2" style="stroke-width:3.5"/><path class="ln" d="M-36 11q5 3 10 0M-12 11q5 3 10 0" style="stroke-width:2;opacity:.65"/><path class="ln" d="M-28 26q10 3.5 20 .5"/></g><g class="fc-s"><circle class="ln fl" cx="-31" cy="-3" r="9"/><circle class="ln fl" cx="-5" cy="-3" r="9"/><circle class="pu" cx="-34" cy="-3" r="3.5"/><circle class="pu" cx="-8" cy="-3" r="3.5"/><ellipse class="ln fl" cx="-18" cy="29" rx="7" ry="10"/></g></g></g>
+<g class="arm">${twice('M1400 425C1390 520 1350 590 1225 578')}</g></g>
 ${twice('M1486 704L1392 698L1404 858L1366 860')}
 ${twice('M1490 700L1330 690L1300 860L1262 862')}
 <g class="bits">${Array.from({ length: 34 }, (_, k) => { const a = k * 2.4, d = 8 + k * 1.35; return `<circle cx="${(1328 + Math.cos(a) * d).toFixed(1)}" cy="${(350 + Math.sin(a) * d * 1.15).toFixed(1)}" r="${3 + k % 3}" style="--x:${90 + (k * 37) % 190}px;--y:${-150 + (k * 53) % 210}px"/>`; }).join('')}</g>
@@ -1997,8 +2015,32 @@ function cable() {
   z.style.setProperty('--cx', px + 'px'); z.style.setProperty('--ch', Math.max(0, app.offsetHeight - z.offsetHeight - z.offsetTop) + 'px');
 };
 new ResizeObserver(cable).observe(app); addEventListener('resize', cable);
-const pass = () => { const p = scrollY / innerHeight; root.classList.toggle('p1', p > .12); root.classList.toggle('p2', p > .6); };
+const pass = () => { const p = scrollY / innerHeight; root.classList.toggle('p1', p > .12); root.classList.toggle('p2', p > .6); if ($('.s1')) { const d = Math.max(0, Math.min(1, scrollY / Math.max(1, cfgY()))); root.style.setProperty('--dim', (d * d * (3 - 2 * d)).toFixed(3)); } };
 addEventListener('scroll', pass, { passive: true });
+/* ---------- ritmo del rayo ----------
+   Los dos primeros siguen el ciclo normal de 9 s; después, cada uno sale al azar entre 30 y 60 s del anterior.
+   Mientras espera se repite solo el tramo tranquilo (0-18 %: clics y pestañeo) con pausas irregulares. */
+const RAY = { n: 0, next: 0, last: 0, until: 0, node: null, list: [] };
+const rayList = () => {
+  const art = $('.s0 .art'); if (!art) return RAY.list = [];
+  if (RAY.node !== art || !RAY.list.length || RAY.list[0].playState === 'idle') { RAY.node = art; RAY.list = art.getAnimations({ subtree: true }).filter(a => /^h-(?!wv)/.test(a.animationName || '')); RAY.last = 0; RAY.until = 0; }
+  return RAY.list;
+};
+setInterval(() => {
+  if (S.screen !== 'home' || $('.splash:not(.melt)')) return;
+  const l = rayList(); if (!l.length) return;
+  const now = performance.now(), p = (+l[0].currentTime || 0) % 9000;
+  if (RAY.until) { if (now >= RAY.until) { RAY.until = 0; l.forEach(a => a.play()); } return; }
+  if (RAY.last < 2880 && p >= 2880) { RAY.n++; if (RAY.n >= 2) RAY.next = now + 30000 + Math.random() * 30000; }
+  RAY.last = p;
+  if (RAY.n >= 2 && now < RAY.next && p >= 1620 && p < 2880) {
+    RAY.last = 0; const left = RAY.next - now - 2880;
+    l.forEach(a => { a.currentTime = 0; });
+    const rest = Math.min(Math.max(0, left), 400 + Math.random() * 2600);
+    if (rest > 100) { l.forEach(a => a.pause()); RAY.until = now + rest; }
+    if (left <= 0) RAY.next = now;
+  }
+}, 40);
 render();
 boot();
 pass();
