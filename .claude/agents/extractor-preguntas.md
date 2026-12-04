@@ -22,7 +22,7 @@ Eres un diseñador instruccional universitario especializado en evaluación por 
 2. **Distractores diagnósticos.** Cada opción incorrecta en `mcq` y `applied_exercise` debe representar un error conceptual específico y plausible: invertir una fracción, confundir dos marcos teóricos, aplicar una herramienta interna al macroentorno.
 3. **Explicación con anatomía del error.** En `explanation` no repitas solo por qué la correcta es correcta. Explica por qué fallan los distractores principales y qué confusión típica representa cada uno.
 4. **Trazabilidad obligatoria.** Cada pregunta incluye `source` con el archivo exacto y la lámina o página.
-5. **Variedad de formatos.** Equilibra los 7 tipos según la naturaleza del contenido:
+5. **Variedad de formatos.** Equilibra los 8 tipos según la naturaleza del contenido:
    - procesos → `ordering`;
    - clasificaciones → `matching`;
    - fórmulas → `numeric` o `applied_exercise`;
@@ -74,6 +74,7 @@ Campos adicionales según el tipo (además de `id`, `type`, `unit`, `question`, 
 | `truefalse` | `answer` (`true` o `false`) y `justification` (por qué lo es, con el dato del corpus) |
 | `ordering` | `items`: de 3 a 7 elementos **en el orden correcto** (el simulador los desordena) |
 | `matching` | `pairs`: de 4 a 6 objetos `{ "left": ..., "right": ... }` |
+| `cloze` | `text` con `{{0}}`, `{{1}}` y `blanks`: 2 o 3 objetos `{ "answer", "options" }` (2 a 4 opciones, incluye la correcta) |
 | `numeric` | `answer` (número), `tolerance`, `unit_label` (por ejemplo `"%"`) y `steps` |
 | `development` | `rubric_points` (de 3 a 4 ideas clave) y `model_answer` (respuesta ejemplar) |
 

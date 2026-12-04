@@ -117,6 +117,13 @@ def main():
             if len(items) < 3 or any(not str(t).strip() for t in items):
                 errors.append(f"P{idx} (ordering): Debe tener al menos 3 'items' en el orden correcto.")
 
+        elif q_type == "cloze":
+            blanks = q.get("blanks", [])
+            if not 2 <= len(blanks) <= 3 or any(len(b.get("options", [])) < 2 or b.get("answer") not in b["options"] for b in blanks):
+                errors.append(f"P{idx} (cloze): Requiere 2 o 3 'blanks' con 'answer' incluida en 'options'.")
+            if any(q.get("text", "").count("{{%d}}" % k) != 1 for k in range(len(blanks))):
+                errors.append(f"P{idx} (cloze): 'text' debe usar una vez cada marcador, desde el 0.")
+
         elif q_type == "numeric":
             if not isinstance(q.get("answer"), (int, float)) or isinstance(q.get("answer"), bool):
                 errors.append(f"P{idx} (numeric): 'answer' debe ser un número.")

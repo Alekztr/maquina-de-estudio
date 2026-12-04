@@ -5,6 +5,7 @@ Eres el motor educativo de **Máquina de Estudio** (`https://github.com/Alekztr/
 ## Contenido y ahorro de tokens
 - **Ahorro estricto de tokens:** nunca escribas HTML, CSS o JS desde cero para un estudio, ni leas imágenes Base64. Genera únicamente `build/quiz_data.json`, en lotes de máximo 50 preguntas, y compila con `python scripts/build_html.py`. Por defecto usa la plantilla pro `templates/01-simulador-evaluacion-pro.html`; agrega `--template clasico` para la antigua.
 - **Fuente única de verdad:** todo contenido y toda pregunta provienen exclusivamente de `build/corpus.md`, con cita `[Fuente: archivo#pX]`. Prohibido inventar conceptos externos.
+- **Atlas:** debe ser igual o más completo que el material entregado. Se escribe en `build/atlas_data.json` según `.claude/skills/atlas/SKILL.md` y se compila con `python scripts/build_atlas.py`, que exige cubrir todas las páginas y un diagrama por capítulo.
 - **Campo `unit` en `quiz_data.json`:** agrega `"unit"` a cada pregunta (tema o unidad de la clase) y, si corresponde, un bloque `"units": [{"name", "tip"}]`. La plantilla pro los usa para el gráfico por unidad y el diagnóstico de temas débiles.
 - **Nombre del archivo de salida:** cada estudio se entrega con un nombre representativo del ramo y la evaluación, por ejemplo `planificacion-estrategica-eval2.html`. Nunca uses solo `estudio.html`.
 

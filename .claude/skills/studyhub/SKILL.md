@@ -13,9 +13,8 @@ Eres el orquestador del ecosistema **StudyHub BY Alekz**. Cuando el usuario pida
   - Vistas Clásica, Enfoque y Compacta, temporizador de simulacro y respaldo JSON.
   - Lee su contenido de `<script id="quiz-payload">`. Se compila con `python scripts/build_html.py --quiz <json> --out <ruta>`.
 - **Atlas de estudio** (`templates/03-atlas-estudio-documentacion.html`):
-  - Capítulos, comparativas, mapa conceptual SVG y tarjetas de recuerdo activo.
-  - Hoy su contenido vive en los arreglos `CH`, `NODES`, `EDGES` y `CARDS` del `<script>`. Para una materia nueva, copia la plantilla y reemplaza solo esos arreglos.
-  - *Pendiente de construir:* filtro por dominio, flashcards en mazo y exportación a simulador.
+  - Guía completa: 9 tipos de diagrama, tablas, casos con respuesta, mapa, tarjetas, impresión y control de cobertura.
+  - Lee su contenido de `<script id="atlas-payload">`. Sigue `.claude/skills/atlas/SKILL.md` y compila con `python scripts/build_atlas.py --out <ruta>`.
 - **Tablero Kanban** (`templates/07-tablero-operaciones-kanban.html`):
   - Columnas, límite WIP, filtros, métricas de flujo y exportación o importación JSON.
   - Sus tareas iniciales están en el arreglo `SEED`. Para una materia, copia la plantilla y reemplaza `SEED` por tareas de estudio por unidad.
@@ -32,6 +31,7 @@ Eres el orquestador del ecosistema **StudyHub BY Alekz**. Cuando el usuario pida
 ### Herramientas sin tokens
 - `python scripts/extract_class.py`: genera `build/corpus.md` y `build/manifest.json` desde `input/`.
 - `python scripts/lint_psychometrics.py build/quiz_data.json`: aplica reglas fijas de longitud, letras y formatos.
+- `python scripts/build_atlas.py --check`: revisa que el atlas cubra todas las páginas.
 - `python scripts/build_html.py`: inyecta el banco en la plantilla del simulador.
 - `python scripts/inject_mascot.py`: propaga la barra compartida (mascota, Star, Aa y Animaciones) a todas las plantillas.
 
@@ -42,7 +42,7 @@ Eres el orquestador del ecosistema **StudyHub BY Alekz**. Cuando el usuario pida
 | Intención del usuario | Artefactos a generar | Pipeline obligatorio |
 | :--- | :--- | :--- |
 | **"Hazme una prueba / simulador / banco de preguntas de X"** | Simulador compilado desde `templates/01-...` con un nuevo `quiz-payload` | `extract_class.py` → `extractor-preguntas` → linter → `auditor-psicometrico` → `auditor-fidelidad-visual` → `build_html.py` → `qa-html-playwright` |
-| **"Ármame el atlas / guía de estudio / tarjetas de X"** | Copia de `templates/03-...` con capítulos, mapa y tarjetas de la materia | `extract_class.py` → redactar contenido desde `build/corpus.md` → `auditor-fidelidad-visual` (sobre el contenido) → `qa-html-playwright` |
+| **"Ármame el atlas / guía de estudio / tarjetas de X"** | Atlas compilado desde `templates/03-...` con `build/atlas_data.json` | `extract_class.py` → skill `atlas` → `build_atlas.py` (cobertura en `OK`) → `auditor-fidelidad-visual` → `qa-html-playwright` |
 | **"Organiza mi estudio / planifica los temas de X"** | Copia de `templates/07-...` precargada con unidades y tareas | Extraer unidades y temas del corpus y estimar carga → `qa-html-playwright` |
 | **"Prepara todo el paquete de estudio para [Ramo/Evaluación]"** | Los 3 artefactos con el mismo título de materia, para que compartan el `slug` (`studyhub:<slug>:exam`, `:atlas`, `:kanban`) | Ejecuta en paralelo los flujos independientes (el Atlas y el Kanban no esperan al banco) y cierra con `qa-html-playwright` sobre los tres |
 | **"Mejora el diseño / corrige un bug visual en las plantillas"** | Edición directa de las plantillas base | Aplica los cambios siguiendo `DESIGN_SYSTEM.md` → `node` + `new Function()` sobre cada `<script>` → `qa-html-playwright` |
